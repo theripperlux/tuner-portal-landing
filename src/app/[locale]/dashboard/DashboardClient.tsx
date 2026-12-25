@@ -7,6 +7,12 @@ import Image from 'next/image';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { CopyButton } from '@/components/CopyButton';
 import { SignOutButton } from '@/components/SignOutButton';
+import {
+  PhoneCountryInput,
+  parsePhoneNumber,
+  formatInternationalPhone,
+  type DialCountry,
+} from '@/components/PhoneCountryInput';
 import Link from 'next/link';
 import { twMerge } from 'tailwind-merge';
 
@@ -58,6 +64,10 @@ export default function DashboardClient({ user }: { user: any }) {
   const [showVideo, setShowVideo] = useState(false);
   const [showHosterSteps, setShowHosterSteps] = useState(false);
   const [showRootDomainInfo, setShowRootDomainInfo] = useState(false);
+  const initialPhone = parsePhoneNumber(user.phone, user.country);
+  const [dialCountry, setDialCountry] = useState<DialCountry>(initialPhone.dialCountry);
+  const [localPhone, setLocalPhone] = useState<string>(initialPhone.localNumber);
+
   const [form, setForm] = useState({
     companyName: user.companyName || '',
     phone: user.phone || '',
@@ -70,11 +80,24 @@ export default function DashboardClient({ user }: { user: any }) {
 
   const update = (f: string) => (e: any) => setForm({ ...form, [f]: e.target.value });
 
+  const handleDialChange = (nextDial: DialCountry) => {
+    setDialCountry(nextDial);
+    setForm((prev) => ({ ...prev, phone: formatInternationalPhone(nextDial, localPhone) }));
+  };
+
+  const handleLocalPhoneChange = (nextLocal: string) => {
+    setLocalPhone(nextLocal);
+    setForm((prev) => ({ ...prev, phone: formatInternationalPhone(dialCountry, nextLocal) }));
+  };
+
   const goToStep2 = () => {
-    if (!form.companyName.trim() || !form.phone.trim()) {
+    const cleanDigits = localPhone.replace(/\D/g, '');
+    if (!form.companyName.trim() || cleanDigits.length < 5) {
       setStepError(t('stepValidationError'));
       return;
     }
+    const formatted = formatInternationalPhone(dialCountry, localPhone);
+    setForm((prev) => ({ ...prev, phone: formatted }));
     setStepError('');
     setStep(2);
   };
@@ -153,24 +176,36 @@ export default function DashboardClient({ user }: { user: any }) {
         <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-9">
 
           {step === 1 && (
-            <div className="max-w-md mx-auto">
+            <div className="max-w-lg mx-auto">
               <h1 className="text-lg font-semibold text-white mb-1">{t('detailsTitle')}</h1>
               <p className="text-xs text-gray-500 mb-5">{t('detailsDesc')}</p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2">
+              <div className="space-y-4 mb-2">
                 <div>
                   <label className="block text-xs font-medium text-white/60 mb-1.5">{t('companyName')}</label>
-                  <input type="text" value={form.companyName} onChange={update('companyName')} className="w-full bg-black/40 border border-white/10 px-3.5 py-2.5 rounded-lg text-white text-sm focus:outline-none focus:border-red-500/50 focus:ring-1 focus:ring-red-500/50 transition-all" />
+                  <input
+                    type="text"
+                    value={form.companyName}
+                    onChange={update('companyName')}
+                    className="w-full bg-black/50 border border-white/10 px-3.5 py-2.5 sm:py-3 rounded-xl text-white text-sm focus:outline-none focus:border-red-500/60 focus:ring-1 focus:ring-red-500/40 transition-all"
+                  />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-white/60 mb-1.5">{t('phone')}</label>
-                  <input type="tel" value={form.phone} onChange={update('phone')} placeholder="+49 ..." className="w-full bg-black/40 border border-white/10 px-3.5 py-2.5 rounded-lg text-white text-sm focus:outline-none focus:border-red-500/50 focus:ring-1 focus:ring-red-500/50 transition-all placeholder:text-gray-600" />
+                  <PhoneCountryInput
+                    dialCountry={dialCountry}
+                    onDialCountryChange={handleDialChange}
+                    localNumber={localPhone}
+                    onLocalNumberChange={handleLocalPhoneChange}
+                    placeholder="661 293 088"
+                    required
+                  />
                 </div>
               </div>
 
-              {stepError && <p className="text-xs text-red-400 mb-3">{stepError}</p>}
+              {stepError && <p className="text-xs text-red-400 mt-2 mb-3">{stepError}</p>}
 
-              <button type="button" onClick={goToStep2} className="w-full mt-4 px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-semibold text-sm rounded-xl transition-all">
+              <button type="button" onClick={goToStep2} className="w-full mt-5 px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-semibold text-sm rounded-xl transition-all">
                 {t('stepContinueBtn')}
               </button>
             </div>

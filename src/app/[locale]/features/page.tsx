@@ -1,20 +1,38 @@
-"use client";
+'use client';
 
 import { useTranslations, useLocale } from 'next-intl';
 import Image from 'next/image';
 import { useState } from 'react';
-import { 
-  UploadCloud, Cpu, Trash2, MessageSquare, ShoppingCart, Key, BarChart3, Database, 
-  Zap, Banknote, ShieldCheck, CreditCard, Briefcase, Receipt, Paintbrush, ArrowRight
+import { Link } from '@/i18n/routing';
+import {
+  UploadCloud,
+  Cpu,
+  Trash2,
+  MessageSquare,
+  ShoppingCart,
+  Key,
+  BarChart3,
+  Database,
+  Zap,
+  Banknote,
+  ShieldCheck,
+  CreditCard,
+  Briefcase,
+  Receipt,
+  Paintbrush,
+  ArrowRight,
+  MessageCircle,
 } from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
-import { sendGAEvent } from '@next/third-parties/google';
+import { getWhatsAppUrl } from '@/config/site';
+import { trackEvent } from '@/lib/analytics';
 
 export default function FeaturesPage() {
   const t = useTranslations('Showcase');
-  const tIndex = useTranslations('Index');
   const locale = useLocale();
+  const isDe = locale === 'de';
   const [activeTab, setActiveTab] = useState<'customer' | 'admin'>('customer');
+  const whatsappUrl = getWhatsAppUrl(locale);
 
   const customerFeatures = [
     { icon: UploadCloud, title: t('customer.f1Title'), desc: t('customer.f1Desc') },
@@ -40,134 +58,166 @@ export default function FeaturesPage() {
 
   const currentFeatures = activeTab === 'customer' ? customerFeatures : adminFeatures;
 
-  return (
-    <div className="min-h-screen bg-[#f5f5f7] dark:bg-[#050505] text-gray-600 dark:text-gray-300 font-sans selection:bg-[#ef4444] selection:text-white transition-colors duration-500">
-      {/* Top Status Bar */}
-      <div className="bg-white dark:bg-[#0a0a0a] border-b border-black/5 dark:border-white/5 py-2 px-4 flex justify-center items-center text-xs font-medium text-gray-500 dark:text-gray-400 tracking-wider transition-colors duration-500">
-        <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
-        {tIndex('systemStatus') || 'SYSTEM STATUS: ONLINE'}
-      </div>
+  const screenshots = [
+    { src: '/admin_fileservice_v1.png', label: isDe ? 'Fileservice-Workflow' : 'File Services Workflow' },
+    { src: '/admin_customer_v1.png', label: isDe ? 'Kunden- & Händlerverwaltung' : 'Customer & Dealer CRM' },
+    { src: '/admin_invoices_v1.png', label: isDe ? 'Rechnungen & Zahlungen' : 'Invoicing & Billing' },
+    { src: '/admin_settings_v1.png', label: isDe ? 'Plattform- & Branding-Einstellungen' : 'Platform & Branding Settings' },
+    { src: '/ui_customer_dashboard_v3.png', label: isDe ? 'Kundenportal-Dashboard' : 'Customer Portal Dashboard' },
+    { src: '/ui_customer_upload.png', label: isDe ? 'ECU-Upload-Assistent' : 'ECU File Upload Wizard' },
+  ];
 
-      {/* Main Navigation */}
+  return (
+    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans">
       <SiteNav />
 
-      {/* Features Hero */}
-      <div className="py-24 relative overflow-hidden bg-[#f5f5f7] dark:bg-[#050505] transition-colors duration-500">
-        {/* Subtle, elegant background mesh */}
-        <div className="absolute top-[-20%] left-[20%] w-[600px] h-[600px] bg-[#e8192c]/5 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[10%] w-[500px] h-[500px] bg-red-500/5 rounded-full blur-[100px] pointer-events-none" />
-        
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center px-3 py-1 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-sm text-gray-600 dark:text-gray-300 font-medium mb-8 backdrop-blur-sm transition-colors duration-500">
-            <span className="text-[#e8192c] mr-2">✦</span> Enterprise-Grade Features
-          </div>
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight leading-tight transition-colors duration-500">
-            Discover the Complete <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-400 dark:from-white dark:to-gray-500">
-              Tuning Ecosystem
-            </span>
+      {/* Hero */}
+      <section className="pt-16 pb-16 bg-white dark:bg-[#09090b] border-b border-zinc-200 dark:border-white/10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-xs font-mono font-semibold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
+            {isDe ? 'Vollständige Funktionsübersicht' : 'Complete Platform Capabilities'}
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-950 dark:text-white mb-5 tracking-tight">
+            {isDe
+              ? 'Alle Funktionen für dein White-Label Tuning-Portal'
+              : 'Every Feature Built for Modern ECU File Services'}
           </h1>
-          <p className="text-lg md:text-xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed mb-16 font-light transition-colors duration-500">
-            {t('subtitle')} Every tool you and your customers need to scale a modern tuning business effortlessly.
+          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-10">
+            {t('subtitle')}
           </p>
 
-          {/* Professional Toggle Switch */}
-          <div className="inline-flex bg-white dark:bg-[#0f0f0f] p-1.5 rounded-xl border border-black/10 dark:border-white/10 relative z-20 shadow-sm dark:shadow-lg transition-colors duration-500">
+          {/* Toggle Switch */}
+          <div className="inline-flex bg-zinc-100 dark:bg-white/5 p-1 rounded-xl border border-zinc-200 dark:border-white/10">
             <button
-              onClick={() => {
-                setActiveTab('customer');
-                sendGAEvent({ event: 'tab_click', value: 'features_customer' });
-              }}
-              className={"px-8 py-3 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center gap-2 " + (activeTab === 'customer' ? 'bg-black text-white dark:bg-white dark:text-black shadow-md' : 'text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5')}
+              type="button"
+              onClick={() => setActiveTab('customer')}
+              className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+                activeTab === 'customer'
+                  ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
+              }`}
             >
               {t('toggleCustomer')}
             </button>
             <button
-              onClick={() => {
-                setActiveTab('admin');
-                sendGAEvent({ event: 'tab_click', value: 'features_admin' });
-              }}
-              className={"px-8 py-3 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center gap-2 " + (activeTab === 'admin' ? 'bg-black text-white dark:bg-white dark:text-black shadow-md' : 'text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5')}
+              type="button"
+              onClick={() => setActiveTab('admin')}
+              className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+                activeTab === 'admin'
+                  ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
+              }`}
             >
               {t('toggleAdmin')}
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Detailed Features Grid */}
-      <div className="pb-16 relative bg-[#f5f5f7] dark:bg-[#050505] transition-colors duration-500">
+      {/* Feature Grid */}
+      <section className="py-16 border-b border-zinc-200 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {currentFeatures.map((f, i) => (
-              <div 
-                key={activeTab + "-" + i} 
-                className="bg-white dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5 p-8 rounded-2xl hover:border-black/20 dark:hover:border-white/20 hover:bg-gray-50 dark:hover:bg-[#0f0f0f] transition-all duration-300 group flex flex-col animate-in fade-in slide-in-from-bottom-4 shadow-sm"
-                style={{ animationDelay: (i * 40) + "ms" }}
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#f5f5f7] dark:bg-white/5 flex items-center justify-center mb-6 border border-black/5 dark:border-white/5 group-hover:bg-gray-200 dark:group-hover:bg-white/10 transition-colors duration-500">
-                  <f.icon className="w-6 h-6 text-gray-900 dark:text-gray-100 transition-colors duration-500" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {currentFeatures.map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <div
+                  key={`${activeTab}-${i}`}
+                  className="bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 p-6 rounded-2xl hover:border-red-500/40 transition-all shadow-sm flex flex-col"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-white/5 flex items-center justify-center mb-5 text-zinc-800 dark:text-zinc-200">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h2 className="font-display text-lg font-bold text-zinc-950 dark:text-white mb-2">
+                    {f.title}
+                  </h2>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed flex-grow">
+                    {f.desc}
+                  </p>
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3 tracking-tight transition-colors duration-500">{f.title}</h3>
-                <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed flex-grow transition-colors duration-500">{f.desc}</p>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Real Screenshots */}
+      <section className="py-20 bg-white dark:bg-[#09090b] border-b border-zinc-200 dark:border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-red-600 dark:text-red-400 font-semibold mb-2">
+              {isDe ? 'Echte Produktansichten' : 'Real Interface Screenshots'}
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-white mb-3">
+              {isDe ? 'Einblick in Admin-Dashboard & Kundenportal' : 'Inside the Admin Panel & Customer Portal'}
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-400">
+              {isDe
+                ? 'Keine generischen Mockups – alle Screenshots zeigen die echte TunerPortal-Oberfläche.'
+                : 'No mockups — every screen below shows the real TunerPortal production software.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {screenshots.map((shot) => (
+              <div
+                key={shot.src}
+                className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111114] shadow-sm"
+              >
+                <div className="relative aspect-[16/10] bg-zinc-900 border-b border-zinc-200 dark:border-white/10">
+                  <Image
+                    src={shot.src}
+                    alt={shot.label}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="px-4 py-3 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+                  {shot.label}
+                </div>
               </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Admin Interface Showcase */}
-      <div className="pb-32 bg-[#f5f5f7] dark:bg-[#050505] transition-colors duration-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center px-3 py-1 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-sm text-gray-600 dark:text-gray-300 font-medium mb-4 backdrop-blur-sm transition-colors duration-500">
-              <span className="text-red-500 mr-2">👁️</span> Sneak Peek
-            </div>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-4 transition-colors duration-500">Inside the Admin Panel</h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto transition-colors duration-500">Take a closer look at the tools that power your tuning business. Everything you need, beautifully designed.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="group relative rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden bg-white dark:bg-[#0a0a0a] shadow-lg transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 w-full p-4 bg-gradient-to-b from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-white font-medium text-sm drop-shadow-md">File Services Workflow</span>
-              </div>
-              <Image src="/admin_fileservice_v1.png" alt="Admin File Services" width={1920} height={1080} className="w-full h-auto object-cover transition-transform duration-700" />
-            </div>
-            <div className="group relative rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden bg-white dark:bg-[#0a0a0a] shadow-lg transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 w-full p-4 bg-gradient-to-b from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-white font-medium text-sm drop-shadow-md">Customer Management</span>
-              </div>
-              <Image src="/admin_customer_v1.png" alt="Admin Customers" width={1920} height={1080} className="w-full h-auto object-cover transition-transform duration-700" />
-            </div>
-            <div className="group relative rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden bg-white dark:bg-[#0a0a0a] shadow-lg transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 w-full p-4 bg-gradient-to-b from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-white font-medium text-sm drop-shadow-md">Invoicing & Billing</span>
-              </div>
-              <Image src="/admin_invoices_v1.png" alt="Admin Invoices" width={1920} height={1080} className="w-full h-auto object-cover transition-transform duration-700" />
-            </div>
-            <div className="group relative rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden bg-white dark:bg-[#0a0a0a] shadow-lg transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 w-full p-4 bg-gradient-to-b from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-white font-medium text-sm drop-shadow-md">Platform Settings</span>
-              </div>
-              <Image src="/admin_settings_v1.png" alt="Admin Settings" width={1920} height={1080} className="w-full h-auto object-cover transition-transform duration-700" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="py-24 bg-gradient-to-b from-[#f5f5f7] to-white dark:from-[#050505] dark:to-[#0a0a0a] text-center border-t border-black/5 dark:border-white/5 transition-colors duration-500">
-         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight transition-colors duration-500">Ready to transform your business?</h2>
-         <p className="text-gray-500 dark:text-gray-400 mb-10 max-w-xl mx-auto transition-colors duration-500">Join the world's fastest-growing network of tuning professionals. Setup takes less than 5 minutes.</p>
-          <a
+      {/* Bottom CTA */}
+      <section className="py-20 text-center px-4">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-white mb-4">
+          {isDe ? 'Starte dein eigenes Portal kostenlos' : 'Ready to Launch Your Own Branded Portal?'}
+        </h2>
+        <p className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-xl mx-auto">
+          {isDe
+            ? '0 € Einrichtungsgebühr, eigene Domain und volle Kontrolle über Preise, Kunden und Files.'
+            : '€0 setup fee, your own custom domain, and complete control over pricing, customers, and files.'}
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link
             href="/register"
-            onClick={() => sendGAEvent({ event: 'cta_click', value: 'features_bottom_cta' })}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-black text-white dark:bg-white dark:text-black rounded-xl font-bold hover:-translate-y-1 hover:shadow-lg transition-all"
+            onClick={() => trackEvent('sign_up_start', { locale, location: 'features_bottom_cta' })}
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold text-sm transition-colors"
           >
-            {locale === 'de' ? 'Kostenlos testen' : 'Start Free Trial'}
+            {isDe ? 'Kostenloses Portal erstellen' : 'Create Your Free Portal'}
             <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/pricing"
+            className="inline-flex items-center gap-2 px-6 py-3.5 border border-zinc-200 dark:border-white/15 bg-white dark:bg-white/5 text-zinc-900 dark:text-white rounded-xl font-semibold text-sm hover:bg-zinc-50 dark:hover:bg-white/10 transition-colors"
+          >
+            {isDe ? 'Preise & Credits ansehen' : 'View Pricing'}
+          </Link>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 border border-zinc-200 dark:border-white/15 bg-white dark:bg-white/5 text-zinc-900 dark:text-white rounded-xl font-semibold text-sm hover:border-[#25D366] transition-colors"
+          >
+            <MessageCircle className="w-4 h-4 text-[#25D366]" />
+            WhatsApp
           </a>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

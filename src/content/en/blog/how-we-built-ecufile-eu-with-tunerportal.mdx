@@ -1,0 +1,35 @@
+---
+title: "How We Built ECUFile.eu With TunerPortal"
+description: "Inside our own fully operational white-label ECU file service ECUFile.eu — architecture, two-subdomain setup, automated file matching, and direct Stripe/PayPal billing."
+date: "2026-12-20"
+updatedAt: "2026-12-24"
+category: "Case Study"
+author: "TunerPortal Engineering Team (DEEPXCLUSIVE SARLS)"
+---
+
+# How We Built ECUFile.eu With TunerPortal
+
+Many software vendors show mockups that never run in real workshop conditions. **ECUFile.eu** is our own live, operational ECU file service operated by DEEPXCLUSIVE SARLS on the exact same TunerPortal software available to every portal owner.
+
+## 1. Clean Two-Subdomain Architecture
+
+We kept our public brand presence separated cleanly from operations:
+
+- **Customer Portal**: Clients register, upload original ECU reads, check live credit prices, top up credits, open per-file chats, and download tuned files and PDF invoices.
+- **Admin Dashboard**: Our technicians manage the live file queue, configure vehicle & solution pricing, handle support tickets, and monitor revenue and VAT invoices.
+
+## 2. Combining Own File Database With Automation
+
+Incoming customer files follow a transparent, structured pipeline:
+
+1. Automatic vehicle, ECU, and software identification upon upload.
+2. Check against existing verified solutions and local **WinOLS Interceptor (LUA)** automation.
+3. Clean ticket fallback to a human calibration engineer whenever a vehicle requires manual work.
+
+## 3. Direct Payments & Automated PDF Invoicing
+
+Instead of manually chasing bank transfers or writing invoices in spreadsheets, customers purchase credits directly online via connected payment gateways. Every transaction generates a branded PDF invoice automatically.
+
+## Build Your Own Portal
+
+Everything powering ECUFile.eu is available out of the box when you create your own free TunerPortal account — under your own domain, logo, pricing, and customer ownership.

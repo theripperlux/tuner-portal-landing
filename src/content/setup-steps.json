@@ -213,19 +213,19 @@
     "translations": {
       "de": {
         "title": "Device Credentials (Master/Slave Tools)",
-        "description": "**(Hinweis: Dies ist kein Muss, nur wenn du eigene Slaves einbinden möchtest!)**\n\nHier hinterlegst du die API-Zugänge deiner Flasher-Tools (AlienTech, AutoTuner, AutoFlasher, Flex, BFlash), damit das System verschlüsselte Slave-Dateien verarbeiten kann.\n\n**1. Tool Zugangsdaten:**\n- Klicke auf das **Stift-Icon** bei einem Tool (z.B. AutoTuner), um das Popup zu öffnen.\n- Trage deinen jeweiligen **API Key** und z.B. deine **Tuner ID** ein und klicke auf **Save Credentials**.\n\n**2. Tool aktivieren:**\n- Schalte nun den Schalter in der Tool-Karte auf **On**.\n- Die Karte leuchtet auf und zeigt 'Credentials configured' sowie das grüne 'Active' Badge."
+        "description": "**(Hinweis: Dies ist kein Muss, nur wenn du eigene Slaves einbinden möchtest!)**\n\nHier hinterlegst du die API-Zugänge deiner Flasher-Tools (AlienTech, AutoTuner, Flex, bFlash), damit das System verschlüsselte Slave-Dateien verarbeiten kann.\n\n**1. Tool Zugangsdaten:**\n- Klicke auf das **Stift-Icon** bei einem Tool (z.B. AutoTuner), um das Popup zu öffnen.\n- Trage deinen jeweiligen **API Key** und z.B. deine **Tuner ID** ein und klicke auf **Save Credentials**.\n\n**2. Tool aktivieren:**\n- Schalte nun den Schalter in der Tool-Karte auf **On**.\n- Die Karte leuchtet auf und zeigt 'Credentials configured' sowie das grüne 'Active' Badge."
       },
       "en": {
         "title": "Device Credentials",
-        "description": "**(Note: This is optional, only needed if you want to integrate your own slaves!)**\n\nConfigure slave device credentials for ECU read/write operations (AlienTech, AutoTuner, AutoFlasher, Flex, BFlash).\n\n**1. Tool Credentials:**\n- Click the **pencil icon** on a tool card (e.g., AutoTuner) to open the modal.\n- Enter your **API Key** and your **Tuner ID**, then click **Save Credentials**.\n\n**2. Activate Tool:**\n- Toggle the switch on the tool card to **On**.\n- The card will display 'Credentials configured' and a green 'Active' badge."
+        "description": "**(Note: This is optional, only needed if you want to integrate your own slaves!)**\n\nConfigure slave device credentials for ECU read/write operations (AlienTech, AutoTuner, Flex, bFlash).\n\n**1. Tool Credentials:**\n- Click the **pencil icon** on a tool card (e.g., AutoTuner) to open the modal.\n- Enter your **API Key** and your **Tuner ID**, then click **Save Credentials**.\n\n**2. Activate Tool:**\n- Toggle the switch on the tool card to **On**.\n- The card will display 'Credentials configured' and a green 'Active' badge."
       },
       "fr": {
         "title": "Identifiants des appareils",
-        "description": "**(Remarque : Ceci est facultatif, uniquement si vous souhaitez intégrer vos propres esclaves !)**\n\nConfigurez les identifiants de vos outils esclaves (AlienTech, AutoTuner, AutoFlasher, Flex, BFlash).\n\n**1. Identifiants de l'outil :**\n- Cliquez sur l'icône de **crayon** sur une carte pour ouvrir le popup.\n- Saisissez votre **API Key** et votre **Tuner ID**, puis enregistrez.\n\n**2. Activer l'outil :**\n- Basculez le commutateur de la carte sur **On** pour activer l'outil."
+        "description": "**(Remarque : Ceci est facultatif, uniquement si vous souhaitez intégrer vos propres esclaves !)**\n\nConfigurez les identifiants de vos outils esclaves (AlienTech, AutoTuner, Flex, bFlash).\n\n**1. Identifiants de l'outil :**\n- Cliquez sur l'icône de **crayon** sur une carte pour ouvrir le popup.\n- Saisissez votre **API Key** et votre **Tuner ID**, puis enregistrez.\n\n**2. Activer l'outil :**\n- Basculez le commutateur de la carte sur **On** pour activer l'outil."
       },
       "lu": {
         "title": "Device Credentials",
-        "description": "**(Hiwäis: Dëst ass optional, nëmme wanns du deng eege Slaves abanne wëlls!)**\n\nHei hannerlees du d'API-Zougäng vun denge Flasher-Tools (AlienTech, AutoTuner, AutoFlasher, Flex, BFlash).\n\n**1. Tool Zouganksdaten:**\n- Klick op d'**Stëft-Icon** beim Tool, fir de Popup opzemaachen.\n- Dro däin **API Key** an deng **Tuner ID** an a späicher d'Donnéeën.\n\n**2. Tool aktivéieren:**\n- Schalt de Schalter op der Kaart op **On**."
+        "description": "**(Hiwäis: Dëst ass optional, nëmme wanns du deng eege Slaves abanne wëlls!)**\n\nHei hannerlees du d'API-Zougäng vun denge Flasher-Tools (AlienTech, AutoTuner, Flex, bFlash).\n\n**1. Tool Zouganksdaten:**\n- Klick op d'**Stëft-Icon** beim Tool, fir de Popup opzemaachen.\n- Dro däin **API Key** an deng **Tuner ID** an a späicher d'Donnéeën.\n\n**2. Tool aktivéieren:**\n- Schalt de Schalter op der Kaart op **On**."
       }
     }
   },

@@ -1,0 +1,39 @@
+---
+title: "Complete TunerPortal Setup Guide: From Free Account to Live Domain"
+description: "Step-by-step technical guide to launching your white-label ECU file service portal: free account, two subdomains, DNS setup inside your dashboard, SSL, branding, and payment setup."
+date: "2026-12-21"
+updatedAt: "2026-12-24"
+category: "Setup Guide"
+author: "TunerPortal Onboarding Team"
+---
+
+# Complete TunerPortal Setup Guide
+
+Launching a professional white-label ECU file service does not require writing code or hiring developers. Here is the exact four-step sequence to take your portal live on your own domain.
+
+## Step 1: Create Your Free TunerPortal Account
+
+Register on TunerPortal.com (€0 setup fee) and enter your company name and phone number in the onboarding dashboard.
+
+## Step 2: Choose Your Two Subdomains
+
+Keep your main company website (`www.yourname.com`) untouched and create two dedicated subdomains at your domain registrar:
+
+- `portal.yourname.com` for your **Customer Portal**
+- `admin.yourname.com` for your **Admin Dashboard**
+
+## Step 3: Add Your Personal DNS Records
+
+Inside your domain provider's DNS zone editor (Cloudflare, IONOS, GoDaddy, Hetzner, STRATO, OVHcloud, Namecheap, etc.), add the personal CNAME records provided securely inside your TunerPortal onboarding dashboard (which also includes tailored step-by-step instructions for 40+ domain registrars, plus a root-domain `A` record option if preferred).
+
+Note that DNS propagation depends on your registrar and can take from a few minutes up to several hours. Once DNS verification completes, HTTPS/SSL certificates are issued automatically.
+
+## Step 4: Brand, Price & Launch
+
+Inside your new Admin Dashboard:
+
+1. Upload your company logo and set your brand colors.
+2. Connect your own Stripe, PayPal, or Mollie merchant API keys.
+3. Configure your selling prices, credit packages, and dealer groups.
+4. Choose your fulfillment model: Own File Database (+ WinOLS LUA), Marketplace, or Auto Managed.
+5. Submit a test order and invite your customers worldwide.

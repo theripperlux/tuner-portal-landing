@@ -1,317 +1,534 @@
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Bot, LayoutTemplate, UploadCloud, Users, Zap, Search, CreditCard, ShieldCheck, XCircle, Globe } from 'lucide-react';
+import { getLocale } from 'next-intl/server';
+import Image from 'next/image';
+import { Link } from '@/i18n/routing';
+import {
+  ArrowRight,
+  MessageCircle,
+  ExternalLink,
+  PlayCircle,
+  Lock,
+  ShieldCheck,
+} from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
 import LiveChat from '@/components/LiveChat';
-import { SchemaOrg } from '@/components/SchemaOrg';
-import { Reveal } from '@/components/Reveal';
 import { FaqAccordion } from '@/components/FaqAccordion';
-import { getTranslations } from 'next-intl/server';
-import Image from 'next/image';
+import { HeroPortalShowcase } from '@/components/home/HeroPortalShowcase';
+import { PortalSetupSteps } from '@/components/home/PortalSetupSteps';
+import { DomainConfigurator } from '@/components/home/DomainConfigurator';
+import { DynoConfiguratorStudio } from '@/components/dyno/DynoConfiguratorStudio';
+import { BusinessModelsSection } from '@/components/home/BusinessModelsSection';
+import { FeaturesBento } from '@/components/home/FeaturesBento';
+import { RevenueCalculator } from '@/components/home/RevenueCalculator';
+import { EcosystemMarquee, MotionReveal } from '@/components/ui/DynamicPrimitives';
+import { BrandLogosBar } from '@/components/home/BrandLogosBar';
+import { GlobalNetworkMap } from '@/components/home/GlobalNetworkMap';
+import { SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
+import { PRICING_CONFIG } from '@/config/pricing';
+import { FAQ_ITEMS } from '@/data/faqData';
+import { buildFaqSchema, buildPageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'SeoHomePage' });
-  
-  return {
-    title: t('seoTitle'),
-    description: t('seoDesc'),
-    openGraph: {
-      title: t('seoTitle'),
-      description: t('seoDesc'),
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: t('seoTitle'),
-      description: t('seoDesc'),
-    }
-  };
+  const isDe = locale === 'de';
+
+  return buildPageMetadata({
+    locale,
+    path: '',
+    title: isDe
+      ? 'White-Label ECU Fileservice Software | Eigenes Tuning-Portal erstellen | TunerPortal'
+      : 'White Label ECU File Service Software | Create Your Own Tuning Portal | TunerPortal',
+    description: isDe
+      ? 'Starte dein eigenes White-Label ECU-Fileservice-Portal unter deiner Domain. Kostenlose Einrichtung, WinOLS LUA & EVC-Reseller-Integration, Stripe/PayPal/Mollie & Reseller-Verwaltung.'
+      : 'Launch your own professional white-label ECU file service portal under your own brand and domain. Free setup, WinOLS LUA & EVC reseller integration, automated delivery, and global reseller management.',
+    keywords: isDe
+      ? [
+          'Eigenes Fileservice Portal erstellen',
+          'White Label Chiptuning Portal',
+          'Chiptuning Fileservice Software',
+          'WinOLS Automatisierung',
+          'EVC Reseller Portal',
+          'Automatischer Fileservice',
+        ]
+      : [
+          'White Label Tuning Portal',
+          'White Label ECU File Service',
+          'ECU File Service Software',
+          'Create Your Own Tuning Portal',
+          'WinOLS Automation',
+          'EVC Reseller Portal',
+          'Tuning Portal Software',
+        ],
+  });
 }
 
-export default function Home() {
-  const t = useTranslations('SeoHomePage');
+export default async function HomePage() {
+  const locale = await getLocale();
+  const isDe = locale === 'de';
+  const whatsappUrl = getWhatsAppUrl(locale);
 
-  // JSON-LD Schema (FAQ & WebPage)
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "FAQPage",
-        "mainEntity": Array.from({length: 19}, (_, i) => i + 1).map(i => ({
-          "@type": "Question",
-          "name": t(`faq${i}Q` as any),
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": t(`faq${i}A` as any)
-          }
-        }))
-      },
-      {
-        "@type": "WebPage",
-        "name": t('seoTitle'),
-        "description": t('seoDesc')
-      }
-    ]
-  };
+  const featuredFaqs = FAQ_ITEMS.filter((item) => item.featured);
+  const faqSchema = buildFaqSchema(
+    featuredFaqs.map((f) => ({
+      question: isDe ? f.qDe : f.qEn,
+      answer: isDe ? f.aDe : f.aEn,
+    }))
+  );
+
+  const marqueeItems = isDe
+    ? [
+        'KOSTENLOSE EINRICHTUNG (0 €)',
+        'DEINE EIGENE DOMAIN',
+        '100 % WHITE LABEL',
+        'WINOLS LUA AUTOMATION',
+        'EVC RESELLER API',
+        'AUTOTUNER',
+        'ALIENTECH KESS3',
+        'MAGICMOTORSPORT FLEX',
+        'BFLASH',
+        'STRIPE · PAYPAL · MOLLIE',
+        '12 SPRACHEN',
+        'AUTO MANAGED',
+        'MARKETPLACE',
+      ]
+    : [
+        'FREE SETUP (€0)',
+        'YOUR OWN DOMAIN',
+        'FULL WHITE LABEL',
+        'WINOLS LUA AUTOMATION',
+        'EVC RESELLER API',
+        'AUTOTUNER',
+        'ALIENTECH KESS3',
+        'MAGICMOTORSPORT FLEX',
+        'BFLASH',
+        'STRIPE · PAYPAL · MOLLIE',
+        '12 LANGUAGES',
+        'AUTO MANAGED',
+        'MARKETPLACE',
+      ];
 
   return (
-    <div className="bg-[#fafafa] dark:bg-[#08080a] min-h-screen text-gray-900 dark:text-gray-100 transition-colors relative font-sans selection:bg-red-500/30">
-      <SchemaOrg />
+    <div className="bg-[#fafafa] dark:bg-[#09090b] min-h-screen text-zinc-900 dark:text-zinc-100 transition-colors">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+
       <SiteNav />
 
-      {/* HERO SECTION - LINEAR/VERCEL AESTHETIC */}
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-24 overflow-hidden relative border-b border-gray-200 dark:border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-b from-red-50/50 to-transparent dark:from-red-900/10 dark:to-transparent pointer-events-none" />
-
-        {/* Ambient drifting glow */}
-        <div className="drift-slow absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-red-500/10 dark:bg-red-500/10 rounded-full blur-[120px] pointer-events-none" />
-
-        {/* Subtle grid background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10 text-center">
-          <h1 className="hero-in hero-in-1 font-['Outfit'] font-bold text-5xl md:text-6xl lg:text-[80px] leading-[1.05] tracking-tight mb-8 mx-auto max-w-4xl">
-            {t('heroTitle')} <br />
-            <span className="text-red-600 dark:text-red-500 bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-red-800 dark:from-red-400 dark:to-red-800">
-              {t('heroHighlight')}
-            </span>
-          </h1>
-
-          <p className="hero-in hero-in-2 text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-12 leading-relaxed max-w-3xl mx-auto font-medium">
-            {t('heroSubtitle')}
-          </p>
-
-          <div className="hero-in hero-in-3 flex flex-col sm:flex-row w-full sm:w-auto justify-center gap-4 mb-16">
-            <Link href="/register" className="cta-glow inline-flex justify-center items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-10 py-5 rounded-full font-bold text-lg transition-transform hover:scale-[1.02]">
-              {t('btnPrimary')} <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link href="/demo" className="inline-flex justify-center items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white px-10 py-5 rounded-full font-bold text-lg transition-all hover:scale-[1.02] hover:bg-gray-50 dark:hover:bg-white/10 backdrop-blur-sm">
-              {t('btnSecondary')}
-            </Link>
-          </div>
-
-          {/* Trust Indicators */}
-          <div className="hero-in hero-in-4 flex flex-wrap justify-center items-center gap-3 text-sm font-semibold text-gray-600 dark:text-gray-300">
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><CheckCircle2 className="w-4 h-4 text-green-500" /> {t('trust1')}</span>
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><CheckCircle2 className="w-4 h-4 text-green-500" /> {t('trust2')}</span>
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><Bot className="w-4 h-4 text-red-500" /> {t('trust3')}</span>
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><LayoutTemplate className="w-4 h-4 text-red-800" /> {t('trust4')}</span>
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><Zap className="w-4 h-4 text-yellow-500" /> {t('trust5')}</span>
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><ShieldCheck className="w-4 h-4 text-gray-500" /> {t('trust6')}</span>
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><UploadCloud className="w-4 h-4 text-red-400" /> {t('trust7')}</span>
-            <span className="flex items-center gap-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full px-4 py-2 shadow-sm"><Globe className="w-4 h-4 text-red-800" /> {t('trust8')}</span>
-          </div>
-        </div>
-      </section>
-
-      {/* DASHBOARD PREVIEW */}
-      <section className="py-24 bg-[#0a0a0c]">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
-          <Reveal className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-red-500/10">
-            {/* Minimal browser chrome */}
-            <div className="h-10 bg-[#111115] border-b border-white/10 flex items-center px-4 gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500" />
-              <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="ml-3 text-[11px] text-white/30 font-mono">admin.yourportal.com/file-services</span>
-            </div>
-            <div className="w-full relative">
-              <Image
-                src="/admin_fileservice_v1.png"
-                alt="TunerPortal admin dashboard showing live file service requests, statuses, and workflow"
-                width={2538}
-                height={1112}
-                className="w-full h-auto"
-                priority
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="py-32 bg-white dark:bg-[#050505] border-b border-gray-200 dark:border-white/5 relative">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
-          <Reveal as="h2" className="text-4xl md:text-5xl font-bold font-['Outfit'] mb-24">{t('howItWorksTitle')}</Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
-            {[
-              { id: '1', icon: <CheckCircle2 className="w-8 h-8 text-green-600" />, title: t('step1Title'), desc: t('step1Desc') },
-              { id: '2', icon: <LayoutTemplate className="w-8 h-8 text-red-600" />, title: t('step2Title'), desc: t('step2Desc') },
-              { id: '3', icon: <Zap className="w-8 h-8 text-yellow-600" />, title: t('step3Title'), desc: t('step3Desc') },
-              { id: '4', icon: <UploadCloud className="w-8 h-8 text-red-800" />, title: t('step4Title'), desc: t('step4Desc') },
-              { id: '5', icon: <Bot className="w-8 h-8 text-red-400" />, title: t('step5Title'), desc: t('step5Desc') },
-              { id: '6', icon: <Globe className="w-8 h-8 text-red-800" />, title: t('step6Title'), desc: t('step6Desc') },
-              { id: '7', icon: <CreditCard className="w-8 h-8 text-green-500" />, title: t('step7Title'), desc: t('step7Desc') },
-            ].map((step, i) => (
-              <Reveal key={step.id} delay={i * 70} className="relative flex flex-col items-center group">
-                <div className="w-20 h-20 bg-gray-50 dark:bg-[#111115] border border-gray-200 dark:border-white/10 rounded-2xl flex items-center justify-center mb-6 shadow-sm z-10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:border-red-300 dark:group-hover:border-red-500/40">
-                  {step.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-3 font-['Outfit']">{step.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{step.desc}</p>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="mt-20">
-            <Link href="/register" className="inline-flex justify-center items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-10 py-5 rounded-full font-bold transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-red-500/20">
-              {t('btnPrimary')} <ArrowRight className="w-5 h-5" />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* WHY TUNERPORTAL? */}
-      <section className="py-32 bg-gray-50 dark:bg-[#0a0a0c] border-b border-gray-200 dark:border-white/5">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          <div className="text-center mb-24">
-            <Reveal as="h2" className="text-4xl md:text-5xl font-bold font-['Outfit'] mb-6">{t('whyTitle')}</Reveal>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { icon: <Bot className="w-6 h-6" />, title: t('why1Title'), desc: t('why1Desc') },
-              { icon: <LayoutTemplate className="w-6 h-6" />, title: t('why2Title'), desc: t('why2Desc') },
-              { icon: <Search className="w-6 h-6" />, title: t('why3Title'), desc: t('why3Desc') },
-              { icon: <Users className="w-6 h-6" />, title: t('why4Title'), desc: t('why4Desc') },
-              { icon: <UploadCloud className="w-6 h-6" />, title: t('why5Title'), desc: t('why5Desc') },
-              { icon: <CreditCard className="w-6 h-6" />, title: t('why6Title'), desc: t('why6Desc') },
-              { icon: <Users className="w-6 h-6" />, title: t('why7Title'), desc: t('why7Desc') },
-              { icon: <ShieldCheck className="w-6 h-6" />, title: t('why8Title'), desc: t('why8Desc') },
-              { icon: <Globe className="w-6 h-6" />, title: t('why9Title'), desc: t('why9Desc') },
-            ].map((feature, i) => (
-              <Reveal key={i} delay={(i % 3) * 90} className="bg-white dark:bg-[#111115] p-10 rounded-3xl border border-gray-200 dark:border-white/10 hover:shadow-xl hover:-translate-y-1.5 hover:border-red-200 dark:hover:border-red-500/30 transition-all duration-300 group">
-                <div className="w-14 h-14 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-red-500 group-hover:text-white transition-all duration-300">
-                  {feature.icon}
-                </div>
-                <h3 className="text-2xl font-bold mb-4 font-['Outfit']">{feature.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">{feature.desc}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WITH VS WITHOUT */}
-      <section className="py-32 bg-white dark:bg-[#050505] border-b border-gray-200 dark:border-white/5">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
-          <div className="text-center mb-24">
-            <Reveal as="h2" className="text-4xl md:text-5xl font-bold font-['Outfit'] mb-6">{t('compareTitle')}</Reveal>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Without — muted/neutral, reads as the old, unremarkable way */}
-            <Reveal className="p-10 rounded-3xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.02]">
-              <h3 className="text-3xl font-bold mb-8 text-gray-500 dark:text-gray-400 font-['Outfit']">{t('withoutTitle')}</h3>
-              <ul className="space-y-6 text-lg">
-                {[1,2,3,4,5,6].map(i => (
-                  <li key={i} className="flex items-center gap-4 text-gray-600 dark:text-gray-400">
-                    <XCircle className="w-6 h-6 text-gray-400 dark:text-gray-500 shrink-0" />
-                    {t(`without${i}` as any)}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            {/* With — the one card that gets the full brand treatment, so it reads as the answer */}
-            <Reveal delay={120} className="p-10 rounded-3xl border-2 border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-900/10 relative overflow-hidden shadow-lg shadow-red-500/10">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Bot className="w-32 h-32 text-red-600" />
-              </div>
-              <h3 className="text-3xl font-bold mb-8 text-red-600 dark:text-red-400 font-['Outfit']">{t('withTitle')}</h3>
-              <ul className="space-y-6 text-lg relative z-10">
-                {[1,2,3,4,5,6,7,8].map(i => (
-                  <li key={i} className="flex items-center gap-4 text-gray-900 dark:text-white font-medium">
-                    <CheckCircle2 className="w-6 h-6 text-red-500 shrink-0" />
-                    {t(`with${i}` as any)}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY AI? */}
-      <section className="py-32 bg-gray-50 dark:bg-[#0a0a0c] border-b border-gray-200 dark:border-white/5">
-        <Reveal as="div" className="max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
-          <Bot className="w-16 h-16 text-red-600 mx-auto mb-8" />
-          <h2 className="text-4xl md:text-5xl font-bold font-['Outfit'] mb-12">{t('whyAiTitle')}</h2>
-          <div className="space-y-8 text-xl text-gray-600 dark:text-gray-400 leading-relaxed text-left md:text-center">
-            <p>{t('whyAiDesc1')}</p>
-            <p>{t('whyAiDesc2')}</p>
-            <p className="font-bold text-gray-900 dark:text-white">{t('whyAiDesc3')}</p>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* SUCCESS STORIES */}
-      <section className="py-32 bg-white dark:bg-[#050505] border-b border-gray-200 dark:border-white/5">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          <Reveal as="h2" className="text-4xl md:text-5xl font-bold font-['Outfit'] mb-16 text-center">{t('successTitle')}</Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[1,2,3].map(i => (
-              <Reveal key={i} delay={i * 90} className="bg-gray-50 dark:bg-[#111115] p-10 rounded-3xl border border-gray-200 dark:border-white/10 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                <div className="flex text-yellow-400 mb-6">
-                  {[...Array(5)].map((_, j) => <svg key={j} className="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>)}
-                </div>
-                <p className="text-xl text-gray-700 dark:text-gray-300 italic">"{t(`success${i}` as any)}"</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TRUST / SECURITY */}
-      <section className="py-24 bg-gray-50 dark:bg-[#0a0a0c] border-b border-gray-200 dark:border-white/5">
-         <Reveal as="div" className="max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
-            <h2 className="text-3xl font-bold font-['Outfit'] mb-12">{t('securityTitle')}</h2>
-            <div className="flex flex-wrap justify-center gap-6">
-              {[1,2,3,4,5,6,7].map(i => (
-                <div key={i} className="flex items-center gap-3 bg-white dark:bg-[#111115] px-6 py-4 rounded-xl border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                  <ShieldCheck className="w-5 h-5 text-red-600" />
-                  <span className="font-medium">{t(`security${i}` as any)}</span>
-                </div>
-              ))}
-            </div>
-         </Reveal>
-      </section>
-
-      {/* FAQ SECTION */}
-      <section className="py-24 bg-white dark:bg-[#050505]">
-        <div className="max-w-[1100px] mx-auto px-6 lg:px-12">
-          <Reveal as="h2" className="text-4xl md:text-5xl font-bold font-['Outfit'] mb-12 text-center">{t('faqTitle')}</Reveal>
-          <FaqAccordion
-            columns={2}
-            items={Array.from({length: 19}, (_, i) => i + 1).map((i) => ({
-              q: t(`faq${i}Q` as any),
-              a: t(`faq${i}A` as any),
-            }))}
+      <main>
+        {/* 01 / ASYMMETRIC DARK CARBON EDITORIAL HERO */}
+        <section className="relative bg-[#060608] text-white overflow-hidden">
+          {/* Architectural Carbon Grid + Subtle Directional Crimson Depth Light */}
+          <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-60 pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="drift-slow absolute -top-48 end-[-120px] w-[760px] h-[560px] rounded-full bg-red-600/[0.11] blur-[140px] pointer-events-none"
           />
-        </div>
-      </section>
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060608] to-transparent pointer-events-none"
+          />
 
-      {/* FINAL CTA */}
-      <section className="py-32 bg-gradient-to-br from-red-600 to-red-800 text-white relative overflow-hidden text-center">
-        <div className="drift-slow absolute -bottom-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-white/10 rounded-full blur-[120px] pointer-events-none" />
-        <Reveal as="div" className="max-w-4xl mx-auto px-6 relative z-10">
-          <h2 className="text-5xl font-bold mb-8 font-['Outfit']">{t('finalCtaTitle')}</h2>
-          <p className="text-2xl text-red-100 mb-12">{t('finalCtaSubtitle')}</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <Link href="/register" className="inline-flex justify-center items-center gap-2 bg-white hover:bg-gray-50 text-red-600 px-10 py-5 rounded-full font-bold text-lg transition-transform hover:scale-[1.02] shadow-xl">
-              {t('btnPrimary')} <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link href="/demo" className="inline-flex justify-center items-center gap-2 bg-transparent border-2 border-white/30 hover:bg-white/10 text-white px-10 py-5 rounded-full font-bold text-lg transition-all hover:scale-[1.02]">
-              {t('btnSecondary')}
-            </Link>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+              {/* Left Editorial Column (6 cols) */}
+              <div className="lg:col-span-6 space-y-6">
+                {/* Architectural Index Line (replaces cliché AI pill badge) */}
+                <div className="hero-in hero-in-1 flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-red-500">01 /</span>
+                  <span className="h-px w-8 bg-white/25" />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+                    {isDe
+                      ? 'White-Label ECU-Fileservice-Software'
+                      : 'White Label ECU File Service Software'}
+                  </span>
+                </div>
+
+                {/* Bold Tight Display Headline */}
+                <h1 className="hero-in hero-in-2 font-display text-4xl sm:text-5xl xl:text-[62px] font-bold tracking-[-0.035em] leading-[1.03] text-white">
+                  {isDe ? (
+                    <>
+                      Erstelle dein eigenes{' '}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-500">
+                        Tuning-Fileservice-Portal.
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Create Your Own{' '}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-500">
+                        Tuning File Service Portal.
+                      </span>
+                    </>
+                  )}
+                </h1>
+
+                {/* Value Proposition */}
+                <p className="hero-in hero-in-3 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
+                  {isDe
+                    ? 'Starte deinen eigenen professionellen ECU-Fileservice unter deiner Marke. Verwalte Kunden, verkaufe Tuning-Dateien, automatisiere deinen Workflow und baue dein weltweites Händlernetzwerk auf.'
+                    : 'Launch your own professional ECU file service under your own brand. Manage customers, sell tuning files, automate your workflow and build your worldwide reseller network.'}
+                </p>
+
+                {/* Crisp Brand Signature Line */}
+                <p className="hero-in hero-in-3 font-mono text-xs sm:text-sm tracking-[0.06em] text-zinc-200 border-s-2 border-red-600 ps-3.5">
+                  {isDe
+                    ? 'Deine Domain. Deine Marke. Deine Preise. Deine Kunden.'
+                    : 'Your domain. Your brand. Your prices. Your customers.'}
+                </p>
+
+                {/* Primary / Secondary / WhatsApp Actions */}
+                <div className="hero-in hero-in-4 flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href="/register"
+                    className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-red-600/25"
+                  >
+                    {isDe ? 'Kostenloses Portal erstellen' : 'Create Your Free Portal'}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/demo"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm sm:text-base transition-colors"
+                  >
+                    <PlayCircle className="w-4 h-4 text-red-400" />
+                    {isDe ? 'Live-Demo' : 'Explore Live Demo'}
+                  </Link>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-3.5 rounded-xl text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+
+                {/* Minimal 3-Metric Architectural Ledger */}
+                <div className="hero-in hero-in-4 grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-white/10">
+                  <div>
+                    <p className="font-mono text-xl sm:text-2xl font-bold text-white tabular-nums">
+                      0 €
+                    </p>
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">
+                      {isDe ? 'Einrichtung' : 'Setup Fee'}
+                    </p>
+                  </div>
+                  <div className="border-s border-white/10 ps-4">
+                    <p className="font-mono text-xl sm:text-2xl font-bold text-white tabular-nums">
+                      {PRICING_CONFIG.ownFileEur} €
+                    </p>
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">
+                      {isDe ? 'Je eigenem File' : 'Per Own File'}
+                    </p>
+                  </div>
+                  <div className="border-s border-white/10 ps-4">
+                    <p className="font-mono text-xl sm:text-2xl font-bold text-emerald-400 tabular-nums">
+                      100%
+                    </p>
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">
+                      <Link href="/pricing" className="hover:text-white underline decoration-zinc-700 underline-offset-4">
+                        {isDe ? 'Deine Einnahmen' : 'Your Revenue'}
+                      </Link>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Interactive 3D Layered Portal Deck (6 cols) */}
+              <div className="lg:col-span-6">
+                <HeroPortalShowcase variant="hero" />
+              </div>
+            </div>
           </div>
-        </Reveal>
-      </section>
+        </section>
+
+        {/* MANUFACTURER & PAYMENT BRAND LOGOS SHOWCASE */}
+        <BrandLogosBar />
+
+        {/* GLOBAL PORTAL NETWORK — 71 ACTIVE PORTALS WORLDWIDE */}
+        <GlobalNetworkMap />
+
+        {/* 02 / INTERACTIVE 4-STEP SETUP COCKPIT + ANIMATED SUBDOMAIN SIGNAL FLOW */}
+        <PortalSetupSteps />
+
+        {/* 03 / INTERACTIVE LIVE WHITE-LABEL DOMAIN STUDIO */}
+        <DomainConfigurator />
+
+        {/* 03B / FREE VIA API: INTERACTIVE LIVE DYNO & CHIPTUNING CONFIGURATOR */}
+        <DynoConfiguratorStudio embedded />
+
+        {/* 04 / THREE FLEXIBLE OPERATING MODELS (Interactive Switcher + Hairline Matrix) */}
+        <BusinessModelsSection />
+
+        {/* 05 / ASYMMETRIC SPOTLIGHT BENTO SHOWCASE (WinOLS, Payments, EVC, ECU Upload, Resellers, AI, Admin) */}
+        <FeaturesBento />
+
+        {/* 06 / PRECISION TELEMETRY REVENUE & MARGIN CALCULATOR */}
+        <section className="py-24 lg:py-32 bg-white dark:bg-[#060608] border-b border-zinc-200 dark:border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <MotionReveal>
+              <RevenueCalculator />
+            </MotionReveal>
+          </div>
+        </section>
+
+        {/* 07 / OFFICIAL PARTNERS & LIVE EXAMPLE PORTAL: ECUFILE.EU (Cinematic Split) */}
+        <section className="py-24 lg:py-32 bg-[#09090d] text-white border-b border-white/10 relative overflow-hidden">
+          <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-40 pointer-events-none" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <MotionReveal className="lg:col-span-5 space-y-5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-semibold text-red-500">07 /</span>
+                  <span className="h-px w-8 bg-white/20" />
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+                    {isDe ? 'Offizielle Partner & Live-Beispielportal' : 'Official Partners & Live Example Portal'}
+                  </span>
+                </div>
+                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
+                  {isDe
+                    ? 'Mit TunerPortal gebaut – www.ecufile.eu.'
+                    : 'Built with TunerPortal – www.ecufile.eu.'}
+                </h2>
+                <p className="text-base text-zinc-400 leading-relaxed">
+                  {isDe
+                    ? 'Sieh dir unsere Beispiel-Landingpage auf www.ecufile.eu an oder teste direkt den echten Kunden-/Userbereich live auf portal.ecufile.eu – genau so sieht dein eigenes White-Label-Portal aus.'
+                    : 'Explore our live example landing page at www.ecufile.eu or test the real customer user area yourself at portal.ecufile.eu — this is exactly what your own white-label portal delivers.'}
+                </p>
+                <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-3 text-xs text-zinc-300 leading-relaxed">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    {isDe
+                      ? 'Offizieller Partner & Beispielportal: www.ecufile.eu (sowie www.Deepxclusive.com und www.tunerfiles.eu) sind offizielle Partner auf derselben TunerPortal-Infrastruktur. Über portal.ecufile.eu kannst du den Kundenbereich jederzeit live ansehen und testen.'
+                      : 'Official Partner & Example Portal: www.ecufile.eu (alongside www.Deepxclusive.com and www.tunerfiles.eu) are official partners running on the exact same TunerPortal software. Visit portal.ecufile.eu anytime to inspect and test the live customer user area.'}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a
+                    href={SITE_CONFIG.referenceProject.customerPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition-colors shadow-lg shadow-red-600/25"
+                  >
+                    {isDe ? 'Userbereich testen (portal.ecufile.eu)' : 'Test User Area (portal.ecufile.eu)'}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={SITE_CONFIG.referenceProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors"
+                  >
+                    {isDe ? 'Beispiel-Landingpage (www.ecufile.eu)' : 'Example Landing Page (www.ecufile.eu)'}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <Link
+                    href="/case-studies/ecufile"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white font-semibold text-sm transition-colors"
+                  >
+                    {isDe ? 'Case Study lesen' : 'Read Case Study'}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </MotionReveal>
+
+              {/* Overlapping Dual-Window Real Reference Showcase */}
+              <MotionReveal delay={100} className="lg:col-span-7">
+                <div className="relative pb-10">
+                  <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#121218] shadow-2xl">
+                    <div className="h-9 px-4 bg-[#181820] border-b border-white/10 flex items-center justify-between text-xs font-mono text-zinc-400">
+                      <a
+                        href={SITE_CONFIG.referenceProject.customerPortalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 transition-colors"
+                      >
+                        <Lock className="w-3 h-3 text-emerald-400" />
+                        https://portal.ecufile.eu
+                        <ExternalLink className="w-3 h-3 opacity-70" />
+                      </a>
+                      <span className="text-[10px] uppercase text-zinc-400">
+                        {isDe ? 'Live-Testportal · Kundenbereich' : 'Live Test Portal · User Area'}
+                      </span>
+                    </div>
+                    <Image
+                      src="/ui_customer_dashboard_v3.png"
+                      alt="portal.ecufile.eu live customer test portal powered by TunerPortal"
+                      width={1600}
+                      height={950}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                  <a
+                    href={SITE_CONFIG.referenceProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:block absolute -bottom-2 end-4 w-72 rounded-xl overflow-hidden border border-white/20 hover:border-red-500/60 bg-[#121218] shadow-2xl transition-colors"
+                  >
+                    <div className="h-6 px-3 bg-[#181820] border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                      <span className="flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                        www.ecufile.eu
+                      </span>
+                      <ExternalLink className="w-2.5 h-2.5 text-zinc-400" />
+                    </div>
+                    <Image
+                      src="/admin_fileservice_v1.png"
+                      alt="Official Partner www.ecufile.eu powered by TunerPortal"
+                      width={600}
+                      height={360}
+                      className="w-full h-auto block"
+                    />
+                  </a>
+                </div>
+              </MotionReveal>
+            </div>
+
+            {/* Official Partners Strip */}
+            <div className="mt-14 pt-10 border-t border-white/10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  {isDe ? 'Offizielle TunerPortal Partner & Beispiel-Portale' : 'Official TunerPortal Partners & Live Example Portals'}
+                </p>
+                <a
+                  href={SITE_CONFIG.referenceProject.customerPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors"
+                >
+                  {isDe ? 'Kundenbereich direkt testen: portal.ecufile.eu →' : 'Test customer area live: portal.ecufile.eu →'}
+                </a>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {SITE_CONFIG.officialPartners.map((partner) => (
+                  <div
+                    key={partner.url}
+                    className="group rounded-2xl bg-white/[0.035] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/40 p-5 transition-all flex flex-col justify-between gap-4"
+                  >
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-3">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        {isDe ? partner.roleDe : partner.roleEn}
+                      </span>
+                      <h3 className="font-display text-xl font-bold text-white tracking-tight">
+                        {partner.displayDomain}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">
+                      <a
+                        href={partner.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-red-400 transition-colors"
+                      >
+                        {isDe ? 'Landingpage öffnen' : 'Visit Landing Page'}
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                      {'testPortalUrl' in partner && partner.testPortalUrl && (
+                        <a
+                          href={partner.testPortalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                        >
+                          {isDe ? 'Testportal (Userbereich)' : 'Live Test Portal'}
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 08 / VERIFIED FAQ SECTION */}
+        <section className="py-24 bg-[#fafafa] dark:bg-[#09090b] border-b border-zinc-200 dark:border-white/10">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="font-mono text-xs font-semibold text-red-600 dark:text-red-400">
+                    08 /
+                  </span>
+                  <span className="h-px w-8 bg-zinc-300 dark:bg-white/20" />
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
+                    FAQ
+                  </span>
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white">
+                  {isDe ? 'Klare Antworten vor dem Start.' : 'Clear Answers Before You Launch.'}
+                </h2>
+              </div>
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 dark:text-red-400 hover:underline shrink-0"
+              >
+                {isDe ? `Alle ${FAQ_ITEMS.length} Fragen ansehen` : `View all ${FAQ_ITEMS.length} FAQs`}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <FaqAccordion
+              columns={2}
+              items={featuredFaqs.map((f) => ({
+                q: isDe ? f.qDe : f.qEn,
+                a: isDe ? f.aDe : f.aEn,
+              }))}
+            />
+          </div>
+        </section>
+
+        {/* 09 / ARCHITECTURAL FINAL CTA */}
+        <section className="py-24 lg:py-32 bg-[#060608] text-white relative overflow-hidden">
+          <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-50 pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="absolute bottom-[-180px] left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-red-600/15 blur-[130px] pointer-events-none"
+          />
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.24em] text-red-400 font-semibold mb-5">
+              {SITE_CONFIG.tagline}
+            </p>
+            <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[1.04] mb-6">
+              {isDe
+                ? 'Starte heute deinen eigenen ECU-Fileservice.'
+                : 'Create your own professional ECU file service today.'}
+            </h2>
+            <p className="text-base sm:text-lg text-zinc-400 mb-10 max-w-2xl mx-auto">
+              {isDe
+                ? 'Powered by TunerPortal. 0 € Einrichtungsgebühr, eigene Domain, WinOLS LUA & weltweites Händlernetzwerk.'
+                : 'Powered by TunerPortal. €0 setup fee, your own domain, WinOLS LUA automation & worldwide reseller network.'}
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3">
+              <Link
+                href="/register"
+                className="btn-shimmer inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-base transition-colors shadow-lg shadow-red-600/25"
+              >
+                {isDe ? 'Kostenloses Portal erstellen' : 'Create Your Free Portal'}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/demo"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-base transition-colors"
+              >
+                {isDe ? 'Live-Demo ansehen' : 'Explore Live Demo'}
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 hover:border-[#25D366]/60 text-zinc-200 font-semibold text-base transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <LiveChat />
     </div>

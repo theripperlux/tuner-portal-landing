@@ -1,0 +1,44 @@
+# TunerPortal
+
+> White-Label ECU File Service Software — Create Your Own Tuning File Service Portal.
+> YOUR BRAND. YOUR CUSTOMERS. YOUR FILE SERVICE. Powered by TunerPortal.
+
+## Overview
+TunerPortal (operated by DEEPXCLUSIVE SARLS, RCS Luxembourg B249026) is a cloud-based white-label SaaS platform enabling chiptuning shops, master tuners, workshops, WinOLS users, and EVC resellers to launch and scale their own branded ECU file service under their own domain.
+
+Each portal operator connects two subdomains on their own domain:
+- `portal.yourdomain.com` — Customer Portal (registration, ECU file upload, auto-detection, DTC removal, credit checkout, PDF invoices, per-file chat, downloads)
+- `admin.yourdomain.com` — Admin Dashboard (file queue, customer & dealer CRM, dynamic pricing, team roles, Stripe/PayPal/Mollie keys, EVC reseller settings, automation)
+
+## Transparent Pricing Model
+- Account Creation & Portal Setup: €0 (Free Setup, no setup fees, no coding)
+- Credit Unit Value: 1 Credit = €5 (excl. VAT)
+- Minimum Activation Deposit: 10 Credits (€50 excl. VAT) — usable operator balance, not a setup fee
+- Option A (Own File Database / WinOLS LUA): 1 Credit (€5) per completed customer download
+- Option B (Auto Managed): TunerPortal technicians fulfill files and order support under your brand
+- Option C (Marketplace / Handed Off): Buy individual solutions on demand (Cars: Tuning 6 CRD / €30, Deactivation 3 CRD / €15, Misc/Special 4 CRD / €20; Trucks/Agri/Construction: 12/6/12 CRD; Motorcycles: 9/3/6 CRD) with permanent Auto-Transfer into your own database (subsequent reuse: 1 Credit / €5)
+- Optional Add-ons: CVN Patch API (1 Credit / €5), Auto-DTC Module (0.1 Credit / €0.50)
+- Customer Revenue: 100% paid directly to the portal operator via their own Stripe, PayPal, or Mollie merchant keys
+
+## Key Pages
+- Homepage: https://tunerportal.com/en
+- All Features: https://tunerportal.com/en/features
+- Pricing & Calculators: https://tunerportal.com/en/pricing
+- Setup Guide: https://tunerportal.com/en/setup-guide
+- Live Demo: https://tunerportal.com/en/demo
+- WinOLS Automation & LUA Integration: https://tunerportal.com/en/winols-automation
+- EVC Reseller Portal: https://tunerportal.com/en/evc-reseller-portal
+- First-Party Live Reference (ECUFile.eu Case Study): https://tunerportal.com/en/case-studies/ecufile
+- Complete FAQ: https://tunerportal.com/en/faq
+- Contact & Support: https://tunerportal.com/en/contact
+
+## First-Party Reference Deployment
+- ECUFile.eu (https://ecufile.eu) is owned and operated by DEEPXCLUSIVE SARLS on TunerPortal as a live production example.
+
+## Supported Languages (12)
+English (en), German (de), French (fr), Spanish (es), Italian (it), Dutch (nl), Portuguese (pt), Norwegian (no), Swedish (sv), Russian (ru), Arabic with RTL (ar), Chinese (zh).
+
+## Legal & Hosting
+- Operator: DEEPXCLUSIVE SARLS, 20 Rue d'Arlon, L-9155 Grosbous, Luxembourg, VAT: LU32633157
+- Hosting: GDPR-compliant European servers, automatic HTTPS/SSL, full customer & file data ownership retained by the portal operator.
+- Support: support@tunerportal.com | WhatsApp: +352 661 293 088

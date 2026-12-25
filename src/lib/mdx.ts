@@ -43,17 +43,27 @@ export function getAllMdxSlugs(type: string, locale: string): string[] {
     return [];
   }
 
-  const directory = path.join(contentDirectory, locale, type);
+  const localeDir = path.join(contentDirectory, locale, type);
+  const enDir = path.join(contentDirectory, 'en', type);
+  const deDir = path.join(contentDirectory, 'de', type);
 
-  if (!fs.existsSync(directory)) {
-    return [];
+  const slugs = new Set<string>();
+
+  if (fs.existsSync(localeDir)) {
+    for (const fileName of fs.readdirSync(localeDir)) {
+      if (fileName.endsWith('.mdx')) slugs.add(fileName.replace(/\.mdx$/, ''));
+    }
   }
 
-  const fileNames = fs.readdirSync(directory);
-  // Nur .mdx Dateien
-  return fileNames
-    .filter(fileName => fileName.endsWith('.mdx'))
-    .map(fileName => fileName.replace(/\.mdx$/, ''));
+  // Include English or German fallback articles when locale-specific folder is sparse/absent
+  const fallbackDir = locale === 'de' ? deDir : fs.existsSync(enDir) ? enDir : deDir;
+  if (fs.existsSync(fallbackDir)) {
+    for (const fileName of fs.readdirSync(fallbackDir)) {
+      if (fileName.endsWith('.mdx')) slugs.add(fileName.replace(/\.mdx$/, ''));
+    }
+  }
+
+  return Array.from(slugs);
 }
 
 /**
@@ -64,14 +74,15 @@ export function getMdxContent(type: string, locale: string, slug: string): MdxCo
     return null;
   }
 
-  let fullPath = path.join(contentDirectory, locale, type, `${slug}.mdx`);
+  const candidates = [
+    path.join(contentDirectory, locale, type, `${slug}.mdx`),
+    path.join(contentDirectory, 'en', type, `${slug}.mdx`),
+    path.join(contentDirectory, 'de', type, `${slug}.mdx`),
+  ];
 
-  if (!fs.existsSync(fullPath)) {
-    // Fallback to default 'de' language
-    fullPath = path.join(contentDirectory, 'de', type, `${slug}.mdx`);
-    if (!fs.existsSync(fullPath)) {
-      return null;
-    }
+  const fullPath = candidates.find((p) => fs.existsSync(p));
+  if (!fullPath) {
+    return null;
   }
 
   const fileContents = fs.readFileSync(fullPath, 'utf8');

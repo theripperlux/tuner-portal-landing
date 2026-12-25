@@ -1,144 +1,174 @@
-import { MetadataRoute } from 'next';
-import { contentRepository } from '../lib/api/LocalContentAdapter';
-import { getTranslationAlternates, getLocalizedContentPath } from '../i18n/routing';
-import { isContentPublic } from '../utils/contentUtils';
-import { integrations } from '../data/integrations';
-import { glossary } from '../data/glossary';
-import { getAllMdxSlugs } from '../lib/mdx';
+import type { MetadataRoute } from 'next';
+import { ACTIVE_LOCALES, SITE_URL } from '@/config/site';
+import { SEO_LANDING_SLUGS } from '@/data/seoLandingPages';
+import { contentRepository } from '@/lib/api/LocalContentAdapter';
+import { getTranslationAlternates, getLocalizedContentPath } from '@/i18n/routing';
+import { isContentPublic } from '@/utils/contentUtils';
+import { integrations } from '@/data/integrations';
+import { glossary } from '@/data/glossary';
+import { getAllMdxSlugs } from '@/lib/mdx';
 
-const locales = ['en', 'de', 'fr', 'es', 'it', 'nl', 'ar', 'zh', 'no', 'pt', 'ru', 'sv'];
-const domain = 'https://tunerportal.com';
+function buildAlternatesForPath(path: string) {
+  const clean = path === '' || path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
+  const languages: Record<string, string> = {};
+  for (const loc of ACTIVE_LOCALES) {
+    languages[loc] = `${SITE_URL}/${loc}${clean}`;
+  }
+  languages['x-default'] = `${SITE_URL}/en${clean}`;
+  return { languages };
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: MetadataRoute.Sitemap = [];
+  const now = new Date();
+  const seen = new Set<string>();
 
-  // Home Page
-  locales.forEach((locale) => {
-    routes.push({
-      url: `${domain}/${locale}`,
-      lastModified: new Date(),
+  const pushRoute = (entry: MetadataRoute.Sitemap[number]) => {
+    if (seen.has(entry.url)) return;
+    seen.add(entry.url);
+    routes.push(entry);
+  };
+
+  // 1. Homepage (all active locales with reciprocal hreflang + x-default)
+  const homeAlternates = buildAlternatesForPath('');
+  for (const locale of ACTIVE_LOCALES) {
+    pushRoute({
+      url: `${SITE_URL}/${locale}`,
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 1,
+      priority: 1.0,
+      alternates: homeAlternates,
     });
-  });
+  }
 
-  // Example Static Pages
-  const staticPages = [
-    '/pricing',
-    '/features',
-    '/register',
-    '/login',
-    '/ai-ecu-tuning',
-    '/tuning-file-service-software',
-    '/reseller-management',
-    '/start-ecu-tuning-business'
+  // 2. High-priority Core & Dedicated Landing Pages
+  const corePaths: { path: string; priority: number; freq: 'weekly' | 'monthly' }[] = [
+    { path: '/pricing', priority: 0.95, freq: 'weekly' },
+    { path: '/features', priority: 0.95, freq: 'weekly' },
+    { path: '/winols-automation', priority: 0.95, freq: 'weekly' },
+    { path: '/evc-reseller-portal', priority: 0.95, freq: 'weekly' },
+    { path: '/dyno-configurator', priority: 0.95, freq: 'weekly' },
+    { path: '/demo', priority: 0.9, freq: 'weekly' },
+    { path: '/setup-guide', priority: 0.9, freq: 'weekly' },
+    { path: '/case-studies/ecufile', priority: 0.9, freq: 'monthly' },
+    { path: '/case-studies', priority: 0.85, freq: 'monthly' },
+    { path: '/faq', priority: 0.9, freq: 'weekly' },
+    { path: '/contact', priority: 0.8, freq: 'monthly' },
+    { path: '/blog', priority: 0.85, freq: 'weekly' },
+    { path: '/winols-interceptor', priority: 0.85, freq: 'monthly' },
+    { path: '/ai-ecu-tuning', priority: 0.8, freq: 'monthly' },
+    { path: '/why-tunerportal', priority: 0.8, freq: 'monthly' },
+    { path: '/glossary', priority: 0.75, freq: 'monthly' },
+    { path: '/terms', priority: 0.4, freq: 'monthly' },
+    { path: '/privacy', priority: 0.4, freq: 'monthly' },
+    { path: '/imprint', priority: 0.4, freq: 'monthly' },
   ];
 
-  staticPages.forEach((page) => {
-    locales.forEach((locale) => {
-      routes.push({
-        url: `${domain}/${locale}${page}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-        priority: 0.8,
+  for (const item of corePaths) {
+    const alternates = buildAlternatesForPath(item.path);
+    for (const locale of ACTIVE_LOCALES) {
+      pushRoute({
+        url: `${SITE_URL}/${locale}${item.path}`,
+        lastModified: now,
+        changeFrequency: item.freq,
+        priority: item.priority,
+        alternates,
       });
-    });
-  });
+    }
+  }
 
-  // MDX SEO Landing Pages
-  locales.forEach((locale) => {
-    const lpSlugs = getAllMdxSlugs('landingpages', locale);
-    lpSlugs.forEach((slug) => {
-      routes.push({
-        url: `${domain}/${locale}/lp/${slug}`,
-        lastModified: new Date(),
+  // 3. Structured 2026 International SEO Landing Pages
+  for (const slug of SEO_LANDING_SLUGS) {
+    const path = `/${slug}`;
+    const alternates = buildAlternatesForPath(path);
+    for (const locale of ACTIVE_LOCALES) {
+      pushRoute({
+        url: `${SITE_URL}/${locale}${path}`,
+        lastModified: now,
         changeFrequency: 'weekly',
         priority: 0.9,
+        alternates,
       });
-    });
-  });
+    }
+  }
 
-  // MDX SEO Blog Posts
-  locales.forEach((locale) => {
-    const blogSlugs = getAllMdxSlugs('blog', locale);
-    blogSlugs.forEach((slug) => {
-      routes.push({
-        url: `${domain}/${locale}/blog/${slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      });
+  // 4. MDX Blog Posts (EN & DE canonical pools)
+  const enBlogSlugs = getAllMdxSlugs('blog', 'en');
+  for (const slug of enBlogSlugs) {
+    pushRoute({
+      url: `${SITE_URL}/en/blog/${slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
     });
-  });
+  }
+  const deBlogSlugs = getAllMdxSlugs('blog', 'de');
+  for (const slug of deBlogSlugs) {
+    pushRoute({
+      url: `${SITE_URL}/de/blog/${slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    });
+  }
 
-  // V3 Content Pages (Universal Engine)
+  // 5. Universal Content Engine Pages (Features & Solutions)
   const features = await contentRepository.getPublishedContent('feature');
   const solutions = await contentRepository.getPublishedContent('solution');
-  
   const allUniversalContent = [...features, ...solutions];
-  
-  // Group by translationGroupId to create hreflangs
-  const groupedContent: Record<string, any[]> = {};
-  allUniversalContent.forEach(f => {
-    if (f.excludeFromSitemap || !isContentPublic(f) || f.noIndex) return;
-    if (!groupedContent[f.translationGroupId]) {
-      groupedContent[f.translationGroupId] = [];
+
+  const groupedContent: Record<string, typeof allUniversalContent> = {};
+  for (const item of allUniversalContent) {
+    if (item.excludeFromSitemap || !isContentPublic(item) || item.noIndex) continue;
+    if (!groupedContent[item.translationGroupId]) {
+      groupedContent[item.translationGroupId] = [];
     }
-    groupedContent[f.translationGroupId].push(f);
-  });
+    groupedContent[item.translationGroupId].push(item);
+  }
 
-  Object.values(groupedContent).forEach((group) => {
+  for (const group of Object.values(groupedContent)) {
     const { alternates, xDefault } = getTranslationAlternates(group);
-
-    group.forEach(f => {
-      const currentPath = getLocalizedContentPath(f);
-      routes.push({
-        url: `${domain}${currentPath}`,
-        lastModified: new Date(f.updatedAt),
+    for (const item of group) {
+      const currentPath = getLocalizedContentPath(item);
+      pushRoute({
+        url: `${SITE_URL}${currentPath}`,
+        lastModified: new Date(item.updatedAt),
         changeFrequency: 'weekly',
-        priority: f.seo.priority || 0.9,
-        alternates: {
-          languages: Object.keys(alternates).length > 0 ? {
-            ...alternates,
-            'x-default': xDefault
-          } : undefined
-        }
+        priority: item.seo.priority || 0.85,
+        alternates:
+          Object.keys(alternates).length > 0
+            ? { languages: { ...alternates, 'x-default': xDefault } }
+            : undefined,
       });
-    });
-  });
+    }
+  }
 
-  // Integrations Pages (Legacy)
-  integrations.forEach((integration) => {
-    locales.forEach((locale) => {
-      routes.push({
-        url: `${domain}/${locale}/integrations/${integration.slug}`,
-        lastModified: new Date(),
+  // 6. Integrations & Glossary
+  for (const integration of integrations) {
+    const alternates = buildAlternatesForPath(`/integrations/${integration.slug}`);
+    for (const locale of ACTIVE_LOCALES) {
+      pushRoute({
+        url: `${SITE_URL}/${locale}/integrations/${integration.slug}`,
+        lastModified: now,
         changeFrequency: 'monthly',
         priority: 0.7,
+        alternates,
       });
-    });
-  });
+    }
+  }
 
-  // Glossary Pages (Legacy)
-  locales.forEach((locale) => {
-    routes.push({
-      url: `${domain}/${locale}/glossary`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    });
-  });
-  
-  glossary.forEach((item) => {
-    locales.forEach((locale) => {
-      routes.push({
-        url: `${domain}/${locale}/glossary/${item.term}`,
-        lastModified: new Date(),
+  for (const item of glossary) {
+    const alternates = buildAlternatesForPath(`/glossary/${item.term}`);
+    for (const locale of ACTIVE_LOCALES) {
+      pushRoute({
+        url: `${SITE_URL}/${locale}/glossary/${item.term}`,
+        lastModified: now,
         changeFrequency: 'monthly',
         priority: 0.6,
+        alternates,
       });
-    });
-  });
+    }
+  }
 
   return routes;
 }

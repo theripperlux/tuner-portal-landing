@@ -19,6 +19,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Password must be at least 8 characters." }, { status: 400 });
     }
 
+    const cleanPhone = typeof phone === "string" ? phone.trim() : "";
+    const phoneDigits = cleanPhone.replace(/[^\d]/g, "");
+    if (!cleanPhone.startsWith("+") || phoneDigits.length < 6) {
+      return NextResponse.json(
+        { error: "Please provide a valid mobile phone number including country calling code (e.g. +49 ...)." },
+        { status: 400 }
+      );
+    }
+
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) {
       return NextResponse.json({ error: "User already exists." }, { status: 400 });
@@ -46,7 +55,7 @@ export async function POST(req: Request) {
     // Notify Daniel per request
     await sendAdminNotification(
       "Neue Benutzerregistrierung auf Tunerportal",
-      `Ein neuer Benutzer hat sich registriert:\n\nName: ${fullName}\nFirma: ${companyName || 'Keine Angabe'}\nEmail: ${email}\nEuVat: ${euVat || 'Keine'}`
+      `Ein neuer Benutzer hat sich registriert:\n\nName: ${fullName}\nFirma: ${companyName || 'Keine Angabe'}\nEmail: ${email}\nTelefon: ${cleanPhone}\nLand: ${country || 'Keine Angabe'}\nEuVat: ${euVat || 'Keine'}`
     );
 
     return NextResponse.json({ user: { id: user.id, email: user.email } });

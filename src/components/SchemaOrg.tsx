@@ -37,10 +37,10 @@ export function SchemaOrg({ faq, breadcrumbs, isSoftware = true }: SchemaOrgProp
       "applicationCategory": "BusinessApplication",
       "offers": {
         "@type": "Offer",
-        "price": "49",
+        "price": "0",
         "priceCurrency": "EUR"
       },
-      "description": "The world's leading White-Label ECU Tuning Portal Software for B2B Chiptuning businesses."
+      "description": "White-Label ECU File Service Portal Software for B2B Chiptuning businesses. Free setup, credit-based usage."
     });
   }
 

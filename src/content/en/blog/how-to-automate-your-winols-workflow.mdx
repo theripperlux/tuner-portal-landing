@@ -1,0 +1,25 @@
+---
+title: "How to Automate Your WinOLS Workflow With the TunerPortal Interceptor"
+description: "Learn how to connect your local WinOLS installation and .ols project database to your white-label portal using the TunerPortal Interceptor & encrypted LUA automation."
+date: "2026-12-22"
+updatedAt: "2026-12-24"
+category: "Automation"
+author: "TunerPortal Engineering Team"
+---
+
+# How to Automate Your WinOLS Workflow
+
+For experienced Master Tuners, a local WinOLS library represents years of calibration work. Manually downloading files from WhatsApp, opening WinOLS, searching for similar software IDs, exporting `.bin` files, and emailing them back eats hours every day.
+
+## How the TunerPortal WinOLS Interceptor Works
+
+Instead of maintaining fragile hand-written LUA scripts, the Windows-based **TunerPortal Interceptor** connects your local WinOLS workstation directly to your portal:
+
+1. **Tenant Slug Monitoring**: Checks your secure tenant queue every 25 seconds for incoming customer files.
+2. **Automated LUA Execution**: Generates an encrypted LUA script per job, imports the original file into WinOLS, searches your local `.ols` projects using your configurable similarity threshold (default 80%+), and transfers matching mappacks.
+3. **Custom Renaming & Upload**: Exports `.bin` files, applies your naming conventions, and uploads finished files directly back to the customer order.
+4. **Timeout & Anti-Loop Safety**: If WinOLS stalls or finds no match within 2 minutes, the job aborts cleanly and opens a ticket in your Admin Dashboard so your calibrator can take over manually.
+
+## Privacy & Cost Clarity
+
+Your `.ols` project library remains strictly on your own Windows PC or Windows Server. Every completed customer download served from your own database costs just **1 Credit (€5 excl. VAT)** from your operator balance, while your customer pays you directly at your own pricing.

@@ -30,13 +30,14 @@ async function buildOnboardingUser(
 ) {
   const profile = await prisma.user.findUnique({
     where: { id: sessionUserId },
-    select: { companyName: true, phone: true, adminDomain: true, customerDomain: true },
+    select: { companyName: true, phone: true, country: true, adminDomain: true, customerDomain: true },
   });
 
   return {
     email: sessionEmail,
     companyName: profile?.companyName || '',
     phone: profile?.phone || '',
+    country: profile?.country || '',
     adminDomain: profile?.adminDomain || '',
     customerDomain: profile?.customerDomain || '',
     tenantStatus: context?.tenantStatus || 'not_started',
