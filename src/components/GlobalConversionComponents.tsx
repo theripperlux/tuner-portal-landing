@@ -148,7 +148,7 @@ export function GlobalConversionComponents() {
 
   // Do not show marketing WhatsApp widget over private authenticated dashboard/admin screens
   const isPrivateAppRoute =
-    pathname?.includes('/dashboard') || pathname?.includes('/admin') || pathname?.includes('/portal');
+    pathname?.includes('/dashboard') || pathname?.includes('/admin');
 
   useEffect(() => {
     const existing = readStoredConsent();

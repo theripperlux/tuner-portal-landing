@@ -3,35 +3,27 @@ import { Globe, KeyRound, Mail, MessageCircle, SearchX, UserRound } from 'lucide
 import { SiteNav } from '@/components/SiteNav';
 import { CUSTOMER_PORTAL_URL, SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
 import { buildPageMetadata } from '@/lib/seo';
-import { Link as PortalLink, redirect, type Locale } from '@/features/portal/navigation';
-import { PORTAL_PATHS } from '@/features/portal/auth/constants';
-import { getPortalSession } from '@/features/portal/auth/session';
-import { AuthCard } from '@/features/portal/components/auth-card';
-import { LoginForm } from '@/features/portal/components/login-form';
+import { Link } from '@/i18n/routing';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Portal' });
+  const t = await getTranslations({ locale, namespace: 'SignIn' });
   return buildPageMetadata({
     locale,
     path: '/login',
-    title: `${t('metaLoginTitle')} | TunerPortal`,
-    description: t('login.lead'),
+    title: `${t('metaTitle')} | TunerPortal`,
+    description: t('lead'),
     noIndex: true,
   });
 }
 
 /**
- * The one sign-in page: accounts without their own domain sign in here;
- * tenants with a domain (and their customers) find their own portal below.
+ * Nobody signs in on this site: tenants use their own admin panel, customers
+ * the customer portal. This page points each to the right place.
  */
 export default async function LoginPage() {
   const locale = await getLocale();
-  if (await getPortalSession()) {
-    return redirect({ href: PORTAL_PATHS.dashboard, locale: locale as Locale });
-  }
   const t = await getTranslations('SignIn');
-  const tp = await getTranslations('Portal');
 
   const help = [
     {
@@ -56,23 +48,19 @@ export default async function LoginPage() {
     <div className="bg-[#fafafa] dark:bg-[#09090b] min-h-screen text-fg">
       <SiteNav />
       <main>
-        <AuthCard
-          badge={tp('badge')}
-          title={tp('login.title')}
-          lead={tp('login.lead')}
-          footer={
-            <p>
-              {tp('login.noAccount')}{' '}
-              <PortalLink href="/register" className="font-semibold text-fg hover:text-brand">
-                {tp('login.register')}
-              </PortalLink>
-            </p>
-          }
-        >
-          <LoginForm />
-        </AuthCard>
+        <div className="mx-auto max-w-3xl px-4 pt-32 pb-8 text-center sm:px-6">
+          <h1 className="font-display text-3xl font-bold text-fg sm:text-4xl">{t('title')}</h1>
+          <p className="mt-3 text-fg-muted">{t('lead')}</p>
+        </div>
 
         <div className="mx-auto grid max-w-3xl gap-4 px-4 sm:px-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface p-5">
+            <p className="flex items-center gap-2 font-semibold text-fg">
+              <Globe className="size-4 text-brand" aria-hidden />
+              {t('ownPortalTitle')}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{t('ownPortalBody')}</p>
+          </div>
           <div className="rounded-2xl border border-line bg-surface p-5">
             <p className="flex items-center gap-2 font-semibold text-fg">
               <UserRound className="size-4 text-brand" aria-hidden />
@@ -94,14 +82,14 @@ export default async function LoginPage() {
               </a>
             </div>
           </div>
-          <div className="rounded-2xl border border-line bg-surface p-5">
-            <p className="flex items-center gap-2 font-semibold text-fg">
-              <Globe className="size-4 text-brand" aria-hidden />
-              {t('ownPortalTitle')}
-            </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{t('ownPortalBody')}</p>
-          </div>
         </div>
+
+        <p className="mt-6 text-center text-sm text-fg-muted">
+          {t('noAccount')}{' '}
+          <Link href="/register" className="font-semibold text-fg hover:text-brand">
+            {t('register')}
+          </Link>
+        </p>
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 mt-20 pb-24">
           <h2 className="font-display text-center text-2xl font-bold text-zinc-950 dark:text-white">{t('helpTitle')}</h2>

@@ -20,8 +20,8 @@ const COLUMNS: Column[] = [
  * A quiet explanation of three optional extras — Auto-Managed (our team tunes
  * files under the tuner's brand, only if they switch it on), the API (their
  * own software uses our automatic solution system) and the hosted admin panel
- * (our admin app on yourcompany.tunerportal.com, so an API account builds
- * only its customer site). Plain text in columns, no cards or badges;
+ * (our admin app on yourcompany.tunerportal.com, so a tuner can build only
+ * its own customer site). Plain text in columns, no cards or badges;
  * placed late on the page. Theme tokens only.
  */
 export async function ServicesHighlight() {

@@ -10,7 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/api/',
           '/dyno/',
-          '/*/portal/',
           '/*/login',
           '/*/dev/',
         ],

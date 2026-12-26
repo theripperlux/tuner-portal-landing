@@ -35,14 +35,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Don't advertise the framework in responses.
   poweredByHeader: false,
-  // Portal chat / support attachments go through a server action (limit in
-  // src/features/portal/file-services/limits.ts) — under the 4.5 MB cap of
-  // serverless hosts.
-  experimental: { serverActions: { bodySizeLimit: '4.5mb' } },
-  // The old local dashboard, admin and password pages are gone: accounts
-  // live on each tenant's own portal (or the API portal) now.
+  // The old local dashboard, admin, password and portal pages are gone:
+  // tenants work in their own admin panel now.
   async redirects() {
     return [
+      { source: `/${L}/portal/:path*`, destination: '/:locale/login', permanent: true },
       { source: `/${L}/dashboard/:path*`, destination: '/:locale/login', permanent: true },
       { source: `/${L}/admin/:path*`, destination: '/:locale', permanent: true },
       { source: `/${L}/forgot-password`, destination: '/:locale/login', permanent: true },
