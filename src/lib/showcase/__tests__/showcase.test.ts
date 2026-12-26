@@ -25,6 +25,11 @@ import {
 } from '../adminAuth';
 import type { ShowcaseReferenceRecord } from '../types';
 import { ACTIVE_LOCALES } from '@/config/site';
+import {
+  ANONYMIZED_COUNTRY_COUNTS,
+  ANONYMIZED_SYSTEMS,
+  ANONYMIZED_SYSTEM_STATS,
+} from '@/data/anonymizedSystems';
 
 function makeApprovedRecord(overrides: Partial<ShowcaseReferenceRecord> = {}): ShowcaseReferenceRecord {
   const base = buildCandidateRecord({
@@ -281,5 +286,46 @@ describe('Powered by TunerPortal — Seed, Governance, Privacy & SEO', () => {
       }
     }
     expect(os.tmpdir()).toBeTruthy();
+  });
+
+  it('provides exactly 71 anonymized online systems with exact country counts and zero real customer names/URLs', () => {
+    expect(ANONYMIZED_SYSTEMS).toHaveLength(71);
+    expect(ANONYMIZED_SYSTEM_STATS.totalOnline).toBe(71);
+    expect(ANONYMIZED_SYSTEM_STATS.fullWhiteLabel).toBeGreaterThan(0);
+    expect(ANONYMIZED_SYSTEM_STATS.apiOnly).toBeGreaterThan(0);
+    expect(ANONYMIZED_SYSTEM_STATS.dynoConfigurator).toBeGreaterThan(0);
+    expect(ANONYMIZED_SYSTEM_STATS.hybrid).toBeGreaterThan(0);
+
+    const byIso = new Map(ANONYMIZED_COUNTRY_COUNTS.map((c) => [c.code, c.count]));
+    expect(byIso.get('DE')).toBe(7);
+    expect(byIso.get('FR')).toBe(5);
+    expect(byIso.get('GB')).toBe(5);
+    expect(byIso.get('IT')).toBe(5);
+    expect(byIso.get('US')).toBe(5);
+    expect(byIso.get('NL')).toBe(4);
+    expect(byIso.get('PL')).toBe(4);
+    expect(byIso.get('ES')).toBe(4);
+    expect(byIso.get('AT')).toBe(3);
+    expect(byIso.get('CH')).toBe(3);
+    expect(byIso.get('BE')).toBe(2);
+    expect(byIso.get('LU')).toBe(2);
+
+    const serialized = JSON.stringify(ANONYMIZED_SYSTEMS).toLowerCase();
+    for (const forbidden of [
+      'vitronic',
+      'deepflash',
+      'chipfiles24',
+      'asconet',
+      'chiptuning24',
+      'tunex',
+      'ecubit',
+      'mdhperformance',
+      'obdanywhere',
+      'ecufile',
+      'http://',
+      'https://',
+    ]) {
+      expect(serialized).not.toContain(forbidden);
+    }
   });
 });

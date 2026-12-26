@@ -23,7 +23,7 @@ import { ShowcaseGalleryClient } from '@/components/showcase/ShowcaseGalleryClie
 import { ShowcaseOptInCard } from '@/components/showcase/ShowcaseOptInCard';
 import { SITE_URL } from '@/config/site';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
-import { getPublicShowcaseData } from '@/lib/showcase/store';
+import { ANONYMIZED_SYSTEM_STATS } from '@/data/anonymizedSystems';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,12 +55,12 @@ export async function generateMetadata({
 
 export default async function PoweredByTunerPortalPage() {
   const locale = await getLocale();
+  const isDe = locale === 'de';
   const t = await getTranslations({ locale, namespace: 'Showcase' });
-  const data = await getPublicShowcaseData();
 
   const canonicalUrl = `${SITE_URL}/${locale}/powered-by-tunerportal`;
 
-  // PHASE 18 — Safe, strictly allowlisted JSON-LD (CollectionPage + ItemList + BreadcrumbList)
+  // Strictly anonymized JSON-LD (zero customer names, zero customer portal domains)
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', url: `/${locale}` },
     { name: t('breadcrumbLabel'), url: `/${locale}/powered-by-tunerportal` },
@@ -75,27 +75,6 @@ export default async function PoweredByTunerPortalPage() {
     inLanguage: locale,
     isPartOf: { '@id': `${SITE_URL}/#website` },
     publisher: { '@id': `${SITE_URL}/#organization` },
-    mainEntity: {
-      '@type': 'ItemList',
-      name: t('schemaListName'),
-      numberOfItems: data.independent.length,
-      itemListElement: data.independent.map((item, idx) => {
-        const desc =
-          item.localizedDescriptions?.[locale]?.trim() || item.publicDescription.trim();
-        return {
-          '@type': 'ListItem',
-          position: idx + 1,
-          item: {
-            '@type': 'WebSite',
-            name: item.companyName,
-            url: item.publicCustomerUrl,
-            ...(desc ? { description: desc } : {}),
-            ...(item.companyLogo ? { image: `${SITE_URL}${item.companyLogo}` } : {}),
-            additionalType: item.integrationType,
-          },
-        };
-      }),
-    },
   };
 
   // Safe JSON-LD serialization preventing </script> injection
@@ -339,34 +318,47 @@ export default async function PoweredByTunerPortalPage() {
           </div>
         </section>
 
-        {/* PHASE 12 — DYNAMIC VERIFIED STATISTICS (only shown when verified independent data exists; zero hardcoded claims) */}
-        {data.stats.totalIndependentBusinesses > 0 && (
-          <section className="py-10 bg-zinc-50 dark:bg-[#0b0b10] border-b border-zinc-200 dark:border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                {[
-                  { label: t('statIndependent'), val: data.stats.totalIndependentBusinesses },
-                  { label: t('statWhiteLabel'), val: data.stats.fullWhiteLabelCount },
-                  { label: t('statApiOnly'), val: data.stats.apiOnlyCount },
-                  { label: t('statHybrid'), val: data.stats.hybridCount },
-                  { label: t('statCountries'), val: data.stats.countriesRepresented },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-white/10 p-4 text-center"
-                  >
-                    <p className="font-display text-3xl font-bold text-zinc-950 dark:text-white">
-                      {stat.val}
-                    </p>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mt-1">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+        {/* LIVE ANONYMIZED NETWORK OVERVIEW STATS (71 Online Systems Across 27 Countries) */}
+        <section className="py-10 bg-zinc-50 dark:bg-[#0b0b10] border-b border-zinc-200 dark:border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              {[
+                {
+                  label: isDe ? 'Systeme Online' : 'Systems Online',
+                  val: ANONYMIZED_SYSTEM_STATS.totalOnline,
+                },
+                {
+                  label: isDe ? 'Full White Label Portale' : 'Full White Label Portals',
+                  val: ANONYMIZED_SYSTEM_STATS.fullWhiteLabel,
+                },
+                {
+                  label: isDe ? 'API-Automation' : 'API Automation',
+                  val: ANONYMIZED_SYSTEM_STATS.apiOnly,
+                },
+                {
+                  label: isDe ? 'Dyno Konfigurator & Hybrid' : 'Dyno Configurator & Hybrid',
+                  val: ANONYMIZED_SYSTEM_STATS.dynoConfigurator + ANONYMIZED_SYSTEM_STATS.hybrid,
+                },
+                {
+                  label: isDe ? 'Länder weltweit' : 'Countries Worldwide',
+                  val: ANONYMIZED_SYSTEM_STATS.countriesRepresented,
+                },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl bg-white dark:bg-[#111116] border border-zinc-200 dark:border-white/10 p-4 text-center"
+                >
+                  <p className="font-display text-3xl font-bold text-zinc-950 dark:text-white">
+                    {stat.val}
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mt-1">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* PHASE 4 — INTEGRATION CATEGORIES EXPLAINED CLEARLY */}
         <section className="py-16 lg:py-20 bg-white dark:bg-[#09090b] border-b border-zinc-200 dark:border-white/10">
@@ -442,11 +434,7 @@ export default async function PoweredByTunerPortalPage() {
               </p>
             </div>
 
-            <ShowcaseGalleryClient
-              independent={data.independent}
-              internalShowcase={data.internalShowcase}
-              countries={data.countries}
-            />
+            <ShowcaseGalleryClient />
           </div>
         </section>
 
