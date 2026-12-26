@@ -92,7 +92,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
             <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed max-w-2xl mx-auto">
               {content.frontmatter.description}
             </p>
-            <Link href="/register" className="inline-flex justify-center items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-transform hover:scale-[1.02] shadow-lg shadow-red-500/30">
+            <Link href={`/${locale}/register`} className="inline-flex justify-center items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-transform hover:scale-[1.02] shadow-lg shadow-red-500/30">
               {t('btnPrimary')} <ArrowRight className="w-5 h-5" />
             </Link>
           </header>
@@ -106,7 +106,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           <div className="mt-24 p-12 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/30 rounded-3xl text-center relative overflow-hidden">
              <h2 className="text-3xl font-bold font-['Outfit'] mb-6 text-red-900 dark:text-red-100">Bereit für dein eigenes AI Tuning Portal?</h2>
              <p className="text-lg text-red-700 dark:text-red-300 mb-10">Kostenlos starten. Keine Kreditkarte. In 5 Minuten online.</p>
-             <Link href="/register" className="inline-flex justify-center items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-transform hover:scale-[1.02] shadow-lg">
+             <Link href={`/${locale}/register`} className="inline-flex justify-center items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-transform hover:scale-[1.02] shadow-lg">
                 Jetzt kostenlos starten <ArrowRight className="w-5 h-5" />
              </Link>
           </div>

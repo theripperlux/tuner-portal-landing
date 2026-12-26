@@ -71,9 +71,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   const faqModule = (solution.payload as SolutionPayload).modules.find((m: any) => m._type === 'faq') as any;
   const faqSchema = faqModule?.questions || undefined;
 
-  // Breadcrumbs data
+  // Breadcrumbs data (link parent to existing /features hub since /solutions has no index route)
   const breadcrumbItems = [
-    { label: locale === 'de' ? 'Lösungen' : 'Solutions', href: `/${locale}/solutions` },
+    { label: locale === 'de' ? 'Lösungen' : 'Solutions', href: `/${locale}/features` },
     { label: solution.title }
   ];
 
@@ -82,7 +82,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       <SchemaOrg 
         breadcrumbs={[
           { name: 'Home', url: `https://tunerportal.com/${locale}` },
-          { name: locale === 'de' ? 'Lösungen' : 'Solutions', url: `https://tunerportal.com/${locale}/solutions` },
+          { name: locale === 'de' ? 'Lösungen' : 'Solutions', url: `https://tunerportal.com/${locale}/features` },
           { name: solution.title, url: `https://tunerportal.com/${locale}/solutions/${solution.slug}` }
         ]} 
         isSoftware={solution.seo.schemaTypes.includes('SoftwareApplication')}

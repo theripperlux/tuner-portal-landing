@@ -44,7 +44,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ t
       <SiteNav />
       <section className="pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden border-b border-gray-200 dark:border-white/10">
         <div className="max-w-[800px] mx-auto px-6 lg:px-12">
-          <Link href="/glossary" className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold mb-8 text-sm">
+          <Link href={`/${locale}/glossary`} className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold mb-8 text-sm">
             <ArrowLeft className="w-4 h-4" /> {t('backToGlossary')}
           </Link>
           <h1 className="font-['Outfit'] font-bold text-4xl md:text-5xl mb-8 leading-tight">
@@ -68,7 +68,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ t
           <p className="text-red-100 mb-8 text-lg">
             {t('ctaDesc')}
           </p>
-          <Link href="/register" className="inline-flex bg-white text-red-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-50 transition-colors">
+          <Link href={`/${locale}/register`} className="inline-flex bg-white text-red-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-50 transition-colors">
             {t('ctaBtn')}
           </Link>
         </div>

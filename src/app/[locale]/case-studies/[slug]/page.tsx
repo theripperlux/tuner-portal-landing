@@ -45,7 +45,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
       {/* CASE STUDY HERO */}
       <div className="pt-32 pb-20 border-b border-black/5 dark:border-white/[0.05] bg-gray-50 dark:bg-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <Link href="/case-studies" className="text-sm font-bold text-gray-500 hover:text-black dark:hover:text-white transition-colors mb-6 inline-block">
+          <Link href={`/${locale}/case-studies`} className="text-sm font-bold text-gray-500 hover:text-black dark:hover:text-white transition-colors mb-6 inline-block">
             {t('backToCaseStudies')}
           </Link>
           <h1 className="font-['Archivo'] font-black text-4xl md:text-6xl tracking-tighter text-black dark:text-white mb-6">

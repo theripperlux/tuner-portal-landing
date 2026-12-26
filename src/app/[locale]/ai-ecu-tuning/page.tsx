@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
 import { Database, Zap, ShieldCheck, CheckCircle2 } from 'lucide-react';
@@ -24,6 +24,7 @@ export async function generateMetadata({
 }
 
 export default async function AiTuningPage() {
+  const locale = await getLocale();
   const t = await getTranslations('AiEcuTuningPage');
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#050505] transition-colors">
@@ -45,7 +46,7 @@ export default async function AiTuningPage() {
             {t('heroDesc')}
           </p>
           <div className="flex justify-center gap-4">
-            <Link href="/register" className="bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 px-8 py-4 rounded-xl font-bold text-sm tracking-wide uppercase transition-all shadow-xl">
+            <Link href={`/${locale}/register`} className="bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 px-8 py-4 rounded-xl font-bold text-sm tracking-wide uppercase transition-all shadow-xl">
               {t('ctaBtn')}
             </Link>
           </div>

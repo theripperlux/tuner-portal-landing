@@ -57,7 +57,7 @@ export default async function IntegrationPage({ params }: { params: Promise<{ sl
             {integration.description}
           </p>
           <div className="flex justify-center gap-4">
-            <Link href="/register" className="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-xl font-semibold transition-colors">
+            <Link href={`/${locale}/register`} className="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-xl font-semibold transition-colors">
               {t('connectNow', { name: integration.name })}
             </Link>
           </div>

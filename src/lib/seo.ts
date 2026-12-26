@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ACTIVE_LOCALES, SITE_CONFIG, SITE_URL } from '@/config/site';
 import { PRICING_CONFIG } from '@/config/pricing';
+import { getLocalizedRouteSeo } from '@/data/localizedSeoMeta';
 
 const OG_LOCALE_MAP: Record<string, string> = {
   en: 'en_US',
@@ -90,7 +91,12 @@ export function buildPageMetadata(opts: {
   canonicalOverride?: string;
   availableLocales?: readonly string[];
 }): Metadata {
-  const alternates = buildLocaleAlternates(opts.locale, opts.path, {
+  const cleanPath = normalizeRoutePath(opts.path);
+  const localizedOverride = getLocalizedRouteSeo(cleanPath, opts.locale);
+  const resolvedTitle = localizedOverride?.title || opts.title;
+  const resolvedDescription = localizedOverride?.description || opts.description;
+
+  const alternates = buildLocaleAlternates(opts.locale, cleanPath, {
     canonicalOverride: opts.canonicalOverride,
     availableLocales: opts.availableLocales,
   });
@@ -102,8 +108,8 @@ export function buildPageMetadata(opts: {
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: opts.title,
-    description: opts.description,
+    title: resolvedTitle,
+    description: resolvedDescription,
     keywords: opts.keywords,
     alternates,
     robots: opts.noIndex
@@ -120,8 +126,8 @@ export function buildPageMetadata(opts: {
           },
         },
     openGraph: {
-      title: opts.title,
-      description: opts.description,
+      title: resolvedTitle,
+      description: resolvedDescription,
       url: alternates.canonical,
       siteName: SITE_CONFIG.brandName,
       locale: OG_LOCALE_MAP[opts.locale] || 'en_US',
@@ -131,14 +137,14 @@ export function buildPageMetadata(opts: {
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: opts.title,
+          alt: resolvedTitle,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: opts.title,
-      description: opts.description,
+      title: resolvedTitle,
+      description: resolvedDescription,
       images: [imageUrl],
     },
   };

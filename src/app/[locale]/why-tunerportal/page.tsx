@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
 import { ArrowRight, Scale, Zap, ShieldCheck } from 'lucide-react';
@@ -24,6 +24,7 @@ export async function generateMetadata({
 }
 
 export default async function WhyTunerPortal() {
+  const locale = await getLocale();
   const t = await getTranslations('WhyTunerportalPage');
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#050505] transition-colors">
@@ -56,7 +57,7 @@ export default async function WhyTunerPortal() {
             <p className="text-gray-600 dark:text-gray-400 mb-8 flex-1">
               {t('card1Desc')}
             </p>
-            <Link href="/why/manual-workflow" className="font-bold text-red-600 dark:text-red-400 flex items-center gap-2 hover:gap-3 transition-all">
+            <Link href={`/${locale}/why/manual-workflow`} className="font-bold text-red-600 dark:text-red-400 flex items-center gap-2 hover:gap-3 transition-all">
               {t('readComparison')} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -69,7 +70,7 @@ export default async function WhyTunerPortal() {
             <p className="text-gray-600 dark:text-gray-400 mb-8 flex-1">
               {t('card2Desc')}
             </p>
-            <Link href="/why/traditional-portals" className="font-bold text-green-600 dark:text-green-400 flex items-center gap-2 hover:gap-3 transition-all">
+            <Link href={`/${locale}/why/traditional-portals`} className="font-bold text-green-600 dark:text-green-400 flex items-center gap-2 hover:gap-3 transition-all">
               {t('readComparison')} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -82,7 +83,7 @@ export default async function WhyTunerPortal() {
             <p className="text-gray-600 dark:text-gray-400 mb-8 flex-1">
               {t('card3Desc')}
             </p>
-            <Link href="/why/competitors" className="font-bold text-red-800 dark:text-red-800 flex items-center gap-2 hover:gap-3 transition-all">
+            <Link href={`/${locale}/why/competitors`} className="font-bold text-red-800 dark:text-red-800 flex items-center gap-2 hover:gap-3 transition-all">
               {t('readComparison')} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

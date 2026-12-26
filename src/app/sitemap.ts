@@ -6,7 +6,7 @@ import { getTranslationAlternates, getLocalizedContentPath } from '@/i18n/routin
 import { isContentPublic } from '@/utils/contentUtils';
 import { integrations } from '@/data/integrations';
 import { glossary } from '@/data/glossary';
-import { getAllMdxSlugs } from '@/lib/mdx';
+import { getAllMdxSlugs, getMdxContent } from '@/lib/mdx';
 import { getPublicShowcaseData } from '@/lib/showcase/store';
 
 function buildAlternatesForPath(path: string) {
@@ -101,23 +101,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 4. MDX Blog Posts (EN & DE canonical pools)
+  // 4. MDX Blog Posts (EN & DE canonical pools with reciprocal hreflang & authentic lastModified)
   const enBlogSlugs = getAllMdxSlugs('blog', 'en');
+  const deBlogSlugs = getAllMdxSlugs('blog', 'de');
+  const enBlogSet = new Set(enBlogSlugs);
+  const deBlogSet = new Set(deBlogSlugs);
+
+  const buildBlogAlternates = (slug: string) => {
+    const langs: Record<string, string> = {};
+    if (enBlogSet.has(slug)) langs.en = `${SITE_URL}/en/blog/${slug}`;
+    if (deBlogSet.has(slug)) langs.de = `${SITE_URL}/de/blog/${slug}`;
+    langs['x-default'] = langs.en || langs.de;
+    return { languages: langs };
+  };
+
+  const getBlogLastMod = (locale: string, slug: string): Date => {
+    const post = getMdxContent('blog', locale, slug);
+    const parsed = post?.frontmatter?.date ? new Date(post.frontmatter.date) : null;
+    return parsed && !Number.isNaN(parsed.getTime()) ? parsed : now;
+  };
+
   for (const slug of enBlogSlugs) {
     pushRoute({
       url: `${SITE_URL}/en/blog/${slug}`,
-      lastModified: now,
+      lastModified: getBlogLastMod('en', slug),
       changeFrequency: 'monthly',
       priority: 0.75,
+      alternates: buildBlogAlternates(slug),
     });
   }
-  const deBlogSlugs = getAllMdxSlugs('blog', 'de');
   for (const slug of deBlogSlugs) {
     pushRoute({
       url: `${SITE_URL}/de/blog/${slug}`,
-      lastModified: now,
+      lastModified: getBlogLastMod('de', slug),
       changeFrequency: 'monthly',
       priority: 0.75,
+      alternates: buildBlogAlternates(slug),
     });
   }
 

@@ -63,7 +63,7 @@ export default async function WhyComparisonPage({ params }: { params: Promise<{ 
       {/* COMPARISON HERO */}
       <div className="pt-32 pb-20 border-b border-black/5 dark:border-white/[0.05] bg-gray-50 dark:bg-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <Link href="/why-tunerportal" className="text-sm font-bold text-gray-500 hover:text-black dark:hover:text-white transition-colors mb-6 inline-block">
+          <Link href={`/${locale}/why-tunerportal`} className="text-sm font-bold text-gray-500 hover:text-black dark:hover:text-white transition-colors mb-6 inline-block">
             {t('backToComparisons')}
           </Link>
           <h1 className="font-['Archivo'] font-black text-4xl md:text-6xl tracking-tighter text-black dark:text-white mb-6">

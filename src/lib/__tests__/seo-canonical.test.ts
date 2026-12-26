@@ -209,6 +209,63 @@ describe('Phase 10 — Explicit Canonical, Hreflang & OG URL Regression Tests', 
     });
   }
 
+  it('verifies all 12 locales produce unique localized titles on core & landing routes (zero EN fallback)', async () => {
+    const directRegistryRoutes = [
+      '',
+      '/winols-automation',
+      '/evc-reseller-portal',
+      '/dyno-configurator',
+      '/demo',
+      '/setup-guide',
+      '/ai-ecu-tuning',
+      '/glossary',
+      '/glossary/ecu',
+      '/integrations/autotuner',
+      '/terms',
+    ];
+
+    for (const route of directRegistryRoutes) {
+      const enMeta = buildPageMetadata({
+        locale: 'en',
+        path: route,
+        title: 'Fallback EN',
+        description: 'Fallback EN desc',
+      });
+      for (const loc of ACTIVE_LOCALES) {
+        if (loc === 'en') continue;
+        const locMeta = buildPageMetadata({
+          locale: loc,
+          path: route,
+          title: 'Fallback EN',
+          description: 'Fallback EN desc',
+        });
+        expect(locMeta.title).toBeTruthy();
+        expect(locMeta.title).not.toBe(enMeta.title);
+        expect(locMeta.description).not.toBe(enMeta.description);
+        expect(locMeta.alternates?.canonical).toBe(`${SITE_URL}/${loc}${route}`);
+        expect(locMeta.openGraph?.url).toBe(`${SITE_URL}/${loc}${route}`);
+      }
+    }
+
+    // Also verify dynamic SEO landing pages via actual generateMetadata() across all 12 locales
+    for (const slug of ['white-label-tuning-portal', 'api-integration', 'tuning-portal-software']) {
+      const enMeta = await generateSeoSlugMetadata({
+        params: Promise.resolve({ locale: 'en', slug }),
+      });
+      for (const loc of ACTIVE_LOCALES) {
+        if (loc === 'en') continue;
+        const locMeta = await generateSeoSlugMetadata({
+          params: Promise.resolve({ locale: loc, slug }),
+        });
+        expect(locMeta.title).toBeTruthy();
+        expect(locMeta.title).not.toBe(enMeta.title);
+        expect(locMeta.description).not.toBe(enMeta.description);
+        expect(locMeta.alternates?.canonical).toBe(`${SITE_URL}/${loc}/${slug}`);
+        expect(locMeta.openGraph?.url).toBe(`${SITE_URL}/${loc}/${slug}`);
+      }
+    }
+  });
+
   it('verifies sitemap excludes redirected /features/[slug] and nonexistent /funktionen or /loesungen paths', async () => {
     const sitemapSrc = await fs.readFile(path.join(process.cwd(), 'src', 'app', 'sitemap.ts'), 'utf-8');
     expect(sitemapSrc).not.toContain("getPublishedContent('feature')");

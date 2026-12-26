@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { glossary } from '@/data/glossary';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
@@ -24,6 +24,7 @@ export async function generateMetadata({
 }
 
 export default async function GlossaryHubPage() {
+  const locale = await getLocale();
   const t = await getTranslations('GlossaryPage');
   return (
     <div className="bg-[#fafafa] dark:bg-[#08080a] min-h-screen text-gray-900 dark:text-gray-100 transition-colors relative font-sans">
@@ -43,7 +44,7 @@ export default async function GlossaryHubPage() {
         <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {glossary.map((item) => (
-              <Link key={item.term} href={`/glossary/${item.term}`} className="block p-8 bg-gray-50 dark:bg-[#111115] hover:bg-gray-100 dark:hover:bg-white/5 rounded-3xl border border-gray-200 dark:border-white/10 transition-colors">
+              <Link key={item.term} href={`/${locale}/glossary/${item.term}`} className="block p-8 bg-gray-50 dark:bg-[#111115] hover:bg-gray-100 dark:hover:bg-white/5 rounded-3xl border border-gray-200 dark:border-white/10 transition-colors">
                 <h3 className="text-xl font-semibold mb-3 text-red-600 dark:text-red-400">{item.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-3">
                   {item.description}
