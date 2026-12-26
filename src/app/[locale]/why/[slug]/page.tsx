@@ -24,8 +24,6 @@ export async function generateMetadata({
     title: post.frontmatter.title,
     description: post.frontmatter.description,
     type: 'article',
-    canonicalOverride: post.frontmatter.canonicalUrl,
-    availableLocales: [locale],
   });
 }
 

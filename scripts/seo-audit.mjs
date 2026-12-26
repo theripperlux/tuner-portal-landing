@@ -99,6 +99,35 @@ function parseHeadAndBody(html) {
   }
 
   const h1Matches = html.match(/<h1\b[^>]*>/gi) || [];
+
+  // Extract internal same-origin <a href="..."> paths for 404 checking
+  const internalLinks = new Set();
+  const aTags = html.match(/<a\b[^>]*>/gi) || [];
+  for (const tag of aTags) {
+    const rawHref = extractAttr(tag, 'href');
+    if (!rawHref || rawHref.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(rawHref)) {
+      continue;
+    }
+    let cleanPath = null;
+    if (rawHref.startsWith('/') && !rawHref.startsWith('//')) {
+      cleanPath = rawHref.split('#')[0].split('?')[0];
+    } else if (/^https?:\/\/tunerportal\.com(\/|$)/i.test(rawHref)) {
+      try {
+        cleanPath = new URL(rawHref).pathname;
+      } catch {
+        cleanPath = null;
+      }
+    }
+    if (!cleanPath || cleanPath === '/' || cleanPath.startsWith('/_next/') || cleanPath.startsWith('/api/')) {
+      continue;
+    }
+    // Skip static asset downloads (pdf, png, jpg, svg, zip, ico, webp, xml, json)
+    if (/\.(png|jpe?g|webp|svg|ico|pdf|zip|xml|json|txt|css|js|woff2?)$/i.test(cleanPath)) {
+      continue;
+    }
+    internalLinks.add(cleanPath.replace(/\/+$/, '') || '/');
+  }
+
   const jsonLdMatches = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi) || [];
   let validJsonLdCount = 0;
   let invalidJsonLdCount = 0;
@@ -127,6 +156,7 @@ function parseHeadAndBody(html) {
     ogLocale,
     twitterCard,
     h1Count: h1Matches.length,
+    internalLinks: Array.from(internalLinks),
     validJsonLdCount,
     invalidJsonLdCount,
   };
@@ -220,6 +250,7 @@ async function auditUrl(sitemapUrl, baseUrl, canonicalOrigin) {
     if (!meta.title) issues.push('MISSING_TITLE');
     if (!meta.description) issues.push('MISSING_DESCRIPTION');
     if (meta.h1Count === 0) issues.push('MISSING_H1');
+    if (meta.h1Count > 1) issues.push('MULTIPLE_H1');
     if (meta.invalidJsonLdCount > 0) issues.push('INVALID_JSON_LD');
     if (expectedLocale && meta.htmlLang && meta.htmlLang.toLowerCase() !== expectedLocale) {
       issues.push('HTML_LANG_MISMATCH');
@@ -252,6 +283,7 @@ async function auditUrl(sitemapUrl, baseUrl, canonicalOrigin) {
       ogLocale: meta.ogLocale,
       validJsonLdCount: meta.validJsonLdCount,
       invalidJsonLdCount: meta.invalidJsonLdCount,
+      _internalLinks: meta.internalLinks,
       issues,
       fetchError: null,
     };
@@ -319,19 +351,33 @@ async function main() {
   );
 
   // Compute duplicate Meta Titles & Descriptions within each locale
+  // AND cross-locale identical Meta Titles (catches untranslated EN fallbacks across languages).
   const titleMap = new Map();
+  const crossLocaleTitleMap = new Map();
   const descMap = new Map();
+  const internalLinkSources = new Map();
   for (const r of rows) {
     if (r.status !== 200) continue;
     const tKey = `${r.expectedLocale || 'root'}|${r.title}`;
     if (r.title) {
       if (!titleMap.has(tKey)) titleMap.set(tKey, []);
       titleMap.get(tKey).push(r.routePath);
+
+      if (!crossLocaleTitleMap.has(r.title)) crossLocaleTitleMap.set(r.title, []);
+      crossLocaleTitleMap.get(r.title).push(r.routePath);
     }
     const dKey = `${r.expectedLocale || 'root'}|${r.description}`;
     if (r.description) {
       if (!descMap.has(dKey)) descMap.set(dKey, []);
       descMap.get(dKey).push(r.routePath);
+    }
+    if (Array.isArray(r._internalLinks)) {
+      for (const href of r._internalLinks) {
+        if (!internalLinkSources.has(href)) internalLinkSources.set(href, []);
+        const sources = internalLinkSources.get(href);
+        if (sources.length < 5) sources.push(r.routePath);
+      }
+      delete r._internalLinks;
     }
   }
 
@@ -339,9 +385,33 @@ async function main() {
     .filter(([, paths]) => paths.length > 1)
     .map(([key, paths]) => ({ key, count: paths.length, samplePaths: paths.slice(0, 8) }));
 
+  const crossLocaleDuplicateTitleGroups = Array.from(crossLocaleTitleMap.entries())
+    .filter(([, paths]) => paths.length > 1)
+    .map(([title, paths]) => ({ title, count: paths.length, samplePaths: paths.slice(0, 8) }));
+
   const duplicateDescriptionGroups = Array.from(descMap.entries())
     .filter(([, paths]) => paths.length > 1)
     .map(([key, paths]) => ({ key, count: paths.length, samplePaths: paths.slice(0, 8) }));
+
+  // Verify every unique internal link not already confirmed HTTP 200 in sitemap rows
+  const checked200Paths = new Set(rows.filter((r) => r.status === 200).map((r) => r.routePath));
+  const extraInternalPaths = Array.from(internalLinkSources.keys()).filter(
+    (p) => !checked200Paths.has(p)
+  );
+  const extraLinkChecks = await runPool(extraInternalPaths, args.concurrency, async (p) => {
+    try {
+      const res = await fetchWithTimeout(`${args.baseUrl}${p}`, 10000);
+      return { path: p, status: res.status, sources: internalLinkSources.get(p) || [] };
+    } catch (err) {
+      return {
+        path: p,
+        status: 0,
+        error: err instanceof Error ? err.message : String(err),
+        sources: internalLinkSources.get(p) || [],
+      };
+    }
+  });
+  const brokenInternalLinks = extraLinkChecks.filter((c) => c.status === 0 || c.status >= 400);
 
   const checkedOk = rows.filter((r) => !r.fetchError);
   const fetchFailures = rows.filter((r) => Boolean(r.fetchError));
@@ -361,6 +431,7 @@ async function main() {
   const wrongOgUrl = rows.filter((r) => r.issues.includes('OG_URL_MISMATCH'));
   const unexpectedNoindex = rows.filter((r) => r.issues.includes('UNEXPECTED_NOINDEX'));
   const missingH1 = rows.filter((r) => r.status === 200 && r.h1Count === 0);
+  const multipleH1 = rows.filter((r) => r.status === 200 && r.h1Count > 1);
   const invalidJsonLd = rows.filter((r) => r.invalidJsonLdCount > 0);
 
   // Group canonical errors by route pattern (stripping leading /{locale})
@@ -389,16 +460,23 @@ async function main() {
     incorrectOgUrlCount: wrongOgUrl.length,
     unexpectedNoindexCount: unexpectedNoindex.length,
     missingH1Count: missingH1.length,
+    multipleH1Count: multipleH1.length,
     invalidJsonLdCount: invalidJsonLd.length,
     duplicateMetaTitleGroupsCount: duplicateTitleGroups.length,
+    crossLocaleDuplicateMetaTitleGroupsCount: crossLocaleDuplicateTitleGroups.length,
     duplicateMetaDescriptionGroupsCount: duplicateDescriptionGroups.length,
+    uniqueInternalLinksChecked: internalLinkSources.size,
+    brokenInternalLinksCount: brokenInternalLinks.length,
     affectedPatternCounts,
   };
 
   const report = {
     summary,
     duplicateTitleGroups,
+    crossLocaleDuplicateTitleGroups,
     duplicateDescriptionGroups,
+    multipleH1Urls: multipleH1.map((r) => ({ url: r.requestedUrl, h1Count: r.h1Count })),
+    brokenInternalLinks,
     brokenUrls: brokenUrls.map((r) => ({ url: r.requestedUrl, status: r.status })),
     wrongCanonicalsSample: wrongCanonical.slice(0, 60).map((r) => ({
       url: r.requestedUrl,
@@ -427,7 +505,16 @@ async function main() {
       summary.missingCanonicalCount +
       summary.duplicateCanonicalCount +
       summary.unexpectedNoindexCount +
-      (args.onlyCanonical ? 0 : summary.incorrectHreflangCount + summary.incorrectOgUrlCount + summary.invalidJsonLdCount);
+      (args.onlyCanonical
+        ? 0
+        : summary.incorrectHreflangCount +
+          summary.incorrectOgUrlCount +
+          summary.invalidJsonLdCount +
+          summary.missingH1Count +
+          summary.multipleH1Count +
+          summary.duplicateMetaTitleGroupsCount +
+          summary.crossLocaleDuplicateMetaTitleGroupsCount +
+          summary.brokenInternalLinksCount);
 
     if (criticalFailures > 0) {
       console.error(`SEO AUDIT FAILED with ${criticalFailures} critical errors.`);
