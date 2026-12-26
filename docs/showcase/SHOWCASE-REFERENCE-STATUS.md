@@ -1,55 +1,39 @@
 # SHOWCASE-REFERENCE-STATUS.md — Administrative Reference Overview
 
-> Generated: 2026-12-26 · Strictly contains public customer-facing URLs only (zero admin domains, emails, phone numbers, or account credentials).
+> Updated: 2026-12-26 · Strictly contains public customer-facing URLs only (zero admin domains, emails, phone numbers, or account credentials).
 
-## Summary Counts (Initial Pre-Review State)
+## Summary Counts
 | Metric | Count |
 | --- | ---: |
-| Total candidate references | 32 |
-| Approved references | 0 |
-| Pending approval | 32 |
-| Published (live publicly) | 0 |
-| Unpublished (hidden) | 32 |
-| Unclassified (`UNCLASSIFIED`) | 32 |
-| Full White Label (`FULL_WHITE_LABEL`) | 0 |
+| Total records | 34 |
+| Approved references | 10 |
+| Live Published (HTTP 200 & Verified HTTPS) | 8 |
+| Approved but Temporarily Unavailable (SSL/DNS check failed) | 2 |
+| Featured on Homepage | 8 |
+| Pending Review (`UNCLASSIFIED`) | 24 |
+| Full White Label (`FULL_WHITE_LABEL`) | 10 (8 live + 2 pending SSL/DNS) |
 | API Only (`API_ONLY`) | 0 |
 | Hybrid (`HYBRID`) | 0 |
 | Flagged Internal Projects (`isInternalProject`) | 1 (`Tuner Portal`) |
 | Flagged Test Environments (`isTestEnvironment`) | 1 (`AK` — `test.aktuning.com`) |
-| Unverified domains | 32 |
 
-## Candidate Reference Registry (All Pending Review)
-| # | Company | Public Customer URL | Integration Type | Domain Status | Published | Flags / Review Note |
+## Live Published References (8)
+| # | Company | Public Customer URL | Integration Type | Country | Domain Status | Featured |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 01 | VI TRONIC car-software | `https://portal.vitronic.software` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 02 | Money Tuning | `https://moneytuningperformance.com` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 03 | JBZ PERFORMANCE | `https://portal.jbztuningfiles.com` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 04 | AH MARTIN | `https://22.ah.com` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 05 | AK | `https://test.aktuning.com` | UNCLASSIFIED | PENDING_REVIEW | No | **Test Environment** — keep excluded |
-| 06 | ZRPM | `https://zrpm.com` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 07 | ecuspeed | `https://portal.ecuspeed.it` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 08 | Chipfiles24.de | `https://portal.chipfiles24.de` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 09 | Tune2GO | `https://portal.tune2go.nl` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 10 | Performance Tech | `https://portal.performancetech.com.au` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 11 | TuneX Automotive | `https://portal.tunex.uk` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 12 | AC Car Solutions | `https://remap.actuningfiles.com` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 13 | MECAPRATIQUE | `https://portal.mecapratique.com` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 14 | PRDtuning | `https://portal.prdtuning.com` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 15 | ks-tuning | `https://portal.k-s-tuning.at` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 16 | ECUFILE.EU | `https://portal.ecufile.eu` | UNCLASSIFIED | PENDING_REVIEW | No | Linked to existing case study `ecufile` |
-| 17 | VmCoding | `https://portal.vmcoding-files.online` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 18 | NS-Performance | `https://tuning.burkhardt-alsdorf.de` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 19 | Flashwerk | `https://portal.flashwerk.eu` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 20 | BoostSchmiede | `https://portal.boostschmiede.de` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 21 | CHIPupdate Tuning GmbH | `https://portal.chiptuning24.at` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 22 | ecubit | `https://portal.ecubit.net` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 23 | ASCONET | `https://portal.asconet.pl` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 24 | Deepflash | `https://fileservice.deepflash.de` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 25 | 12chiptuning | `https://portal.12chiptuning.de` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 26 | ECUREMAPS | `https://portal.ecuremaps.eu` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 27 | KH INNOVATEC | `https://fileservice.khinnovatec.de` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 28 | Performancefrankfurt | `https://portal.performancefrankfurt.de` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 29 | Tunerfiles | `https://customer.tunerfiles.eu` | UNCLASSIFIED | PENDING_REVIEW | No | Pending review |
-| 30 | Tuner Portal | `https://customer.tunerportal.com` | UNCLASSIFIED | PENDING_REVIEW | No | **Potential Internal Project** — Technology Showcase only |
-| 31 | ECULAB.AI | `https://eculab.ai` | UNCLASSIFIED | PENDING_REVIEW | No | Confirm public URL & integration type |
-| 32 | FileDatabase.eu | `https://filedatabase.eu` | UNCLASSIFIED | PENDING_REVIEW | No | Confirm public URL & integration type |
+| 1 | ECUFILE.EU | `https://portal.ecufile.eu` | FULL_WHITE_LABEL | LU | VERIFIED (HTTP 200) | Yes |
+| 2 | VI TRONIC car-software | `https://portal.vitronic.software` | FULL_WHITE_LABEL | DE | VERIFIED (HTTP 200) | Yes |
+| 3 | Deepflash | `https://fileservice.deepflash.de` | FULL_WHITE_LABEL | DE | VERIFIED (HTTP 200) | Yes |
+| 4 | Chipfiles24.de | `https://portal.chipfiles24.de` | FULL_WHITE_LABEL | DE | VERIFIED (HTTP 200) | Yes |
+| 5 | CHIPupdate Tuning GmbH | `https://portal.chiptuning24.at` | FULL_WHITE_LABEL | AT | VERIFIED (HTTP 200) | Yes |
+| 6 | ASCONET | `https://portal.asconet.pl` | FULL_WHITE_LABEL | PL | VERIFIED (HTTP 200) | Yes |
+| 7 | TuneX Automotive | `https://portal.tunex.uk` | FULL_WHITE_LABEL | GB | VERIFIED (HTTP 200) | Yes |
+| 8 | ecubit | `https://portal.ecubit.net` | FULL_WHITE_LABEL | — | VERIFIED (HTTP 200) | Yes |
+
+## Approved — Held Back Due to Domain Check (2)
+| Company | Public Customer URL | Domain Status | Technical Finding |
+| --- | --- | --- | --- |
+| MDH Performance | `https://portal.mdhperformance.com` | TEMPORARILY_UNAVAILABLE | SSL certificate expired — re-verify in `/admin/showcase` once renewed |
+| OBD Anywhere | `https://files.obdanywhere.com` | TEMPORARILY_UNAVAILABLE | DNS record does not resolve — re-verify in `/admin/showcase` once active |
+
+## Remaining Pending Candidates (24)
+All remaining 24 records from the initial 32-record import remain strictly `UNCLASSIFIED` and unpublished pending explicit approval, classification, and domain verification.

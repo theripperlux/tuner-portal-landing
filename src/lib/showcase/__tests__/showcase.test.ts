@@ -264,13 +264,22 @@ describe('Powered by TunerPortal — Seed, Governance, Privacy & SEO', () => {
     }
   });
 
-  it('stores 32 initial candidates cleanly on disk in data/showcase/references.json', () => {
+  it('stores all candidate and approved references cleanly on disk with strict publication hygiene', () => {
     const filePath = path.join(process.cwd(), 'data', 'showcase', 'references.json');
     expect(fs.existsSync(filePath)).toBe(true);
     const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as ShowcaseReferenceRecord[];
-    expect(parsed).toHaveLength(32);
-    expect(parsed.every((r) => !r.isPublished && r.integrationType === 'UNCLASSIFIED')).toBe(true);
-    // Keep unused import check happy
+    expect(parsed.length).toBeGreaterThanOrEqual(32);
+
+    // Every published record on disk MUST pass every strict publication rule
+    for (const r of parsed) {
+      if (r.isPublished) {
+        expect(isEligibleForPublicDisplay(r)).toBe(true);
+      }
+      if (r.integrationType === 'UNCLASSIFIED' || r.isTestEnvironment) {
+        expect(r.isPublished).toBe(false);
+        expect(toPublicReference(r)).toBeNull();
+      }
+    }
     expect(os.tmpdir()).toBeTruthy();
   });
 });
