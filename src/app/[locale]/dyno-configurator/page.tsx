@@ -37,7 +37,7 @@ export async function generateMetadata({
 
 export default function DynoConfiguratorPage() {
   return (
-    <div className="bg-[#07070a] min-h-screen text-zinc-100">
+    <div className="bg-white dark:bg-[#07070a] min-h-screen text-zinc-900 dark:text-zinc-100">
       <SiteNav />
       <main>
         <DynoConfiguratorStudio />

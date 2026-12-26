@@ -608,9 +608,15 @@ html:not(.dark) .tp-logo-pattern {
 /* Precision hairline architectural grid */
 .carbon-grid {
   background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .carbon-grid {
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 /* Custom sleek range input */

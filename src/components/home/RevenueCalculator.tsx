@@ -107,16 +107,16 @@ export function RevenueCalculator() {
   };
 
   return (
-    <div className="rounded-3xl bg-[#09090d] text-white border border-zinc-800 dark:border-white/10 shadow-2xl shadow-black/25 overflow-hidden relative">
+    <div className="rounded-3xl bg-white dark:bg-[#09090d] text-zinc-950 dark:text-white border border-zinc-800 dark:border-white/10 shadow-2xl shadow-black/25 overflow-hidden relative">
       <div className="absolute inset-0 carbon-grid opacity-35 pointer-events-none" />
 
       {/* Top Telemetry Bar */}
-      <div className="relative z-10 p-6 sm:p-8 lg:p-10 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+      <div className="relative z-10 p-6 sm:p-8 lg:p-10 border-b border-zinc-200 dark:border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <div className="flex items-center gap-3 mb-3">
             <span className="font-mono text-xs font-semibold text-red-500">06 /</span>
             <span className="h-px w-8 bg-white/20" />
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
               {isDe ? 'Umsatz- & Margen-Simulator' : 'Revenue & Margin Telemetry'}
             </span>
           </div>
@@ -136,7 +136,7 @@ export function RevenueCalculator() {
               className={`px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border transition-all ${
                 activePreset === p.id
                   ? 'bg-white text-zinc-950 border-white shadow-sm'
-                  : 'bg-white/[0.04] text-zinc-300 border-white/10 hover:border-white/30'
+                  : 'bg-zinc-50 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:border-zinc-200 dark:hover:border-white/30'
               }`}
             >
               {isDe ? p.labelDe : p.labelEn}
@@ -147,14 +147,14 @@ export function RevenueCalculator() {
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
         {/* Left Precision Controls */}
-        <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 space-y-6 border-b lg:border-b-0 lg:border-e border-white/10">
+        <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 space-y-6 border-b lg:border-b-0 lg:border-e border-zinc-200 dark:border-white/10">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
               <div className="flex justify-between text-xs mb-2">
-                <label htmlFor="rc-files-day" className="text-zinc-400 font-medium">
+                <label htmlFor="rc-files-day" className="text-zinc-600 dark:text-zinc-400 font-medium">
                   {isDe ? 'Files / Tag' : 'Files / day'}
                 </label>
-                <span className="font-mono font-bold text-white tabular-nums">{filesPerDay}</span>
+                <span className="font-mono font-bold text-zinc-950 dark:text-white tabular-nums">{filesPerDay}</span>
               </div>
               <input
                 id="rc-files-day"
@@ -172,10 +172,10 @@ export function RevenueCalculator() {
 
             <div>
               <div className="flex justify-between text-xs mb-2">
-                <label htmlFor="rc-days" className="text-zinc-400 font-medium">
+                <label htmlFor="rc-days" className="text-zinc-600 dark:text-zinc-400 font-medium">
                   {isDe ? 'Arbeitstage / Monat' : 'Working days / mo'}
                 </label>
-                <span className="font-mono font-bold text-white tabular-nums">{workingDays}</span>
+                <span className="font-mono font-bold text-zinc-950 dark:text-white tabular-nums">{workingDays}</span>
               </div>
               <input
                 id="rc-days"
@@ -194,10 +194,10 @@ export function RevenueCalculator() {
 
           <div>
             <div className="flex justify-between text-xs mb-2">
-              <label htmlFor="rc-sell" className="text-zinc-400 font-medium">
+              <label htmlFor="rc-sell" className="text-zinc-600 dark:text-zinc-400 font-medium">
                 {isDe ? 'Ø Verkaufspreis pro File' : 'Avg. selling price per file'}
               </label>
-              <span className="font-mono font-bold text-white tabular-nums">{avgSellPrice} €</span>
+              <span className="font-mono font-bold text-zinc-950 dark:text-white tabular-nums">{avgSellPrice} €</span>
             </div>
             <input
               id="rc-sell"
@@ -216,12 +216,12 @@ export function RevenueCalculator() {
 
           <div>
             <div className="flex justify-between text-xs mb-2">
-              <label htmlFor="rc-own-share" className="text-zinc-400 font-medium">
+              <label htmlFor="rc-own-share" className="text-zinc-600 dark:text-zinc-400 font-medium">
                 {isDe
                   ? `Eigene Files (${ownSharePct}%) vs. Marketplace (${marketplaceSharePct}%)`
                   : `Own Files (${ownSharePct}%) vs. Marketplace (${marketplaceSharePct}%)`}
               </label>
-              <span className="font-mono font-bold text-white tabular-nums">
+              <span className="font-mono font-bold text-zinc-950 dark:text-white tabular-nums">
                 {ownOrders} / {marketplaceOrders}
               </span>
             </div>
@@ -242,7 +242,7 @@ export function RevenueCalculator() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
-              <label htmlFor="rc-mkt-cost" className="block text-xs text-zinc-400 mb-1.5">
+              <label htmlFor="rc-mkt-cost" className="block text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">
                 {isDe ? 'Ø Marketplace-Kosten (€)' : 'Avg. Marketplace cost (€)'}
               </label>
               <input
@@ -255,12 +255,12 @@ export function RevenueCalculator() {
                   setMarketplaceAvgCost(Math.max(0, Number(e.target.value) || 0));
                   setActivePreset('custom');
                 }}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-sm text-white focus:outline-none focus:border-red-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.05] border border-zinc-200 dark:border-white/10 font-mono text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-red-500"
               />
             </div>
 
             <div>
-              <label htmlFor="rc-other" className="block text-xs text-zinc-400 mb-1.5">
+              <label htmlFor="rc-other" className="block text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">
                 {isDe ? 'Weitere Kosten / Monat (€)' : 'Other monthly costs (€)'}
               </label>
               <input
@@ -274,12 +274,12 @@ export function RevenueCalculator() {
                   setOtherCosts(Math.max(0, Number(e.target.value) || 0));
                   setActivePreset('custom');
                 }}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-sm text-white focus:outline-none focus:border-red-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.05] border border-zinc-200 dark:border-white/10 font-mono text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-red-500"
               />
             </div>
           </div>
 
-          <p className="text-xs font-mono text-zinc-400 pt-2 border-t border-white/10">
+          <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-white/10">
             {isDe
               ? `Bestätigte Plattformkosten: 1 Credit = ${ownPlatformCost} € je eigenem File · Setup: 0 €`
               : `Confirmed platform rate: 1 Credit = €${ownPlatformCost} per own file · Setup: €0`}
@@ -287,23 +287,23 @@ export function RevenueCalculator() {
         </div>
 
         {/* Right Live Output Readout */}
-        <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 bg-white/[0.02] flex flex-col justify-between gap-6">
+        <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 bg-zinc-50 dark:bg-white/[0.02] flex flex-col justify-between gap-6">
           <div className="space-y-6">
             {/* Hero Margin Readout */}
-            <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-white/10">
+            <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-zinc-200 dark:border-white/10">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
                   {isDe ? 'Geschätzter Rohertrag / Monat' : 'Est. Monthly Gross Margin'}
                 </p>
-                <p className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
+                <p className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white tabular-nums">
                   {fmt(monthlyGrossProfit)}
                 </p>
               </div>
               <div className="text-end">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
                   {isDe ? 'Jahres-Rohertrag' : 'Annualized Margin'}
                 </p>
-                <p className="font-mono text-2xl font-bold text-emerald-400 tabular-nums">
+                <p className="font-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                   {fmt(annualGrossProfit)}
                 </p>
               </div>
@@ -315,7 +315,7 @@ export function RevenueCalculator() {
                 <p className="text-[11px] font-mono uppercase text-zinc-500">
                   {isDe ? 'Aufträge / Mo' : 'Orders / Mo'}
                 </p>
-                <p className="font-mono text-xl font-bold text-white tabular-nums mt-1">
+                <p className="font-mono text-xl font-bold text-zinc-950 dark:text-white tabular-nums mt-1">
                   {monthlyOrders}
                 </p>
               </div>
@@ -323,7 +323,7 @@ export function RevenueCalculator() {
                 <p className="text-[11px] font-mono uppercase text-zinc-500">
                   {isDe ? 'Umsatz / Mo' : 'Revenue / Mo'}
                 </p>
-                <p className="font-mono text-xl font-bold text-white tabular-nums mt-1">
+                <p className="font-mono text-xl font-bold text-zinc-950 dark:text-white tabular-nums mt-1">
                   {fmt(monthlyRevenue)}
                 </p>
               </div>
@@ -331,7 +331,7 @@ export function RevenueCalculator() {
                 <p className="text-[11px] font-mono uppercase text-zinc-500">
                   {isDe ? 'Plattform / Mo' : 'Platform / Mo'}
                 </p>
-                <p className="font-mono text-xl font-bold text-red-400 tabular-nums mt-1">
+                <p className="font-mono text-xl font-bold text-red-600 dark:text-red-400 tabular-nums mt-1">
                   {fmt(monthlyPlatformCosts)}
                 </p>
               </div>
@@ -339,11 +339,11 @@ export function RevenueCalculator() {
 
             {/* Sleek Animated Split Bar */}
             <div className="space-y-2.5">
-              <div className="flex justify-between text-xs font-mono text-zinc-400">
+              <div className="flex justify-between text-xs font-mono text-zinc-600 dark:text-zinc-400">
                 <span>{isDe ? 'Kosten- / Margen-Verhältnis' : 'Cost vs. Margin Split'}</span>
-                <span className="text-emerald-400 font-semibold">{marginBarPct}% MARGIN</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{marginBarPct}% MARGIN</span>
               </div>
-              <div className="w-full h-3 rounded-full overflow-hidden bg-white/10 flex">
+              <div className="w-full h-3 rounded-full overflow-hidden bg-zinc-100 dark:bg-white/10 flex">
                 <div
                   style={{ width: `${platformBarPct}%` }}
                   className="bg-red-500 h-full transition-all duration-300"
@@ -359,12 +359,12 @@ export function RevenueCalculator() {
                   className="bg-emerald-500 h-full transition-all duration-300"
                 />
               </div>
-              <div className="flex flex-wrap justify-between gap-2 text-[11px] font-mono text-zinc-400">
+              <div className="flex flex-wrap justify-between gap-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
                 <span>
-                  {isDe ? 'Jahresumsatz' : 'Annual Rev.'}: <strong className="text-zinc-200">{fmt(annualRevenue)}</strong>
+                  {isDe ? 'Jahresumsatz' : 'Annual Rev.'}: <strong className="text-zinc-800 dark:text-zinc-200">{fmt(annualRevenue)}</strong>
                 </span>
                 <span>
-                  {isDe ? 'Plattform / Jahr' : 'Platform / Yr'}: <strong className="text-red-400">{fmt(annualPlatformCosts)}</strong>
+                  {isDe ? 'Plattform / Jahr' : 'Platform / Yr'}: <strong className="text-red-600 dark:text-red-400">{fmt(annualPlatformCosts)}</strong>
                 </span>
               </div>
             </div>

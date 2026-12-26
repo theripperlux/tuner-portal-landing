@@ -54,16 +54,16 @@ export function FeaturesBento() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* ROW 1: 7 cols (WinOLS LUA) + 5 cols (Payments & Invoicing) */}
           <MotionReveal className="lg:col-span-7">
-            <SpotlightCard className="h-full rounded-3xl overflow-hidden bg-[#0b0b0f] text-white border border-zinc-800 dark:border-white/10 flex flex-col justify-between group">
+            <SpotlightCard className="h-full rounded-3xl overflow-hidden bg-white dark:bg-[#0b0b0f] text-zinc-950 dark:text-white border border-zinc-800 dark:border-white/10 flex flex-col justify-between group">
               <div className="p-7 sm:p-8 pb-5 relative z-10">
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-red-400 font-semibold">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-red-600 dark:text-red-400 font-semibold">
                     <Terminal className="w-3.5 h-3.5" />
                     WinOLS Automation & LUA
                   </span>
                   <Link
                     href="/winols-automation"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors"
                   >
                     {isDe ? 'Details' : 'Learn more'}
                     <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -74,14 +74,14 @@ export function FeaturesBento() {
                     ? 'Lokales WinOLS automatisch gesteuert – ohne LUA-Frust.'
                     : 'Local WinOLS Driven Automatically — Zero Manual LUA.'}
                 </h3>
-                <p className="text-sm text-zinc-400 leading-relaxed max-w-xl">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
                   {isDe
                     ? 'Der TunerPortal Interceptor prüft Aufträge, gleicht deine lokalen .ols-Projekte ab, exportiert fertige .bin-Dateien und liefert sie automatisch zurück – inklusive 2-Minuten-Timeout & Ticket-Fallback.'
                     : 'The TunerPortal Interceptor polls incoming jobs, matches your local .ols database by similarity threshold, exports .bin files, and uploads them automatically with 2-minute timeout protection.'}
                 </p>
               </div>
               <div className="px-6 sm:px-8 pt-2">
-                <div className="rounded-t-2xl overflow-hidden border-x border-t border-white/15 bg-black shadow-2xl translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+                <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/15 bg-white dark:bg-black shadow-2xl translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                   <Image
                     src="/screenshots/interceptor/dashbord.png"
                     alt="TunerPortal WinOLS Interceptor Live Dashboard"
@@ -122,7 +122,7 @@ export function FeaturesBento() {
                 </p>
               </div>
               <div className="px-6 sm:px-7 pt-2">
-                <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+                <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                   <Image
                     src="/screenshots/admin-invoice.png"
                     alt="Automated invoicing and payment history in TunerPortal"
@@ -164,7 +164,7 @@ export function FeaturesBento() {
                 </p>
               </div>
               <div className="px-6 sm:px-7 pt-2">
-                <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+                <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                   <Image
                     src="/images/setup-guide/settings_evc.png"
                     alt="EVC Reseller API settings in TunerPortal"
@@ -205,7 +205,7 @@ export function FeaturesBento() {
                 </p>
               </div>
               <div className="px-6 sm:px-8 pt-2">
-                <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+                <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                   <Image
                     src="/screenshots/customer-new-file.png"
                     alt="Guided ECU upload wizard in TunerPortal Customer Portal"
@@ -259,7 +259,7 @@ export function FeaturesBento() {
                           <Icon className="w-4 h-4 text-red-600" />
                           {tile.tag}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-red-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        <ArrowUpRight className="w-4 h-4 text-zinc-600 dark:text-zinc-400 group-hover:text-red-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
                       <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white mb-2.5">
                         {tile.title}

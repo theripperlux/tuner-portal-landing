@@ -252,8 +252,8 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
       id="dyno-configurator"
       className={`${
         embedded
-          ? 'py-24 lg:py-32 bg-[#07070a] text-white border-b border-white/10'
-          : 'pt-28 pb-24 bg-[#07070a] text-white min-h-screen'
+          ? 'py-24 lg:py-32 bg-white dark:bg-[#07070a] text-zinc-950 dark:text-white border-b border-zinc-200 dark:border-white/10'
+          : 'pt-28 pb-24 bg-white dark:bg-[#07070a] text-zinc-950 dark:text-white min-h-screen'
       } relative overflow-hidden`}
     >
       <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-30 pointer-events-none" />
@@ -272,18 +272,18 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                 <Sparkles className="w-3.5 h-3.5" />
                 {isDe ? '100 % Kostenlos per API inklusive' : '100% Free via API Included'}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-zinc-300">
-                <Gauge className="w-3.5 h-3.5 text-red-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-50 dark:bg-white/[0.05] border border-zinc-200 dark:border-white/10 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">
+                <Gauge className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
                 {isDe ? '165+ Hersteller · Live Dyno-Kurven' : '165+ Makes · Live Dyno Curves'}
               </span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-white">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-zinc-950 dark:text-white">
               {isDe
                 ? 'Dein eigener Chiptuning-Konfigurator – kostenlos per API.'
                 : 'Your Own Chiptuning Dyno Configurator — Free via API.'}
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {isDe
                 ? 'Jeder TunerPortal-Betreiber erhält diesen voll funktionsfähigen Fahrzeug- & Dyno-Konfigurator komplett kostenlos per API für seine eigene Website. Teste ihn jetzt live: ändere Farben, Markenname und deine Verkaufspreise in Echtzeit.'
                 : 'Every TunerPortal owner gets this full vehicle & dyno configurator completely free via API for their own website. Test it live right now — customize colors, brand name, and your retail prices in real time.'}
@@ -294,9 +294,9 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
             <button
               type="button"
               onClick={() => setShowApiSnippet((v) => !v)}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-sm font-semibold text-white transition-all"
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-zinc-200 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.09] text-sm font-semibold text-zinc-950 dark:text-white transition-all"
             >
-              <Code2 className="w-4 h-4 text-emerald-400" />
+              <Code2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               {isDe ? 'Kostenloser API-Code' : 'Free API Embed Code'}
             </button>
             <Link
@@ -310,11 +310,11 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
         </div>
 
         {/* Live White-Label Color & Price Customizer Control Bar */}
-        <div className="mb-6 rounded-2xl border border-white/15 bg-[#101016]/90 backdrop-blur-xl p-4 sm:p-5 shadow-2xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+        <div className="mb-6 rounded-2xl border border-zinc-200 dark:border-white/15 bg-white/90 dark:bg-[#101016]/90 backdrop-blur-xl p-4 sm:p-5 shadow-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-zinc-200 dark:border-white/10">
             <div className="flex items-center gap-2.5">
-              <Palette className="w-4 h-4 text-red-400" />
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-zinc-200">
+              <Palette className="w-4 h-4 text-red-600 dark:text-red-400" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-zinc-800 dark:text-zinc-200">
                 {isDe
                   ? 'Live-Customizer: Farben, Design & eigene Preise testen'
                   : 'Live Customizer: Test Colors, Theme & Custom Pricing'}
@@ -326,8 +326,8 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                 onClick={() => setShowPricesPanel((v) => !v)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                   showPricesPanel
-                    ? 'bg-white/10 border-white/25 text-white'
-                    : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                    ? 'bg-zinc-100 dark:bg-white/10 border-zinc-200 dark:border-white/25 text-zinc-950 dark:text-white'
+                    : 'bg-zinc-50 dark:bg-white/[0.03] border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -336,7 +336,7 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
               <button
                 type="button"
                 onClick={resetDefaults}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-white/10 hover:border-white/20 transition-all"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-white/10 hover:border-zinc-200 dark:hover:border-white/20 transition-all"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset
@@ -348,7 +348,7 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             {/* Accent Color Swatches + Custom Color Picker */}
             <div className="lg:col-span-5">
-              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
                 {isDe ? 'Akzentfarbe wechseln' : 'Switch Accent Color'}
               </label>
               <div className="flex flex-wrap items-center gap-2">
@@ -370,7 +370,7 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                     />
                   );
                 })}
-                <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/50 border border-white/15 cursor-pointer hover:border-white/30 transition-colors">
+                <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 dark:bg-black/50 border border-zinc-200 dark:border-white/15 cursor-pointer hover:border-zinc-200 dark:hover:border-white/30 transition-colors">
                   <input
                     type="color"
                     value={accentColor}
@@ -378,24 +378,24 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                     aria-label="Custom Hex Color"
                     className="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0"
                   />
-                  <span className="font-mono text-[11px] text-zinc-300 uppercase">{accentColor}</span>
+                  <span className="font-mono text-[11px] text-zinc-700 dark:text-zinc-300 uppercase">{accentColor}</span>
                 </label>
               </div>
             </div>
 
             {/* Dark / Light Theme */}
             <div className="lg:col-span-3">
-              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
                 {isDe ? 'Design-Modus' : 'Theme Mode'}
               </label>
-              <div className="inline-flex rounded-xl bg-black/50 border border-white/10 p-1">
+              <div className="inline-flex rounded-xl bg-zinc-50 dark:bg-black/50 border border-zinc-200 dark:border-white/10 p-1">
                 <button
                   type="button"
                   onClick={() => setTheme('dark')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     theme === 'dark'
                       ? 'bg-white text-zinc-950 shadow-sm'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                   }`}
                 >
                   <Moon className="w-3.5 h-3.5" />
@@ -407,7 +407,7 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     theme === 'light'
                       ? 'bg-white text-zinc-950 shadow-sm'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                   }`}
                 >
                   <Sun className="w-3.5 h-3.5" />
@@ -418,7 +418,7 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
 
             {/* Brand Name */}
             <div className="lg:col-span-4">
-              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
                 {isDe ? 'Dein Firmenname im Konfigurator' : 'Your Brand Name in Widget'}
               </label>
               <input
@@ -427,36 +427,36 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                 maxLength={32}
                 onChange={(e) => setBrandName(e.target.value)}
                 placeholder="YOUR TUNING BRAND"
-                className="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2 text-sm font-semibold text-white focus:outline-none focus:border-red-500/60"
+                className="w-full bg-zinc-50 dark:bg-black/50 border border-zinc-200 dark:border-white/15 rounded-xl px-3.5 py-2 text-sm font-semibold text-zinc-950 dark:text-white focus:outline-none focus:border-red-500/60"
               />
             </div>
           </div>
 
           {/* Row 2: Live Vehicle Tier Pricing Customizer */}
           {showPricesPanel && (
-            <div className="mt-4 pt-4 border-t border-white/10">
+            <div className="mt-4 pt-4 border-t border-zinc-200 dark:border-white/10">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                   {isDe
                     ? 'Eigene Endkundenpreise (werden sofort im Konfigurator aktualisiert)'
                     : 'Your Custom Retail Prices (Update Live Inside the Configurator)'}
                 </span>
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex rounded-lg bg-black/50 border border-white/10 p-0.5">
+                  <div className="inline-flex rounded-lg bg-zinc-50 dark:bg-black/50 border border-zinc-200 dark:border-white/10 p-0.5">
                     {CURRENCIES.map((cur) => (
                       <button
                         key={cur}
                         type="button"
                         onClick={() => setCurrency(cur)}
                         className={`px-2 py-1 rounded text-xs font-mono font-bold transition-colors ${
-                          currency === cur ? 'bg-white/15 text-white' : 'text-zinc-500 hover:text-zinc-200'
+                          currency === cur ? 'bg-zinc-200 dark:bg-white/15 text-zinc-950 dark:text-white' : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
                         }`}
                       >
                         {cur}
                       </button>
                     ))}
                   </div>
-                  <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={showPrices}
@@ -498,9 +498,9 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                 ].map((tier) => (
                   <div
                     key={tier.label}
-                    className="rounded-xl bg-black/45 border border-white/10 px-3 py-2"
+                    className="rounded-xl bg-zinc-50 dark:bg-black/45 border border-zinc-200 dark:border-white/10 px-3 py-2"
                   >
-                    <label className="block text-[10px] font-mono text-zinc-400 mb-1 truncate">
+                    <label className="block text-[10px] font-mono text-zinc-600 dark:text-zinc-400 mb-1 truncate">
                       {tier.label}
                     </label>
                     <div className="flex items-center gap-1.5">
@@ -511,9 +511,9 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                         step={10}
                         value={tier.val}
                         onChange={(e) => tier.set(Math.max(0, Number(e.target.value) || 0))}
-                        className="w-full bg-transparent text-sm font-mono font-bold text-white focus:outline-none"
+                        className="w-full bg-transparent text-sm font-mono font-bold text-zinc-950 dark:text-white focus:outline-none"
                       />
-                      <span className="font-mono text-xs text-zinc-400 shrink-0">{currency}</span>
+                      <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400 shrink-0">{currency}</span>
                     </div>
                   </div>
                 ))}
@@ -523,9 +523,9 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
 
           {/* Collapsible Free API Embed Snippet */}
           {showApiSnippet && (
-            <div className="mt-4 pt-4 border-t border-white/10">
+            <div className="mt-4 pt-4 border-t border-zinc-200 dark:border-white/10">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <p className="text-xs text-zinc-300">
+                <p className="text-xs text-zinc-700 dark:text-zinc-300">
                   {isDe
                     ? 'Einbindung auf jeder Website (WordPress, Shopify, HTML, Next.js) — API-Key kostenlos in deinem TunerPortal-Admin:'
                     : 'Embed on any website (WordPress, Shopify, HTML, Next.js) — free API key included in your TunerPortal Admin:'}
@@ -533,11 +533,11 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                 <button
                   type="button"
                   onClick={copyEmbedCode}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-mono text-white transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/15 text-xs font-mono text-zinc-950 dark:text-white transition-colors shrink-0"
                 >
                   {copiedSnippet ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       Copied
                     </>
                   ) : (
@@ -548,7 +548,7 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
                   )}
                 </button>
               </div>
-              <pre className="p-3.5 rounded-xl bg-black/80 border border-white/10 text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed">
+              <pre className="p-3.5 rounded-xl bg-zinc-50 dark:bg-black/80 border border-zinc-200 dark:border-white/10 text-[11px] font-mono text-emerald-500 dark:text-emerald-300 overflow-x-auto leading-relaxed">
                 {apiEmbedCode}
               </pre>
             </div>

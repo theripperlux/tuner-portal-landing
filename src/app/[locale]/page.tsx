@@ -116,8 +116,8 @@ export default async function HomePage() {
       <SiteNav />
 
       <main>
-        {/* 01 / ASYMMETRIC DARK CARBON EDITORIAL HERO */}
-        <section className="relative bg-[#060608] text-white overflow-hidden">
+        {/* 01 / ASYMMETRIC CARBON EDITORIAL HERO (follows light / dark mode) */}
+        <section className="relative bg-white text-zinc-950 dark:bg-[#060608] dark:text-white overflow-hidden">
           {/* Architectural Carbon Grid + Subtle Directional Crimson Depth Light */}
           <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-60 pointer-events-none" />
           <div
@@ -126,7 +126,7 @@ export default async function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060608] to-transparent pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white dark:from-[#060608] to-transparent pointer-events-none"
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 relative z-10">
@@ -136,8 +136,8 @@ export default async function HomePage() {
                 {/* Architectural Index Line (replaces cliché AI pill badge) */}
                 <div className="hero-in hero-in-1 flex items-center gap-3">
                   <span className="font-mono text-xs font-bold text-red-500">01 /</span>
-                  <span className="h-px w-8 bg-white/25" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+                  <span className="h-px w-8 bg-zinc-300 dark:bg-white/25" />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
                     {isDe
                       ? 'White-Label ECU-Fileservice-Software'
                       : 'White Label ECU File Service Software'}
@@ -145,18 +145,18 @@ export default async function HomePage() {
                 </div>
 
                 {/* Bold Tight Display Headline */}
-                <h1 className="hero-in hero-in-2 font-display text-4xl sm:text-5xl xl:text-[62px] font-bold tracking-[-0.035em] leading-[1.03] text-white">
+                <h1 className="hero-in hero-in-2 font-display text-4xl sm:text-5xl xl:text-[62px] font-bold tracking-[-0.035em] leading-[1.03] text-zinc-950 dark:text-white">
                   {isDe ? (
                     <>
                       Erstelle dein eigenes{' '}
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-500">
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-950 via-zinc-700 to-zinc-400 dark:from-white dark:via-zinc-200 dark:to-zinc-500">
                         Tuning-Fileservice-Portal.
                       </span>
                     </>
                   ) : (
                     <>
                       Create Your Own{' '}
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-500">
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-950 via-zinc-700 to-zinc-400 dark:from-white dark:via-zinc-200 dark:to-zinc-500">
                         Tuning File Service Portal.
                       </span>
                     </>
@@ -164,14 +164,14 @@ export default async function HomePage() {
                 </h1>
 
                 {/* Value Proposition */}
-                <p className="hero-in hero-in-3 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
+                <p className="hero-in hero-in-3 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
                   {isDe
                     ? 'Starte deinen eigenen professionellen ECU-Fileservice unter deiner Marke. Verwalte Kunden, verkaufe Tuning-Dateien, automatisiere deinen Workflow und baue dein weltweites Händlernetzwerk auf.'
                     : 'Launch your own professional ECU file service under your own brand. Manage customers, sell tuning files, automate your workflow and build your worldwide reseller network.'}
                 </p>
 
                 {/* Crisp Brand Signature Line */}
-                <p className="hero-in hero-in-3 font-mono text-xs sm:text-sm tracking-[0.06em] text-zinc-200 border-s-2 border-red-600 ps-3.5">
+                <p className="hero-in hero-in-3 font-mono text-xs sm:text-sm tracking-[0.06em] text-zinc-700 dark:text-zinc-200 border-s-2 border-red-600 ps-3.5">
                   {isDe
                     ? 'Deine Domain. Deine Marke. Deine Preise. Deine Kunden.'
                     : 'Your domain. Your brand. Your prices. Your customers.'}
@@ -188,7 +188,7 @@ export default async function HomePage() {
                   </Link>
                   <Link
                     href="/demo"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm sm:text-base transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-300 text-zinc-900 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:border-white/15 dark:text-white font-semibold text-sm sm:text-base transition-colors"
                   >
                     <PlayCircle className="w-4 h-4 text-red-400" />
                     {isDe ? 'Live-Demo' : 'Explore Live Demo'}
@@ -197,7 +197,7 @@ export default async function HomePage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-3.5 rounded-xl text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 px-3.5 py-3.5 rounded-xl text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>WhatsApp</span>
@@ -205,29 +205,29 @@ export default async function HomePage() {
                 </div>
 
                 {/* Minimal 3-Metric Architectural Ledger */}
-                <div className="hero-in hero-in-4 grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-white/10">
+                <div className="hero-in hero-in-4 grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-zinc-200 dark:border-white/10">
                   <div>
-                    <p className="font-mono text-xl sm:text-2xl font-bold text-white tabular-nums">
+                    <p className="font-mono text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white tabular-nums">
                       0 €
                     </p>
                     <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">
                       {isDe ? 'Einrichtung' : 'Setup Fee'}
                     </p>
                   </div>
-                  <div className="border-s border-white/10 ps-4">
-                    <p className="font-mono text-xl sm:text-2xl font-bold text-white tabular-nums">
+                  <div className="border-s border-zinc-200 dark:border-white/10 ps-4">
+                    <p className="font-mono text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white tabular-nums">
                       {PRICING_CONFIG.ownFileEur} €
                     </p>
                     <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">
                       {isDe ? 'Je eigenem File' : 'Per Own File'}
                     </p>
                   </div>
-                  <div className="border-s border-white/10 ps-4">
-                    <p className="font-mono text-xl sm:text-2xl font-bold text-emerald-400 tabular-nums">
+                  <div className="border-s border-zinc-200 dark:border-white/10 ps-4">
+                    <p className="font-mono text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                       100%
                     </p>
                     <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">
-                      <Link href="/pricing" className="hover:text-white underline decoration-zinc-700 underline-offset-4">
+                      <Link href="/pricing" className="hover:text-zinc-950 dark:hover:text-white underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-4">
                         {isDe ? 'Deine Einnahmen' : 'Your Revenue'}
                       </Link>
                     </p>
@@ -274,7 +274,7 @@ export default async function HomePage() {
         </section>
 
         {/* 07 / OFFICIAL PARTNERS & LIVE EXAMPLE PORTAL: ECUFILE.EU (Cinematic Split) */}
-        <section className="py-24 lg:py-32 bg-[#09090d] text-white border-b border-white/10 relative overflow-hidden">
+        <section className="py-24 lg:py-32 bg-white dark:bg-[#09090d] text-zinc-950 dark:text-white border-b border-zinc-200 dark:border-white/10 relative overflow-hidden">
           <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-40 pointer-events-none" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -282,7 +282,7 @@ export default async function HomePage() {
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs font-semibold text-red-500">07 /</span>
                   <span className="h-px w-8 bg-white/20" />
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
                     {isDe ? 'Offizielle Partner & Live-Beispielportal' : 'Official Partners & Live Example Portal'}
                   </span>
                 </div>
@@ -291,13 +291,13 @@ export default async function HomePage() {
                     ? 'Mit TunerPortal gebaut – www.ecufile.eu.'
                     : 'Built with TunerPortal – www.ecufile.eu.'}
                 </h2>
-                <p className="text-base text-zinc-400 leading-relaxed">
+                <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {isDe
                     ? 'Sieh dir unsere Beispiel-Landingpage auf www.ecufile.eu an oder teste direkt den echten Kunden-/Userbereich live auf portal.ecufile.eu – genau so sieht dein eigenes White-Label-Portal aus.'
                     : 'Explore our live example landing page at www.ecufile.eu or test the real customer user area yourself at portal.ecufile.eu — this is exactly what your own white-label portal delivers.'}
                 </p>
-                <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-3 text-xs text-zinc-300 leading-relaxed">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 flex items-start gap-3 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span>
                     {isDe
                       ? 'Offizieller Partner & Beispielportal: www.ecufile.eu (sowie www.Deepxclusive.com und www.tunerfiles.eu) sind offizielle Partner auf derselben TunerPortal-Infrastruktur. Über portal.ecufile.eu kannst du den Kundenbereich jederzeit live ansehen und testen.'
@@ -325,7 +325,7 @@ export default async function HomePage() {
                   </a>
                   <Link
                     href="/case-studies/ecufile"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white font-semibold text-sm transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-zinc-200 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-zinc-950 dark:text-white font-semibold text-sm transition-colors"
                   >
                     {isDe ? 'Case Study lesen' : 'Read Case Study'}
                     <ArrowRight className="w-4 h-4" />
@@ -336,19 +336,19 @@ export default async function HomePage() {
               {/* Overlapping Dual-Window Real Reference Showcase */}
               <MotionReveal delay={100} className="lg:col-span-7">
                 <div className="relative pb-10">
-                  <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#121218] shadow-2xl">
-                    <div className="h-9 px-4 bg-[#181820] border-b border-white/10 flex items-center justify-between text-xs font-mono text-zinc-400">
+                  <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/15 bg-white dark:bg-[#121218] shadow-2xl">
+                    <div className="h-9 px-4 bg-white dark:bg-[#181820] border-b border-zinc-200 dark:border-white/10 flex items-center justify-between text-xs font-mono text-zinc-600 dark:text-zinc-400">
                       <a
                         href={SITE_CONFIG.referenceProject.customerPortalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 transition-colors"
+                        className="flex items-center gap-1.5 text-emerald-500 dark:text-emerald-300 hover:text-emerald-200 transition-colors"
                       >
-                        <Lock className="w-3 h-3 text-emerald-400" />
+                        <Lock className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                         https://portal.ecufile.eu
                         <ExternalLink className="w-3 h-3 opacity-70" />
                       </a>
-                      <span className="text-[10px] uppercase text-zinc-400">
+                      <span className="text-[10px] uppercase text-zinc-600 dark:text-zinc-400">
                         {isDe ? 'Live-Testportal · Kundenbereich' : 'Live Test Portal · User Area'}
                       </span>
                     </div>
@@ -364,14 +364,14 @@ export default async function HomePage() {
                     href={SITE_CONFIG.referenceProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden sm:block absolute -bottom-2 end-4 w-72 rounded-xl overflow-hidden border border-white/20 hover:border-red-500/60 bg-[#121218] shadow-2xl transition-colors"
+                    className="hidden sm:block absolute -bottom-2 end-4 w-72 rounded-xl overflow-hidden border border-zinc-200 dark:border-white/20 hover:border-red-500/60 bg-white dark:bg-[#121218] shadow-2xl transition-colors"
                   >
-                    <div className="h-6 px-3 bg-[#181820] border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                    <div className="h-6 px-3 bg-white dark:bg-[#181820] border-b border-zinc-200 dark:border-white/10 flex items-center justify-between text-[10px] font-mono text-zinc-700 dark:text-zinc-300">
                       <span className="flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                         www.ecufile.eu
                       </span>
-                      <ExternalLink className="w-2.5 h-2.5 text-zinc-400" />
+                      <ExternalLink className="w-2.5 h-2.5 text-zinc-600 dark:text-zinc-400" />
                     </div>
                     <Image
                       src="/screenshots/admin-file-services.png"
@@ -386,16 +386,16 @@ export default async function HomePage() {
             </div>
 
             {/* Official Partners Strip */}
-            <div className="mt-14 pt-10 border-t border-white/10">
+            <div className="mt-14 pt-10 border-t border-zinc-200 dark:border-white/10">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
                   {isDe ? 'Offizielle TunerPortal Partner & Beispiel-Portale' : 'Official TunerPortal Partners & Live Example Portals'}
                 </p>
                 <a
                   href={SITE_CONFIG.referenceProject.customerPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
                 >
                   {isDe ? 'Kundenbereich direkt testen: portal.ecufile.eu →' : 'Test customer area live: portal.ecufile.eu →'}
                 </a>
@@ -404,23 +404,23 @@ export default async function HomePage() {
                 {SITE_CONFIG.officialPartners.map((partner) => (
                   <div
                     key={partner.url}
-                    className="group rounded-2xl bg-white/[0.035] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/40 p-5 transition-all flex flex-col justify-between gap-4"
+                    className="group rounded-2xl bg-zinc-50 dark:bg-white/[0.035] hover:bg-zinc-100 dark:hover:bg-white/[0.06] border border-zinc-200 dark:border-white/10 hover:border-red-500/40 p-5 transition-all flex flex-col justify-between gap-4"
                   >
                     <div>
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         {isDe ? partner.roleDe : partner.roleEn}
                       </span>
-                      <h3 className="font-display text-xl font-bold text-white tracking-tight">
+                      <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white tracking-tight">
                         {partner.displayDomain}
                       </h3>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">
+                    <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-zinc-200 dark:border-white/10">
                       <a
                         href={partner.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-red-400 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-950 dark:text-white hover:text-red-600 dark:hover:text-red-400 transition-colors"
                       >
                         {isDe ? 'Landingpage öffnen' : 'Visit Landing Page'}
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -430,7 +430,7 @@ export default async function HomePage() {
                           href={partner.testPortalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
                         >
                           {isDe ? 'Testportal (Userbereich)' : 'Live Test Portal'}
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -485,14 +485,14 @@ export default async function HomePage() {
         </section>
 
         {/* 09 / ARCHITECTURAL FINAL CTA */}
-        <section className="py-24 lg:py-32 bg-[#060608] text-white relative overflow-hidden">
+        <section className="py-24 lg:py-32 bg-white dark:bg-[#060608] text-zinc-950 dark:text-white relative overflow-hidden">
           <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-50 pointer-events-none" />
           <div
             aria-hidden="true"
             className="absolute bottom-[-180px] left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-red-600/15 blur-[130px] pointer-events-none"
           />
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.24em] text-red-400 font-semibold mb-5">
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.24em] text-red-600 dark:text-red-400 font-semibold mb-5">
               {SITE_CONFIG.tagline}
             </p>
             <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[1.04] mb-6">
@@ -500,7 +500,7 @@ export default async function HomePage() {
                 ? 'Starte heute deinen eigenen ECU-Fileservice.'
                 : 'Create your own professional ECU file service today.'}
             </h2>
-            <p className="text-base sm:text-lg text-zinc-400 mb-10 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 mb-10 max-w-2xl mx-auto">
               {isDe
                 ? 'Powered by TunerPortal. 0 € Einrichtungsgebühr, eigene Domain, WinOLS LUA & weltweites Händlernetzwerk.'
                 : 'Powered by TunerPortal. €0 setup fee, your own domain, WinOLS LUA automation & worldwide reseller network.'}
@@ -515,7 +515,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-zinc-100 dark:bg-white/[0.06] hover:bg-zinc-100 dark:hover:bg-white/[0.12] border border-zinc-200 dark:border-white/15 text-zinc-950 dark:text-white font-semibold text-base transition-colors"
               >
                 {isDe ? 'Live-Demo ansehen' : 'Explore Live Demo'}
               </Link>
@@ -523,7 +523,7 @@ export default async function HomePage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 hover:border-[#25D366]/60 text-zinc-200 font-semibold text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-zinc-200 dark:border-white/15 hover:border-[#25D366]/60 text-zinc-800 dark:text-zinc-200 font-semibold text-base transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" />
                 WhatsApp

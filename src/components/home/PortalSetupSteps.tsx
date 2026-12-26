@@ -158,7 +158,7 @@ export function PortalSetupSteps() {
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span
                       className={`font-mono text-xs font-bold tracking-wider ${
-                        isActive ? 'text-red-600 dark:text-red-400' : 'text-zinc-400'
+                        isActive ? 'text-red-600 dark:text-red-400' : 'text-zinc-600 dark:text-zinc-400'
                       }`}
                     >
                       STEP {s.num}
@@ -199,7 +199,7 @@ export function PortalSetupSteps() {
           </div>
 
           {/* Right Dark Precision Architecture Stage (NO raw internal DNS targets exposed publicly!) */}
-          <div className="lg:col-span-7 rounded-3xl bg-[#09090d] text-white border border-zinc-800 dark:border-white/10 p-6 sm:p-8 shadow-2xl shadow-black/20 relative overflow-hidden">
+          <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#09090d] text-zinc-950 dark:text-white border border-zinc-800 dark:border-white/10 p-6 sm:p-8 shadow-2xl shadow-black/20 relative overflow-hidden">
             <div className="absolute inset-0 carbon-grid opacity-45 pointer-events-none" />
 
             <div className="relative z-10 space-y-6">
@@ -253,23 +253,23 @@ export function PortalSetupSteps() {
                     onClick={() => setActiveBranch('customer')}
                     className={`text-start p-4 rounded-2xl border transition-all ${
                       activeBranch === 'customer'
-                        ? 'bg-white/[0.08] border-emerald-500/60 shadow-lg shadow-emerald-500/10'
-                        : 'bg-white/[0.03] border-white/10 hover:border-white/25'
+                        ? 'bg-zinc-100 dark:bg-white/[0.08] border-emerald-500/60 shadow-lg shadow-emerald-500/10'
+                        : 'bg-zinc-50 dark:bg-white/[0.03] border-zinc-200 dark:border-white/10 hover:border-zinc-200 dark:hover:border-white/25'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                         <UserCheck className="w-3.5 h-3.5" />
                         portal.yourname.com
                       </span>
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3">
                       {isDe ? 'Kundenportal' : 'Customer Portal'}
                     </p>
-                    <ul className="grid grid-cols-2 gap-1.5 text-[11px] text-zinc-300">
+                    <ul className="grid grid-cols-2 gap-1.5 text-[11px] text-zinc-700 dark:text-zinc-300">
                       {customerCapabilities.map((c) => (
                         <li key={c} className="flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                           <span className="truncate">{c}</span>
                         </li>
                       ))}
@@ -281,23 +281,23 @@ export function PortalSetupSteps() {
                     onClick={() => setActiveBranch('admin')}
                     className={`text-start p-4 rounded-2xl border transition-all ${
                       activeBranch === 'admin'
-                        ? 'bg-white/[0.08] border-red-500/60 shadow-lg shadow-red-500/10'
-                        : 'bg-white/[0.03] border-white/10 hover:border-white/25'
+                        ? 'bg-zinc-100 dark:bg-white/[0.08] border-red-500/60 shadow-lg shadow-red-500/10'
+                        : 'bg-zinc-50 dark:bg-white/[0.03] border-zinc-200 dark:border-white/10 hover:border-zinc-200 dark:hover:border-white/25'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-red-400">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-red-600 dark:text-red-400">
                         <Shield className="w-3.5 h-3.5" />
                         admin.yourname.com
                       </span>
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3">
                       {isDe ? 'Admin-Dashboard' : 'Admin Dashboard'}
                     </p>
-                    <ul className="grid grid-cols-2 gap-1.5 text-[11px] text-zinc-300">
+                    <ul className="grid grid-cols-2 gap-1.5 text-[11px] text-zinc-700 dark:text-zinc-300">
                       {adminCapabilities.map((c) => (
                         <li key={c} className="flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-red-400 shrink-0" />
+                          <CheckCircle2 className="w-3 h-3 text-red-600 dark:text-red-400 shrink-0" />
                           <span className="truncate">{c}</span>
                         </li>
                       ))}
@@ -307,15 +307,15 @@ export function PortalSetupSteps() {
               </div>
 
               {/* Clean Private-Onboarding DNS Security Notice (no raw DNS targets on public page) */}
-              <div className="rounded-2xl bg-black/55 border border-white/10 p-5 space-y-3">
+              <div className="rounded-2xl bg-zinc-50 dark:bg-black/55 border border-zinc-200 dark:border-white/10 p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-zinc-200 font-semibold">
-                    <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-zinc-800 dark:text-zinc-200 font-semibold">
+                    <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     {isDe ? 'Persönliche DNS-Einträge nach Freigabe' : 'Personal DNS Records After Approval'}
                   </span>
-                  <span className="font-mono text-[10px] text-emerald-400">AUTO HTTPS / SSL</span>
+                  <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">AUTO HTTPS / SSL</span>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {isDe
                     ? 'Subdomain (z. B. portal.yourname.com) → CNAME-Eintrag. Hauptdomain (z. B. yourname-files.com) → A-Record auf „@“. Die genauen Werte für deine beiden Adressen senden wir dir nach der Freigabe per E-Mail – bei Fragen hilft unser Team persönlich per WhatsApp oder E-Mail.'
                     : 'Subdomain (e.g. portal.yourname.com) → CNAME record. Main domain (e.g. yourname-files.com) → A record on "@". We email you the exact values for both of your addresses after approval — and our team helps personally via WhatsApp or email.'}
@@ -323,7 +323,7 @@ export function PortalSetupSteps() {
               </div>
 
               {/* Honest Propagation & Closing Message */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 text-xs text-zinc-400">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 text-xs text-zinc-600 dark:text-zinc-400">
                 <p className="flex items-start gap-2 leading-relaxed">
                   <Clock className="w-3.5 h-3.5 text-zinc-500 shrink-0 mt-0.5" />
                   <span>
@@ -332,7 +332,7 @@ export function PortalSetupSteps() {
                       : 'DNS propagation depends on your registrar and can take minutes to several hours.'}
                   </span>
                 </p>
-                <span className="font-semibold text-white shrink-0">
+                <span className="font-semibold text-zinc-950 dark:text-white shrink-0">
                   {isDe ? 'Bereit für Kunden weltweit.' : 'Ready for customers worldwide.'}
                 </span>
               </div>

@@ -21,6 +21,18 @@ const EUROPEAN_ISOS = new Set([
   'DE', 'FR', 'GB', 'IT', 'NL', 'PL', 'ES', 'AT', 'CH', 'BE', 'LU', 'SE', 'PT', 'RO', 'CZ', 'NO', 'DK', 'HU', 'TR',
 ]);
 
+/** Country colours for light and dark mode (CSS fill beats the SVG attribute). */
+function countryClass(isHighlighted: boolean, hasPortals: boolean): string {
+  if (isHighlighted) {
+    return 'cursor-pointer fill-red-200 stroke-red-500 dark:fill-[#5b161f]';
+  }
+  const stroke = 'stroke-white dark:stroke-[#0b0c10] transition-colors duration-200';
+  if (hasPortals) {
+    return `cursor-pointer fill-zinc-300 hover:fill-red-100 dark:fill-[#272933] dark:hover:fill-[#3b1c24] ${stroke}`;
+  }
+  return `fill-zinc-200 dark:fill-[#1a1b22] ${stroke}`;
+}
+
 export function GlobalNetworkMap() {
   const locale = useLocale();
   const isDe = locale === 'de';
@@ -65,7 +77,7 @@ export function GlobalNetworkMap() {
   return (
     <section
       id="global-network"
-      className="relative bg-[#050507] text-white py-20 lg:py-28 border-b border-white/10 overflow-hidden"
+      className="relative bg-white dark:bg-[#050507] text-zinc-950 dark:text-white py-20 lg:py-28 border-b border-zinc-200 dark:border-white/10 overflow-hidden"
     >
       {/* Subtle crimson ambient glow */}
       <div
@@ -81,17 +93,17 @@ export function GlobalNetworkMap() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
             </span>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-red-400">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-red-600 dark:text-red-400">
               {isDe
                 ? `${TOTAL_ONLINE_PORTALS} Portale Online · ${TOTAL_ACTIVE_COUNTRIES} Länder`
                 : `${TOTAL_ONLINE_PORTALS} Portals Online · ${TOTAL_ACTIVE_COUNTRIES} Countries`}
             </span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white leading-[1.08]">
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white leading-[1.08]">
             {isDe ? 'Globales Portal-Netzwerk' : 'Global Portal Network'}
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {isDe
               ? `${TOTAL_ONLINE_PORTALS} aktive White-Label-Tuningportale laufen weltweit über unsere Infrastruktur – von Deutschland, Österreich, Frankreich, Belgien und Luxemburg bis in die USA, VAE und Australien.`
               : `${TOTAL_ONLINE_PORTALS} active white-label ECU file service portals run worldwide on our infrastructure — trusted by tuning professionals and workshops across ${TOTAL_ACTIVE_COUNTRIES} countries.`}
@@ -104,7 +116,7 @@ export function GlobalNetworkMap() {
           <div className="lg:col-span-8 relative">
             {/* Map Controls Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10">
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => {
@@ -114,7 +126,7 @@ export function GlobalNetworkMap() {
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     !isEurope
                       ? 'bg-red-600 text-white shadow-sm shadow-red-600/30'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                   }`}
                 >
                   <Globe2 className="w-3.5 h-3.5" />
@@ -126,7 +138,7 @@ export function GlobalNetworkMap() {
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     isEurope
                       ? 'bg-red-600 text-white shadow-sm shadow-red-600/30'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                   }`}
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
@@ -141,7 +153,7 @@ export function GlobalNetworkMap() {
                     setSelectedIso(null);
                     setView('world');
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-300 bg-white/[0.05] hover:bg-white/10 border border-white/10 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-white/[0.05] hover:bg-zinc-100 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 transition-colors"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                   {isDe ? 'Filter zurücksetzen' : 'Reset filter'}
@@ -150,7 +162,7 @@ export function GlobalNetworkMap() {
             </div>
 
             {/* SVG Map Frame */}
-            <div className="relative rounded-2xl bg-[#09090d] border border-white/[0.08] p-2 sm:p-4 overflow-hidden shadow-2xl shadow-black/60">
+            <div className="relative rounded-2xl bg-white dark:bg-[#09090d] border border-zinc-200 dark:border-white/[0.08] p-2 sm:p-4 overflow-hidden shadow-2xl shadow-black/10 dark:shadow-black/60">
               <svg
                 viewBox={isEurope ? EUROPE_VIEWBOX : WORLD_VIEWBOX}
                 className="w-full h-auto block select-none transition-all duration-500"
@@ -178,20 +190,8 @@ export function GlobalNetworkMap() {
                       <path
                         key={`${country.iso}-${index}`}
                         d={country.d}
-                        fill={
-                          isHighlighted
-                            ? '#5b161f'
-                            : hasPortals
-                            ? '#272933'
-                            : '#1a1b22'
-                        }
-                        stroke={isHighlighted ? '#ef4444' : '#0b0c10'}
                         strokeWidth={isHighlighted ? strokeWidth * 1.8 : strokeWidth}
-                        className={
-                          hasPortals
-                            ? 'cursor-pointer transition-colors duration-200 hover:fill-[#3b1c24]'
-                            : 'transition-colors duration-200'
-                        }
+                        className={countryClass(isHighlighted, hasPortals)}
                         onMouseEnter={() => {
                           if (hasPortals) setHoveredIso(country.iso);
                         }}
@@ -272,23 +272,23 @@ export function GlobalNetworkMap() {
               </svg>
 
               {/* Live Floating Pin / Country Telemetry Pill */}
-              <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:start-4 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/15 text-xs shadow-xl">
+              <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:start-4 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 dark:bg-black/85 backdrop-blur-md border border-zinc-200 dark:border-white/15 text-xs shadow-xl">
                 {hoveredPin ? (
                   <>
                     <img
                       src={`/flags/${hoveredPin.iso.toLowerCase()}.svg`}
                       alt={hoveredPin.countryEn}
-                      className="w-5 h-3.5 rounded-[2px] object-cover border border-white/15 shrink-0"
+                      className="w-5 h-3.5 rounded-[2px] object-cover border border-zinc-200 dark:border-white/15 shrink-0"
                     />
                     <div className="leading-tight">
-                      <div className="font-semibold text-white flex items-center gap-1.5">
+                      <div className="font-semibold text-zinc-950 dark:text-white flex items-center gap-1.5">
                         <span>{hoveredPin.city}</span>
                         <span className="text-zinc-500">·</span>
-                        <span className="text-zinc-300">
+                        <span className="text-zinc-700 dark:text-zinc-300">
                           {isDe ? hoveredPin.countryDe : hoveredPin.countryEn}
                         </span>
                       </div>
-                      <div className="font-mono text-[10px] text-red-400 mt-0.5">
+                      <div className="font-mono text-[10px] text-red-600 dark:text-red-400 mt-0.5">
                         {COUNT_BY_ISO.get(hoveredPin.iso)}{' '}
                         {isDe ? 'aktive Portale in diesem Land' : 'active portals in this country'}
                       </div>
@@ -299,13 +299,13 @@ export function GlobalNetworkMap() {
                     <img
                       src={`/flags/${activeRegionStat.iso.toLowerCase()}.svg`}
                       alt={activeRegionStat.nameEn}
-                      className="w-5 h-3.5 rounded-[2px] object-cover border border-white/15 shrink-0"
+                      className="w-5 h-3.5 rounded-[2px] object-cover border border-zinc-200 dark:border-white/15 shrink-0"
                     />
                     <div className="leading-tight">
-                      <div className="font-semibold text-white">
+                      <div className="font-semibold text-zinc-950 dark:text-white">
                         {isDe ? activeRegionStat.nameDe : activeRegionStat.nameEn}
                       </div>
-                      <div className="font-mono text-[10px] text-red-400 mt-0.5">
+                      <div className="font-mono text-[10px] text-red-600 dark:text-red-400 mt-0.5">
                         {activeRegionStat.count}{' '}
                         {activeRegionStat.count === 1
                           ? isDe
@@ -320,7 +320,7 @@ export function GlobalNetworkMap() {
                 ) : (
                   <>
                     <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <span className="text-zinc-300">
+                    <span className="text-zinc-700 dark:text-zinc-300">
                       {isDe
                         ? 'Punkt oder Land anklicken, um aktive Portale zu erkunden'
                         : 'Hover or click any pin or country to inspect active portals'}
@@ -333,10 +333,10 @@ export function GlobalNetworkMap() {
 
           {/* RIGHT: Sleek "Top Portal Regions" Card (mirroring screenshot) */}
           <div className="lg:col-span-4">
-            <div className="rounded-2xl bg-[#0e0f14] border border-white/10 p-6 shadow-2xl shadow-black/50">
-              <div className="flex items-start justify-between gap-3 pb-4 mb-3 border-b border-white/10">
+            <div className="rounded-2xl bg-white dark:bg-[#0e0f14] border border-zinc-200 dark:border-white/10 p-6 shadow-2xl shadow-black/50">
+              <div className="flex items-start justify-between gap-3 pb-4 mb-3 border-b border-zinc-200 dark:border-white/10">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-white tracking-tight">
+                  <h3 className="font-display text-lg font-bold text-zinc-950 dark:text-white tracking-tight">
                     {isDe ? 'Top Portal-Regionen' : 'Top Portal Regions'}
                   </h3>
                   <p className="text-xs text-zinc-500 mt-0.5">
@@ -361,7 +361,7 @@ export function GlobalNetworkMap() {
                       className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-sm transition-all ${
                         isHighlighted
                           ? 'bg-red-500/15 border border-red-500/30 text-white'
-                          : 'border border-transparent hover:bg-white/[0.04] text-zinc-200'
+                          : 'border border-transparent hover:bg-zinc-50 dark:hover:bg-white/[0.04] text-zinc-800 dark:text-zinc-200'
                       }`}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
@@ -370,17 +370,17 @@ export function GlobalNetworkMap() {
                           alt={region.nameEn}
                           width={18}
                           height={12}
-                          className="w-[18px] h-3 rounded-[2px] object-cover border border-white/15 shrink-0"
+                          className="w-[18px] h-3 rounded-[2px] object-cover border border-zinc-200 dark:border-white/15 shrink-0"
                           loading="lazy"
                         />
-                        <span className="font-mono text-[11px] font-bold text-zinc-400 w-6 text-start shrink-0">
+                        <span className="font-mono text-[11px] font-bold text-zinc-600 dark:text-zinc-400 w-6 text-start shrink-0">
                           {region.iso}
                         </span>
                         <span className="truncate font-medium">
                           {isDe ? region.nameDe : region.nameEn}
                         </span>
                       </span>
-                      <span className="font-mono text-sm font-bold text-red-400 shrink-0">
+                      <span className="font-mono text-sm font-bold text-red-600 dark:text-red-400 shrink-0">
                         {region.count}
                       </span>
                     </button>
@@ -389,11 +389,11 @@ export function GlobalNetworkMap() {
               </div>
 
               {/* Expand / Collapse Remaining Countries */}
-              <div className="pt-4 mt-3 border-t border-white/10">
+              <div className="pt-4 mt-3 border-t border-zinc-200 dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => setShowAllCountries((v) => !v)}
-                  className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-colors"
+                  className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-white/[0.04] transition-colors"
                 >
                   {showAllCountries ? (
                     <>

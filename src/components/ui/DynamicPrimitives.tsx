@@ -85,17 +85,17 @@ export function EcosystemMarquee({ items }: { items: string[] }) {
   return (
     <div
       dir="ltr"
-      className="marquee-wrap relative overflow-hidden border-y border-white/10 bg-[#0b0b0f] py-4 select-none"
+      className="marquee-wrap relative overflow-hidden border-y border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0b0b0f] py-4 select-none"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0b0b0f] to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0b0b0f] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white dark:from-[#0b0b0f] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white dark:from-[#0b0b0f] to-transparent z-10" />
       <div className="marquee-track items-center gap-10">
         {doubled.map((item, idx) => (
           <div
             key={`${item}-${idx}`}
             className="flex items-center gap-10 shrink-0"
           >
-            <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em] text-zinc-400 hover:text-white transition-colors">
+            <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors">
               {item}
             </span>
             <span className="w-1 h-1 rounded-full bg-red-600/80" />

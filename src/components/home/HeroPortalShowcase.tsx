@@ -116,8 +116,6 @@ export function HeroPortalShowcase({ variant = 'hero' }: { variant?: 'hero' | 's
 
   const resetTilt = () => setTilt({ rx: 0, ry: 0 });
 
-  const isDarkSurface = variant === 'hero';
-
   return (
     <div className="w-full">
       {/* Top Control Strip: Sliding Pill Switcher + View Pills */}
@@ -125,20 +123,14 @@ export function HeroPortalShowcase({ variant = 'hero' }: { variant?: 'hero' | 's
         <div
           role="tablist"
           aria-label="Portal view switcher"
-          className={`relative inline-grid grid-cols-2 p-1 rounded-xl border ${
-            isDarkSurface
-              ? 'bg-white/[0.04] border-white/10'
-              : 'bg-zinc-200/80 dark:bg-white/5 border-zinc-300/70 dark:border-white/10'
-          }`}
+          className="relative inline-grid grid-cols-2 p-1 rounded-xl border bg-zinc-200/80 dark:bg-white/[0.04] border-zinc-300/70 dark:border-white/10"
         >
           {/* Animated sliding background pill */}
           <span
             aria-hidden="true"
-            className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isDarkSurface
-                ? 'bg-white shadow-md'
-                : 'bg-white dark:bg-zinc-900 shadow-sm'
-            } ${view === 'customer' ? 'translate-x-full' : 'translate-x-0'}`}
+            className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-sm dark:shadow-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              view === 'customer' ? 'translate-x-full' : 'translate-x-0'
+            }`}
           />
           <button
             type="button"
@@ -147,10 +139,8 @@ export function HeroPortalShowcase({ variant = 'hero' }: { variant?: 'hero' | 's
             onClick={() => switchView('admin')}
             className={`relative z-10 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               view === 'admin'
-                ? 'text-zinc-950 dark:text-zinc-950'
-                : isDarkSurface
-                  ? 'text-zinc-400 hover:text-white'
-                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
+                ? 'text-zinc-950'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             <Shield className="w-3.5 h-3.5 text-red-600" />
@@ -163,10 +153,8 @@ export function HeroPortalShowcase({ variant = 'hero' }: { variant?: 'hero' | 's
             onClick={() => switchView('customer')}
             className={`relative z-10 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               view === 'customer'
-                ? 'text-zinc-950 dark:text-zinc-950'
-                : isDarkSurface
-                  ? 'text-zinc-400 hover:text-white'
-                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
+                ? 'text-zinc-950'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
@@ -186,9 +174,7 @@ export function HeroPortalShowcase({ variant = 'hero' }: { variant?: 'hero' | 's
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
                   active
                     ? 'bg-red-600 text-white border-red-500 shadow-sm shadow-red-600/30'
-                    : isDarkSurface
-                      ? 'bg-white/[0.03] text-zinc-400 border-white/10 hover:text-white hover:border-white/25'
-                      : 'bg-white dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-white/10 hover:text-zinc-950 dark:hover:text-white'
+                    : 'bg-white dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-white/10 hover:text-zinc-950 dark:hover:text-white dark:hover:border-white/25'
                 }`}
               >
                 <Icon className="w-3 h-3" />
@@ -289,7 +275,7 @@ export function HeroPortalShowcase({ variant = 'hero' }: { variant?: 'hero' | 's
           href="https://portal.ecufile.eu"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors"
+          className="inline-flex items-center gap-2 font-mono text-[11px] text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300 transition-colors"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           {isDe
@@ -301,7 +287,7 @@ export function HeroPortalShowcase({ variant = 'hero' }: { variant?: 'hero' | 's
           href="https://www.ecufile.eu"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[11px] text-zinc-400 hover:text-white transition-colors"
+          className="font-mono text-[11px] text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
         >
           {isDe ? 'Beispiel-Landingpage: www.ecufile.eu ↗' : 'Example site: www.ecufile.eu ↗'}
         </a>
