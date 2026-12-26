@@ -392,6 +392,12 @@ export function SiteNav() {
       desc: isDe ? 'Automatisierung, Slave-Geräte & Webhooks.' : 'Automation, slave tools & system integrations.',
       icon: Webhook,
     },
+    {
+      href: '/powered-by-tunerportal',
+      label: 'Powered by TunerPortal',
+      desc: isDe ? 'Kundenreferenzen, White-Label-Portale & API-Partner.' : 'Customer showcase, white-label portals & API integrations.',
+      icon: Award,
+    },
   ];
 
   const resourceItems: NavItem[] = [

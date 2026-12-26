@@ -7,6 +7,7 @@ import { isContentPublic } from '@/utils/contentUtils';
 import { integrations } from '@/data/integrations';
 import { glossary } from '@/data/glossary';
 import { getAllMdxSlugs } from '@/lib/mdx';
+import { getPublicShowcaseData } from '@/lib/showcase/store';
 
 function buildAlternatesForPath(path: string) {
   const clean = path === '' || path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
@@ -48,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/winols-automation', priority: 0.95, freq: 'weekly' },
     { path: '/evc-reseller-portal', priority: 0.95, freq: 'weekly' },
     { path: '/dyno-configurator', priority: 0.95, freq: 'weekly' },
+    { path: '/powered-by-tunerportal', priority: 0.95, freq: 'weekly' },
     { path: '/demo', priority: 0.9, freq: 'weekly' },
     { path: '/setup-guide', priority: 0.9, freq: 'weekly' },
     { path: '/case-studies/ecufile', priority: 0.9, freq: 'monthly' },
@@ -64,12 +66,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/imprint', priority: 0.4, freq: 'monthly' },
   ];
 
+  const showcaseData = await getPublicShowcaseData().catch(() => null);
+  const showcaseLastMod = showcaseData?.latestUpdatedAt
+    ? new Date(showcaseData.latestUpdatedAt)
+    : now;
+
   for (const item of corePaths) {
     const alternates = buildAlternatesForPath(item.path);
+    const lastModified =
+      item.path === '/powered-by-tunerportal' ? showcaseLastMod : now;
     for (const locale of ACTIVE_LOCALES) {
       pushRoute({
         url: `${SITE_URL}/${locale}${item.path}`,
-        lastModified: now,
+        lastModified,
         changeFrequency: item.freq,
         priority: item.priority,
         alternates,

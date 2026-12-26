@@ -18,7 +18,15 @@ export type ConversionEventName =
   | 'domain_connected'
   | 'portal_activated'
   | 'first_credit_purchase'
-  | 'first_order_completed';
+  | 'first_order_completed'
+  | 'showcase_viewed'
+  | 'showcase_filter_used'
+  | 'showcase_customer_clicked'
+  | 'showcase_api_clicked'
+  | 'showcase_white_label_clicked'
+  | 'showcase_signup_clicked'
+  | 'showcase_demo_clicked'
+  | 'showcase_case_study_clicked';
 
 const PLACEHOLDER_IDS = new Set([
   '',
@@ -142,6 +150,10 @@ const SAFE_PARAM_KEYS = new Set([
   'step',
   'value',
   'currency',
+  'category',
+  'integration_type',
+  'country',
+  'feature',
 ]);
 
 /**

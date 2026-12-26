@@ -66,6 +66,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
       { href: '/customer-portal', labelEn: 'Customer Portal', labelDe: 'Kundenportal' },
       { href: '/admin-dashboard', labelEn: 'Admin Dashboard', labelDe: 'Admin-Dashboard' },
       { href: '/case-studies/ecufile', labelEn: 'Live Example: ECUFile.eu', labelDe: 'Live-Beispiel: ECUFile.eu' },
+      { href: '/powered-by-tunerportal', labelEn: 'Powered by TunerPortal', labelDe: 'Kundenreferenzen & Portale' },
     ],
     faqEn: [
       { q: 'Will my customers ever see the TunerPortal brand?', a: 'No. Your portal runs on your own domain with your logo, colors, email templates, and branded PDF invoices.' },
@@ -119,6 +120,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
       { href: '/winols-automation', labelEn: 'WinOLS Automation', labelDe: 'WinOLS Automatisierung' },
       { href: '/tuning-file-marketplace', labelEn: 'Marketplace', labelDe: 'Marketplace' },
       { href: '/pricing', labelEn: 'Credit Pricing', labelDe: 'Preise & Credits' },
+      { href: '/powered-by-tunerportal', labelEn: 'Real Portal Examples', labelDe: 'Echte Portal-Beispiele' },
     ],
     faqEn: [
       { q: 'What does it cost to deliver a file from my own database?', a: '1 Credit (€5 excl. VAT) per completed customer download from your own file database.' },
@@ -755,6 +757,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
       { href: '/winols-automation', labelEn: 'WinOLS Automation', labelDe: 'WinOLS Automatisierung' },
       { href: '/evc-reseller-portal', labelEn: 'EVC Reseller Portal', labelDe: 'EVC Reseller Portal' },
       { href: '/payment-integration', labelEn: 'Payment Providers', labelDe: 'Zahlungsanbieter' },
+      { href: '/powered-by-tunerportal', labelEn: 'API Integrations Showcase', labelDe: 'API-Partner & Referenzen' },
     ],
     faqEn: [
       { q: 'Which slave tools are supported?', a: 'TunerPortal supports workflows for AutoTuner, Alientech KESS3, Magicmotorsport Flex, and bFlash, with additional integrations available on request.' },

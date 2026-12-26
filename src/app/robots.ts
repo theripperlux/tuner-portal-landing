@@ -10,6 +10,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/api/',
           '/dyno/',
+          '/admin/',
+          '/*/admin/',
           '/*/login',
           '/*/dev/',
         ],

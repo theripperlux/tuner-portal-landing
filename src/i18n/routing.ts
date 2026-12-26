@@ -70,6 +70,7 @@ export const routing = defineRouting({
     '/faq': '/faq',
     '/demo': '/demo',
     '/dyno-configurator': '/dyno-configurator',
+    '/powered-by-tunerportal': '/powered-by-tunerportal',
     '/blog': '/blog',
     '/case-studies': '/case-studies',
     '/case-studies/ecufile': '/case-studies/ecufile',

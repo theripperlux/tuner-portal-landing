@@ -22,6 +22,7 @@ import { EcosystemMarquee, MotionReveal } from '@/components/ui/DynamicPrimitive
 import { BrandLogosBar } from '@/components/home/BrandLogosBar';
 import { GlobalNetworkMap } from '@/components/home/GlobalNetworkMap';
 import { ServicesHighlight } from '@/components/home/ServicesHighlight';
+import { HomepagePoweredBySection } from '@/components/showcase/HomepagePoweredBySection';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
 import { PRICING_CONFIG } from '@/config/pricing';
 import { FAQ_ITEMS } from '@/data/faqData';
@@ -273,6 +274,9 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* 06B / POWERED BY TUNERPORTAL (Auto-hides cleanly until approved references are published) */}
+        <HomepagePoweredBySection />
+
         {/* 07 / OFFICIAL PARTNERS & LIVE EXAMPLE PORTAL: ECUFILE.EU (Cinematic Split) */}
         <section className="py-24 lg:py-32 bg-white dark:bg-[#09090d] text-zinc-950 dark:text-white border-b border-zinc-200 dark:border-white/10 relative overflow-hidden">
           <div aria-hidden="true" className="absolute inset-0 carbon-grid opacity-40 pointer-events-none" />
@@ -328,6 +332,13 @@ export default async function HomePage() {
                     className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-zinc-200 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-zinc-950 dark:text-white font-semibold text-sm transition-colors"
                   >
                     {isDe ? 'Case Study lesen' : 'Read Case Study'}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/powered-by-tunerportal"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-zinc-200 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-zinc-950 dark:text-white font-semibold text-sm transition-colors"
+                  >
+                    {isDe ? 'Powered by TunerPortal ansehen' : 'Explore Customer Showcase'}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

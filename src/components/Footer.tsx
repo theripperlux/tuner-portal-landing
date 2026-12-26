@@ -109,6 +109,7 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/setup-guide" className="hover:text-zinc-950 dark:hover:text-white transition-colors">{isDe ? 'Einrichtungsanleitung' : 'Setup Guide'}</Link></li>
+              <li><Link href="/powered-by-tunerportal" className="hover:text-zinc-950 dark:hover:text-white transition-colors font-medium text-zinc-900 dark:text-zinc-200">Powered by TunerPortal</Link></li>
               <li><Link href="/demo" className="hover:text-zinc-950 dark:hover:text-white transition-colors">Live Demo</Link></li>
               <li><Link href="/dyno-configurator" className="hover:text-zinc-950 dark:hover:text-white transition-colors">{isDe ? 'Dyno Konfigurator (API)' : 'Dyno Configurator (API)'}</Link></li>
               <li>
