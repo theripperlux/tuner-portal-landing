@@ -1,43 +1,39 @@
-# SHOWCASE-SEO-REPORT.md — International SEO & Structured Data Report
+# TunerPortal — Showcase International SEO & Privacy Report
 
-## 1. Indexable Localized Routes (All 12 Supported Locales)
-- `/en/powered-by-tunerportal`
-- `/de/powered-by-tunerportal`
-- `/fr/powered-by-tunerportal`
-- `/es/powered-by-tunerportal`
-- `/it/powered-by-tunerportal`
-- `/nl/powered-by-tunerportal`
-- `/ar/powered-by-tunerportal` (full RTL support via `<html dir="rtl">`)
-- `/zh/powered-by-tunerportal`
-- `/no/powered-by-tunerportal`
-- `/pt/powered-by-tunerportal`
-- `/ru/powered-by-tunerportal`
-- `/sv/powered-by-tunerportal`
+## 1. Preserved URL Structure & Indexing Eligibility
 
-## 2. Metadata, Canonicals & Hreflang
-- Generated via `buildPageMetadata()` in `src/app/[locale]/powered-by-tunerportal/page.tsx`.
-- Unique localized Meta Title, Meta Description, and H1 in all 12 languages (150 translated keys per locale, zero English fallback on non-English routes).
-- Self-referencing canonical URL per locale (e.g., `https://tunerportal.com/de/powered-by-tunerportal`).
-- Full reciprocal `hreflang` cluster across all 12 locales + `x-default` pointing to `https://tunerportal.com/en/powered-by-tunerportal`.
-- Open Graph & Twitter Card metadata with `/opengraph-image`.
+- **Primary Route Preserved:** `/{locale}/powered-by-tunerportal` across all **12 active locales** (`en`, `de`, `fr`, `es`, `it`, `nl`, `ar`, `zh`, `no`, `pt`, `ru`, `sv`).
+- **Indexing Policy:** Page remains fully indexable (`index, follow`) with substantial privacy-first white-label and API automation content (never set to `noindex`).
+- **Canonical & Hreflang:** Self-referencing canonical (`https://tunerportal.com/{locale}/powered-by-tunerportal`) with reciprocal `hreflang` links across all 12 locales plus `x-default` pointing to `/en/powered-by-tunerportal`.
+- **Sitemap & Robots:** `/powered-by-tunerportal` is registered in `src/app/sitemap.ts` with dynamic `lastModified`; `/admin/` and `/api/admin/` remain disallowed in `src/app/robots.ts`.
 
-## 3. Structured Data (JSON-LD)
-- **`BreadcrumbList`**: `Home` → `Powered by TunerPortal`.
-- **`CollectionPage` + `ItemList`**: Dynamically generated strictly from approved, published independent references (`data.independent`).
-- Each `ListItem` contains only allowlisted public data (`companyName`, `publicCustomerUrl`, approved `companyLogo`, localized `publicDescription`, `integrationType`).
-- Safely serialized escaping `<` as `\u003c`.
-- Never represents customer businesses as subsidiaries, never fabricates reviews/ratings, never includes unpublished/test/admin records.
+## 2. Localized Metadata & Heading Hierarchy (12 Locales)
 
-## 4. XML Sitemap & Robots Hygiene
-- `/powered-by-tunerportal` added across all 12 locales in `src/app/sitemap.ts` with dynamic `lastmod` derived from the latest published reference update.
-- External customer domains are strictly outbound links (`rel="noopener noreferrer"`) and NEVER added to TunerPortal's sitemap.
-- Filter states are handled client-side without generating thousands of crawlable duplicate query-parameter URLs.
-- `/admin/` and `/*/admin/` are explicitly disallowed in `src/app/robots.ts`.
+- **English (`en`):**
+  - Title: `White Label Tuning Portal Examples & API | TunerPortal`
+  - H1: `White Label Tuning Portals & API Integrations in Action`
+- **German (`de`):**
+  - Title: `Tuning Portal Beispiele & API-Integration | TunerPortal`
+  - H1: `White-Label-Tuning-Portale & API-Integrationen in der Praxis`
+- **All 12 Locales:** Unique localized titles, unique localized descriptions, zero English fallback on non-English locales, proper RTL support for Arabic (`ar`), and exactly one primary `<h1>` per page.
 
-## 5. Internal Linking Cluster
-- Linked from: Main Navigation (`SiteNav.tsx`), Footer (`Footer.tsx`), Homepage (`page.tsx` + `HomepagePoweredBySection.tsx`), and key commercial SEO landing pages (`white-label-tuning-portal`, `ecu-file-service`, `api-integration`).
-- Showcase page links back cleanly to `/white-label-tuning-portal`, `/ecu-file-service`, `/tuning-portal-software`, `/winols-automation`, `/automated-file-service`, `/api-integration`, `/features`, `/pricing`, `/demo`, `/register`, `/contact`, and `/case-studies/ecufile`.
+## 3. Privacy-Safe Structured Data (`JSON-LD`)
 
-## 6. Conversion Tracking (Consent Mode v2 Compliant)
-8 privacy-safe GA4 events registered in `src/lib/analytics.ts` (never sending emails, account IDs, or private fields):
-- `showcase_viewed`, `showcase_filter_used`, `showcase_customer_clicked`, `showcase_api_clicked`, `showcase_white_label_clicked`, `showcase_signup_clicked`, `showcase_demo_clicked`, `showcase_case_study_clicked`.
+- **Included Schemas:** `BreadcrumbList` + `CollectionPage` + `ItemList` (populated dynamically with visible approved anonymous/partner/own or illustrative solution items).
+- **Privacy Protections in JSON-LD:**
+  - Zero confidential customer names or customer URLs.
+  - Zero fictional `Organization` entities representing anonymous businesses.
+  - Zero fake reviews, testimonials, ratings, or invented metrics.
+  - Empty `ItemList` is omitted automatically if no visible items exist.
+
+## 4. Dedicated Social Media Open Graph Preview (`1200x630`)
+
+- Implemented dedicated Edge `ImageResponse` endpoint at `/api/og/showcase?locale={locale}` (`src/app/api/og/showcase/route.tsx`).
+- Absolute HTTPS `og:image` and `twitter:image` URLs (`1200x630`) wired via `buildPageMetadata()`.
+- Visualizes `Powered by TunerPortal — White Label Portals. API Automation. Your Own Brand.` with a generic architecture diagram and privacy shield — zero customer screenshots or logos.
+
+## 5. Internal Linking & Conversion Alignment
+
+- Anonymous implementation cards link exclusively to verified internal TunerPortal product routes (`/white-label-tuning-portal`, `/api-integration`, `/winols-automation`, `/automated-file-service`, `/reseller-management`) instead of external customer domains.
+- Empty category filter tabs are hidden automatically; filter state stays client-side so zero duplicate filter URLs are generated for crawlers.
+- Homepage (`HomepagePoweredBySection.tsx`) and Footer preserve clean internal links to `/{locale}/powered-by-tunerportal`.

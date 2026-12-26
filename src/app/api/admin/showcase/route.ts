@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAuthorizedShowcaseAdmin } from '@/lib/showcase/adminAuth';
 import { revalidateShowcasePages } from '@/lib/showcase/cache';
-import { createAdminReference, listAdminReferences } from '@/lib/showcase/store';
-import { adminCreateReferenceSchema, computeAdminSummary } from '@/lib/showcase/validation';
+import {
+  createAdminReference,
+  getPrivacySettings,
+  listAdminReferences,
+} from '@/lib/showcase/store';
+import {
+  adminCreateReferenceSchema,
+  computeAdminSummary,
+  mapCountryToBroadRegion,
+} from '@/lib/showcase/validation';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,9 +24,9 @@ export async function GET() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: PRIVATE_HEADERS });
   }
 
-  const records = await listAdminReferences();
+  const [records, settings] = await Promise.all([listAdminReferences(), getPrivacySettings()]);
   const summary = computeAdminSummary(records);
-  return NextResponse.json({ records, summary }, { status: 200, headers: PRIVATE_HEADERS });
+  return NextResponse.json({ records, summary, settings }, { status: 200, headers: PRIVATE_HEADERS });
 }
 
 export async function POST(req: NextRequest) {
@@ -42,17 +50,31 @@ export async function POST(req: NextRequest) {
       publicCustomerUrl: data.publicCustomerUrl,
       slug: data.slug,
       integrationType: data.integrationType,
+      publicationMode: data.publicationMode,
       countryCode: data.countryCode ?? null,
       companyLogo: data.companyLogo ?? null,
       previewImage: data.previewImage ?? null,
       publicDescription: data.publicDescription,
       localizedDescriptions: data.localizedDescriptions || {},
       enabledPublicFeatures: data.enabledPublicFeatures,
+      anonymousBusinessCategory: data.anonymousBusinessCategory,
+      anonymousRegion: data.anonymousRegion ?? mapCountryToBroadRegion(data.countryCode),
+      anonymousDescription: data.anonymousDescription,
+      anonymousLocalizedDescriptions: data.anonymousLocalizedDescriptions || {},
+      anonymousPreviewImage: data.anonymousPreviewImage,
+      allowCategoryDisplay: data.allowCategoryDisplay,
+      allowFeaturesDisplay: data.allowFeaturesDisplay,
+      allowRegionDisplay: data.allowRegionDisplay,
+      includeInAggregateStats: data.includeInAggregateStats,
       isPublished: data.isPublished,
       isFeatured: data.isFeatured,
       isInternalProject: data.isInternalProject,
       isTestEnvironment: data.isTestEnvironment,
       publicationApproved: data.publicationApproved,
+      namedPublicationApproved: data.namedPublicationApproved,
+      companyOwnershipVerified: data.companyOwnershipVerified,
+      ownProjectBadge: data.ownProjectBadge,
+      approvalReviewStatus: data.approvalReviewStatus,
       businessRelationshipConfirmed: data.businessRelationshipConfirmed,
       publicInfoApproved: data.publicInfoApproved,
       logoApproved: data.logoApproved,

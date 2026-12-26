@@ -12,14 +12,14 @@ export interface CandidateSeedInput {
 }
 
 /**
- * PHASE 5 — Initial 32 Candidate Reference Records.
+ * Initial Candidate Reference Records (server-side internal governance queue).
  *
- * CRITICAL:
- * - Only public customer-facing URLs are included.
- * - ALL records import strictly as UNCLASSIFIED, isPublished = false,
- *   publicationApproved = false, domainVerified = false, logoApproved = false,
- *   screenshotApproved = false.
- * - Never auto-publish or guess integration types.
+ * CRITICAL PRIVACY GUARANTEE:
+ * - ALL records import strictly with publicationMode = 'PRIVATE',
+ *   integrationType = 'UNCLASSIFIED', isPublished = false,
+ *   publicationApproved = false, namedPublicationApproved = false,
+ *   companyOwnershipVerified = false, domainVerified = false.
+ * - Independent customers are NEVER publicly identified by default.
  */
 export const INITIAL_CANDIDATE_REFERENCES: readonly CandidateSeedInput[] = [
   { order: 1, companyName: 'VI TRONIC car-software', publicCustomerUrl: 'https://portal.vitronic.software' },
@@ -31,7 +31,7 @@ export const INITIAL_CANDIDATE_REFERENCES: readonly CandidateSeedInput[] = [
     companyName: 'AK',
     publicCustomerUrl: 'https://test.aktuning.com',
     isTestEnvironment: true,
-    reviewNote: 'Test subdomain (test.aktuning.com) flagged as test environment; keep unpublished.',
+    reviewNote: 'Test subdomain flagged as test environment; keep PRIVATE and unpublished.',
   },
   { order: 6, companyName: 'ZRPM', publicCustomerUrl: 'https://zrpm.com' },
   { order: 7, companyName: 'ecuspeed', publicCustomerUrl: 'https://portal.ecuspeed.it' },
@@ -62,19 +62,19 @@ export const INITIAL_CANDIDATE_REFERENCES: readonly CandidateSeedInput[] = [
     companyName: 'Tuner Portal',
     publicCustomerUrl: 'https://customer.tunerportal.com',
     isInternalProject: true,
-    reviewNote: 'Potential internal project. Confirm Technology Showcase classification before publishing.',
+    reviewNote: 'Candidate company-owned demonstration project. Confirm ownership before OWN_PROJECT display.',
   },
   {
     order: 31,
     companyName: 'ECULAB.AI',
     publicCustomerUrl: 'https://eculab.ai',
-    reviewNote: 'Confirm public customer-facing URL and integration model before publishing.',
+    reviewNote: 'Confirm ownership/integration model before public display.',
   },
   {
     order: 32,
     companyName: 'FileDatabase.eu',
     publicCustomerUrl: 'https://filedatabase.eu',
-    reviewNote: 'Confirm public customer-facing URL and integration model before publishing.',
+    reviewNote: 'Confirm ownership/integration model before public display.',
   },
 ];
 
@@ -87,24 +87,43 @@ export function buildCandidateRecord(
   nowIso = new Date().toISOString()
 ): ShowcaseReferenceRecord {
   const normalizedUrl = normalizePublicUrl(candidate.publicCustomerUrl);
+  const isInternal = Boolean(candidate.isInternalProject);
+  const isTest = Boolean(candidate.isTestEnvironment);
   return {
     id: deterministicId(normalizedUrl),
     companyName: candidate.companyName,
     publicCustomerUrl: normalizedUrl,
     slug: slugifyCompanyName(candidate.companyName),
     integrationType: 'UNCLASSIFIED',
+    publicationMode: 'PRIVATE',
     countryCode: null,
     companyLogo: null,
     previewImage: null,
     publicDescription: '',
     localizedDescriptions: {},
     enabledPublicFeatures: [],
+    anonymousBusinessCategory: 'performance_tuning_company',
+    anonymousRegion: 'International',
+    anonymousDescription: '',
+    anonymousLocalizedDescriptions: {},
+    anonymousPreviewImage: '/screenshots/customer-dashboard.png',
+    allowCategoryDisplay: true,
+    allowFeaturesDisplay: true,
+    allowRegionDisplay: true,
+    includeInAggregateStats: !isInternal && !isTest,
     isPublished: false,
     isFeatured: false,
-    isInternalProject: Boolean(candidate.isInternalProject),
-    isTestEnvironment: Boolean(candidate.isTestEnvironment),
+    isInternalProject: isInternal,
+    isTestEnvironment: isTest,
     publicationApproved: false,
     publicationApprovedAt: null,
+    namedPublicationApproved: false,
+    namedPublicationApprovedAt: null,
+    companyOwnershipVerified: false,
+    ownProjectBadge: 'TECHNOLOGY_SHOWCASE',
+    approvalReviewStatus: 'PENDING_REVIEW',
+    lastPrivacyReview: null,
+    publicationRevokedAt: null,
     businessRelationshipConfirmed: false,
     publicInfoApproved: false,
     logoApproved: false,

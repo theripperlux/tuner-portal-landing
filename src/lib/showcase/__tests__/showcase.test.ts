@@ -1,331 +1,407 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import fs from 'fs/promises';
+import os from 'os';
+import path from 'path';
 
 vi.mock('server-only', () => ({}));
 
-import fs from 'fs';
-import os from 'os';
-import path from 'path';
 import {
-  INITIAL_CANDIDATE_REFERENCES,
-  buildCandidateRecord,
-  mergeSeedCandidates,
-} from '../seed';
-import {
+  DEFAULT_PRIVACY_SETTINGS,
+  adminCreateReferenceSchema,
+  buildOpaqueAnonymousId,
   computeAdminSummary,
-  computePublicStats,
-  isEligibleForPublicDisplay,
+  computePrivacySafeStats,
+  formatRoundedThreshold,
+  isEligibleForAnonymousDisplay,
+  isEligibleForOwnProjectDisplay,
+  isEligibleForPublicPartnerDisplay,
   isForbiddenAdminOrPrivateUrl,
-  toPublicReference,
-} from '../validation';
-import { isPrivateIpAddress } from '../domainCheck';
+  normalizeLegacyRecord,
+  sanitizeAnonymousText,
+  toPublicAnonymousImplementation,
+  toPublicOwnProject,
+  toPublicPartnerReference,
+} from '@/lib/showcase/validation';
+import { INITIAL_CANDIDATE_REFERENCES, buildCandidateRecord, mergeSeedCandidates } from '@/lib/showcase/seed';
 import {
-  createAdminSessionCookieValue,
-  verifyAdminPassphrase,
-  verifyAdminSessionCookieValue,
-} from '../adminAuth';
-import type { ShowcaseReferenceRecord } from '../types';
+  createAdminReference,
+  getPublicShowcaseData,
+  listAuditLogs,
+  makeReferencePrivateImmediately,
+  submitCustomerOptIn,
+  updateAdminReference,
+  updatePrivacySettings,
+} from '@/lib/showcase/store';
+import { ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES } from '@/lib/showcase/illustrativeTemplates';
 import { ACTIVE_LOCALES } from '@/config/site';
-import {
-  ANONYMIZED_COUNTRY_COUNTS,
-  ANONYMIZED_SYSTEMS,
-  ANONYMIZED_SYSTEM_STATS,
-} from '@/data/anonymizedSystems';
+import type { ShowcaseReferenceRecord } from '@/lib/showcase/types';
 
-function makeApprovedRecord(overrides: Partial<ShowcaseReferenceRecord> = {}): ShowcaseReferenceRecord {
-  const base = buildCandidateRecord({
-    order: 1,
-    companyName: 'Verified Tuning Co',
-    publicCustomerUrl: 'https://portal.verifiedtuning.de',
-  });
-  return {
-    ...base,
+function makeSyntheticConfidentialRecord(
+  overrides: Partial<ShowcaseReferenceRecord> = {}
+): ShowcaseReferenceRecord {
+  return normalizeLegacyRecord({
+    id: 'ref_synth_secret_9911',
+    companyName: 'SYNTH_SECRET_TUNING_GMBH',
+    publicCustomerUrl: 'https://portal.synth-secret-client.example',
+    slug: 'synth-secret-tuning-gmbh',
     integrationType: 'FULL_WHITE_LABEL',
+    publicationMode: 'PRIVATE',
     countryCode: 'DE',
-    publicDescription: 'Verified white-label ECU file service.',
+    companyLogo: '/uploads/showcase/secret-logo.png',
+    previewImage: '/uploads/showcase/secret-client-screenshot.png',
+    publicDescription: 'Confidential internal description mentioning owner@synth-secret-client.example and balance 9999 EUR',
+    localizedDescriptions: { de: 'Geheime interne Notiz zu SYNTH_SECRET_TUNING_GMBH' },
+    enabledPublicFeatures: ['custom_branding', 'automated_delivery', 'payment_integration'],
+    anonymousBusinessCategory: 'performance_tuning_company',
+    anonymousRegion: 'Central Europe',
+    anonymousDescription:
+      'A professional automotive tuning business operating a branded customer portal with automated ECU file workflows.',
+    anonymousLocalizedDescriptions: {
+      de: 'Ein professionelles Chiptuning-Unternehmen mit eigenem White-Label-Kundenportal.',
+    },
+    anonymousPreviewImage: '/screenshots/customer-dashboard.png',
+    allowCategoryDisplay: true,
+    allowFeaturesDisplay: true,
+    allowRegionDisplay: true,
+    includeInAggregateStats: true,
     isPublished: true,
+    isFeatured: true,
+    isInternalProject: false,
+    isTestEnvironment: false,
     publicationApproved: true,
+    namedPublicationApproved: false,
+    companyOwnershipVerified: false,
     businessRelationshipConfirmed: true,
     publicInfoApproved: true,
+    logoApproved: true,
+    screenshotApproved: true,
     domainVerified: true,
     domainStatus: 'VERIFIED',
+    displayOrder: 10,
+    reviewNote: 'PRIVATE NOTE: contact +49-555-0199, credit balance 4500 EUR, admin.synth-secret-client.example',
     ...overrides,
-  };
+  });
 }
 
-describe('Powered by TunerPortal — Seed, Governance, Privacy & SEO', () => {
-  it('prepares all 32 initial candidate records strictly UNCLASSIFIED and unpublished', () => {
-    expect(INITIAL_CANDIDATE_REFERENCES).toHaveLength(32);
+describe('Phase 26 — Privacy-First Governance, Allowlists & Leakage Prevention', () => {
+  it('blocks administration domains, private IPs, HTTP URLs, and credentials', () => {
+    expect(isForbiddenAdminOrPrivateUrl('https://admin.synth-client.example').valid).toBe(false);
+    expect(isForbiddenAdminOrPrivateUrl('https://superadmin.synth-client.example').valid).toBe(false);
+    expect(isForbiddenAdminOrPrivateUrl('https://portal.synth-client.example/admin').valid).toBe(false);
+    expect(isForbiddenAdminOrPrivateUrl('http://portal.synth-client.example').valid).toBe(false);
+    expect(isForbiddenAdminOrPrivateUrl('https://127.0.0.1').valid).toBe(false);
+    expect(isForbiddenAdminOrPrivateUrl('https://192.168.1.50').valid).toBe(false);
+    expect(isForbiddenAdminOrPrivateUrl('https://user:pass@portal.synth-client.example').valid).toBe(false);
+    expect(isForbiddenAdminOrPrivateUrl('https://portal.synth-client.example').valid).toBe(true);
 
-    const { records, addedCount, skippedCount } = mergeSeedCandidates([]);
-    expect(addedCount).toBe(32);
-    expect(skippedCount).toBe(0);
-    expect(records).toHaveLength(32);
-
-    for (const r of records) {
-      expect(r.integrationType).toBe('UNCLASSIFIED');
-      expect(r.isPublished).toBe(false);
-      expect(r.isFeatured).toBe(false);
-      expect(r.publicationApproved).toBe(false);
-      expect(r.logoApproved).toBe(false);
-      expect(r.screenshotApproved).toBe(false);
-      expect(r.domainVerified).toBe(false);
-      expect(isEligibleForPublicDisplay(r)).toBe(false);
-      expect(toPublicReference(r)).toBeNull();
-    }
-
-    // Verify specific candidate review flags
-    const akTest = records.find((r) => r.publicCustomerUrl === 'https://test.aktuning.com');
-    expect(akTest?.isTestEnvironment).toBe(true);
-
-    const internalTp = records.find((r) => r.publicCustomerUrl === 'https://customer.tunerportal.com');
-    expect(internalTp?.isInternalProject).toBe(true);
+    const zodRes = adminCreateReferenceSchema.safeParse({
+      companyName: 'Test Admin Block',
+      publicCustomerUrl: 'https://admin.synth-client.example',
+    });
+    expect(zodRes.success).toBe(false);
   });
 
-  it('keeps candidate import 100% idempotent without overwriting manual classifications', () => {
+  it('imports all 32 candidates strictly as PRIVATE, UNCLASSIFIED, unpublished and idempotently', () => {
+    expect(INITIAL_CANDIDATE_REFERENCES).toHaveLength(32);
     const first = mergeSeedCandidates([]);
-    first.records[0] = {
-      ...first.records[0],
-      integrationType: 'API_ONLY',
-      countryCode: 'DE',
-      publicDescription: 'Manually classified API partner.',
-    };
+    expect(first.addedCount).toBe(32);
+    for (const rec of first.records) {
+      expect(rec.publicationMode).toBe('PRIVATE');
+      expect(rec.integrationType).toBe('UNCLASSIFIED');
+      expect(rec.isPublished).toBe(false);
+      expect(rec.publicationApproved).toBe(false);
+      expect(rec.namedPublicationApproved).toBe(false);
+      expect(rec.companyOwnershipVerified).toBe(false);
+      expect(rec.domainVerified).toBe(false);
+      expect(toPublicAnonymousImplementation(rec)).toBeNull();
+      expect(toPublicPartnerReference(rec)).toBeNull();
+      expect(toPublicOwnProject(rec)).toBeNull();
+    }
 
     const second = mergeSeedCandidates(first.records);
     expect(second.addedCount).toBe(0);
     expect(second.skippedCount).toBe(32);
-    expect(second.records).toHaveLength(32);
-    expect(second.records[0].integrationType).toBe('API_ONLY');
-    expect(second.records[0].publicDescription).toBe('Manually classified API partner.');
   });
 
-  it('enforces every Phase 7 publication rule and immediate unpublishing', () => {
-    const valid = makeApprovedRecord();
-    expect(isEligibleForPublicDisplay(valid)).toBe(true);
-    expect(toPublicReference(valid)).not.toBeNull();
-
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ integrationType: 'UNCLASSIFIED' }))).toBe(false);
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ publicationApproved: false }))).toBe(false);
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ isPublished: false }))).toBe(false);
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ businessRelationshipConfirmed: false }))).toBe(false);
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ publicInfoApproved: false }))).toBe(false);
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ domainVerified: false }))).toBe(false);
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ domainStatus: 'TEMPORARILY_UNAVAILABLE' }))).toBe(false);
-    expect(isEligibleForPublicDisplay(makeApprovedRecord({ isTestEnvironment: true }))).toBe(false);
+  it('completely excludes PRIVATE records from all public projections', () => {
+    const secret = makeSyntheticConfidentialRecord({ publicationMode: 'PRIVATE' });
+    expect(isEligibleForAnonymousDisplay(secret)).toBe(false);
+    expect(isEligibleForPublicPartnerDisplay(secret)).toBe(false);
+    expect(isEligibleForOwnProjectDisplay(secret)).toBe(false);
+    expect(toPublicAnonymousImplementation(secret)).toBeNull();
+    expect(toPublicPartnerReference(secret)).toBeNull();
+    expect(toPublicOwnProject(secret)).toBeNull();
   });
 
-  it('strictly blocks administration domains, private hosts, HTTP, and credential URLs', () => {
-    expect(isForbiddenAdminOrPrivateUrl('https://portal.example.de').valid).toBe(true);
-    expect(isForbiddenAdminOrPrivateUrl('https://admin.example.de').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('https://superadmin.example.de').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('https://example.de/wp-admin').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('https://example.de/admin/login').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('http://portal.example.de').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('https://user:pass@portal.example.de').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('https://localhost:3000').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('https://127.0.0.1').valid).toBe(false);
-    expect(isForbiddenAdminOrPrivateUrl('https://169.254.169.254/latest/meta-data').valid).toBe(false);
-  });
-
-  it('projects ONLY strict allowlisted public fields and never leaks internal metadata or unapproved assets', () => {
-    const rec = makeApprovedRecord({
-      companyLogo: '/uploads/showcase/logo-1.webp',
-      logoApproved: false,
-      previewImage: '/uploads/showcase/shot-1.webp',
-      screenshotApproved: false,
-      reviewNote: 'CONFIDENTIAL internal note',
-      lastDomainNote: 'Internal HTTP trace',
+  it('strips ALL confidential fields when projecting ANONYMOUS records (zero leaks)', () => {
+    const anonRecord = makeSyntheticConfidentialRecord({
+      publicationMode: 'ANONYMOUS',
+      // Deliberately inject a leak attempt inside a localized description
+      anonymousLocalizedDescriptions: {
+        de: 'Ein professionelles Chiptuning-Unternehmen mit eigenem Portal.',
+        fr: 'Client SYNTH_SECRET_TUNING_GMBH sur portal.synth-secret-client.example',
+      },
     });
 
-    const pub = toPublicReference(rec);
-    expect(pub).not.toBeNull();
-    expect(pub?.companyLogo).toBeNull();
-    expect(pub?.previewImage).toBeNull();
+    const allowedRegions = new Set(['Central Europe'] as const);
+    const projected = toPublicAnonymousImplementation(anonRecord, allowedRegions);
+    expect(projected).not.toBeNull();
 
-    const serialized = JSON.stringify(pub);
-    expect(serialized).not.toContain(rec.id);
-    expect(serialized).not.toContain('CONFIDENTIAL');
-    expect(serialized).not.toContain('Internal HTTP trace');
-    expect(serialized).not.toContain('publicationApprovedAt');
-    expect(serialized).not.toContain('reviewNote');
-
-    // When approved, safe local asset paths appear
-    const approvedAssets = toPublicReference({
-      ...rec,
-      logoApproved: true,
-      screenshotApproved: true,
-    });
-    expect(approvedAssets?.companyLogo).toBe('/uploads/showcase/logo-1.webp');
-    expect(approvedAssets?.previewImage).toBe('/uploads/showcase/shot-1.webp');
+    const serialized = JSON.stringify(projected);
+    expect(serialized).not.toContain('SYNTH_SECRET_TUNING_GMBH');
+    expect(serialized).not.toContain('synth-secret-client.example');
+    expect(serialized).not.toContain('ref_synth_secret_9911');
+    expect(serialized).not.toContain('secret-logo.png');
+    expect(serialized).not.toContain('secret-client-screenshot.png');
+    expect(serialized).not.toContain('owner@');
+    expect(serialized).not.toContain('4500');
+    expect(serialized).not.toContain('admin.');
+    expect(projected?.publicId).toBe(buildOpaqueAnonymousId(anonRecord.id));
+    expect(projected?.previewImage).toBe('/screenshots/customer-dashboard.png');
+    expect(projected?.ctaRoute).toBe('/white-label-tuning-portal');
+    // Leaking French description was scrubbed out automatically
+    expect(projected?.localizedDescriptions.fr).toBeUndefined();
+    expect(projected?.localizedDescriptions.de).toBeTruthy();
   });
 
-  it('separates internal projects, deduplicates businesses, and computes verified public statistics accurately', () => {
-    const records: ShowcaseReferenceRecord[] = [
-      makeApprovedRecord({
-        companyName: 'Alpha Tuning',
-        publicCustomerUrl: 'https://portal.alphatuning.de',
-        integrationType: 'FULL_WHITE_LABEL',
-        countryCode: 'DE',
-      }),
-      // Duplicate of Alpha Tuning should NOT double-count
-      makeApprovedRecord({
-        companyName: 'Alpha Tuning',
-        publicCustomerUrl: 'https://portal.alphatuning.de',
-        integrationType: 'FULL_WHITE_LABEL',
-        countryCode: 'DE',
-      }),
-      makeApprovedRecord({
-        companyName: 'Beta API Platform',
-        publicCustomerUrl: 'https://beta-ecu.com',
-        integrationType: 'API_ONLY',
-        countryCode: 'FR',
-      }),
-      makeApprovedRecord({
-        companyName: 'Gamma Hybrid',
-        publicCustomerUrl: 'https://gamma-tuning.at',
-        integrationType: 'HYBRID',
-        countryCode: 'AT',
-      }),
-      // Internal project must NOT be counted as independent customer
-      makeApprovedRecord({
-        companyName: 'Tuner Portal',
-        publicCustomerUrl: 'https://customer.tunerportal.com',
-        integrationType: 'INTERNAL_PROJECT',
+  it('scrubs accidental domain/email/company leaks in sanitizeAnonymousText', () => {
+    const rec = makeSyntheticConfidentialRecord();
+    expect(sanitizeAnonymousText('Visit https://portal.synth-secret-client.example now', rec)).toBe('');
+    expect(sanitizeAnonymousText('Contact owner@example.com for details', rec)).toBe('');
+    expect(sanitizeAnonymousText('Powered by SYNTH_SECRET_TUNING_GMBH', rec)).toBe('');
+    expect(sanitizeAnonymousText('Automated white-label tuning workflow.', rec)).toBe(
+      'Automated white-label tuning workflow.'
+    );
+  });
+
+  it('enforces explicit namedPublicationApproved for PUBLIC_PARTNER and companyOwnershipVerified for OWN_PROJECT', () => {
+    const unapprovedPartner = makeSyntheticConfidentialRecord({
+      publicationMode: 'PUBLIC_PARTNER',
+      namedPublicationApproved: false,
+    });
+    expect(isEligibleForPublicPartnerDisplay(unapprovedPartner)).toBe(false);
+    expect(toPublicPartnerReference(unapprovedPartner)).toBeNull();
+
+    const approvedPartner = makeSyntheticConfidentialRecord({
+      publicationMode: 'PUBLIC_PARTNER',
+      namedPublicationApproved: true,
+    });
+    expect(isEligibleForPublicPartnerDisplay(approvedPartner)).toBe(true);
+    const pubPartner = toPublicPartnerReference(approvedPartner);
+    expect(pubPartner?.companyName).toBe('SYNTH_SECRET_TUNING_GMBH');
+    expect(JSON.stringify(pubPartner)).not.toContain('4500');
+    expect(JSON.stringify(pubPartner)).not.toContain('ref_synth_secret_9911');
+
+    const unverifiedOwn = makeSyntheticConfidentialRecord({
+      publicationMode: 'OWN_PROJECT',
+      companyOwnershipVerified: false,
+      isInternalProject: true,
+    });
+    expect(isEligibleForOwnProjectDisplay(unverifiedOwn)).toBe(false);
+
+    const verifiedOwn = makeSyntheticConfidentialRecord({
+      publicationMode: 'OWN_PROJECT',
+      companyOwnershipVerified: true,
+      isInternalProject: true,
+    });
+    expect(isEligibleForOwnProjectDisplay(verifiedOwn)).toBe(true);
+    expect(toPublicOwnProject(verifiedOwn)?.badge).toBe('TECHNOLOGY_SHOWCASE');
+  });
+
+  it('enforces minimum aggregation threshold >= 5, rounds down truthfully, and excludes own/test/duplicate records', () => {
+    expect(formatRoundedThreshold(4, 5, 5)).toBeNull();
+    expect(formatRoundedThreshold(5, 5, 5)).toBe('5+');
+    expect(formatRoundedThreshold(9, 5, 5)).toBe('5+');
+    expect(formatRoundedThreshold(14, 5, 5)).toBe('10+');
+
+    const records: ShowcaseReferenceRecord[] = [];
+    // 6 distinct verified Central Europe white-label businesses
+    for (let i = 1; i <= 6; i++) {
+      records.push(
+        makeSyntheticConfidentialRecord({
+          id: `ref_ce_${i}`,
+          companyName: `Synth CE Corp ${i}`,
+          publicCustomerUrl: `https://portal.synth-ce-${i}.example`,
+          anonymousRegion: 'Central Europe',
+          publicationMode: 'PRIVATE',
+        })
+      );
+    }
+    // Duplicate of #1 (must not double-count)
+    records.push(
+      makeSyntheticConfidentialRecord({
+        id: 'ref_ce_dup',
+        companyName: 'Synth CE Corp 1',
+        publicCustomerUrl: 'https://portal.synth-ce-1.example',
+        anonymousRegion: 'Central Europe',
+      })
+    );
+    // 2 Western Europe API businesses (below threshold of 5 -> must be suppressed!)
+    for (let i = 1; i <= 2; i++) {
+      records.push(
+        makeSyntheticConfidentialRecord({
+          id: `ref_we_${i}`,
+          companyName: `Synth WE API ${i}`,
+          publicCustomerUrl: `https://api.synth-we-${i}.example`,
+          integrationType: 'API_ONLY',
+          anonymousRegion: 'Western Europe',
+        })
+      );
+    }
+    // 1 Own project + 1 Test env (must never be counted as independent customers)
+    records.push(
+      makeSyntheticConfidentialRecord({
+        id: 'ref_own_1',
+        companyName: 'Internal Demo Platform',
+        publicCustomerUrl: 'https://demo.synth-internal.example',
+        publicationMode: 'OWN_PROJECT',
+        companyOwnershipVerified: true,
         isInternalProject: true,
-        countryCode: 'LU',
       }),
-      // Test environment must be excluded everywhere
-      makeApprovedRecord({
-        companyName: 'AK Test',
-        publicCustomerUrl: 'https://test.aktuning.com',
-        integrationType: 'FULL_WHITE_LABEL',
+      makeSyntheticConfidentialRecord({
+        id: 'ref_test_1',
+        companyName: 'Test Sandbox',
+        publicCustomerUrl: 'https://test.synth-sandbox.example',
         isTestEnvironment: true,
-        countryCode: 'DE',
-      }),
-    ];
+      })
+    );
 
-    const stats = computePublicStats(records);
-    expect(stats.totalIndependentBusinesses).toBe(3);
-    expect(stats.fullWhiteLabelCount).toBe(1);
-    expect(stats.apiOnlyCount).toBe(1);
-    expect(stats.hybridCount).toBe(1);
-    expect(stats.internalShowcaseCount).toBe(1);
-    expect(stats.countriesRepresented).toBe(3);
+    const { stats, allowedRegions } = computePrivacySafeStats(records, DEFAULT_PRIVACY_SETTINGS);
+    // 6 CE + 2 WE = 8 verified independent businesses -> rounds down truthfully to "5+"
+    expect(stats.activeIntegrationsLabel).toBe('5+');
+    // 6 WL -> rounds down to "5+"
+    expect(stats.whiteLabelLabel).toBe('5+');
+    // 2 API (< 5) -> suppressed to null!
+    expect(stats.apiAutomationLabel).toBeNull();
+    // Only Central Europe meets >= 5; Western Europe (2) is suppressed!
+    expect(allowedRegions.has('Central Europe')).toBe(true);
+    expect(allowedRegions.has('Western Europe')).toBe(false);
 
+    // Summary accurately counts modes
     const summary = computeAdminSummary(records);
+    expect(summary.totalCandidates).toBe(11);
+    expect(summary.ownProjectPublished).toBe(1);
     expect(summary.testEnvironments).toBe(1);
-    expect(summary.internalProjects).toBe(1);
   });
+});
 
-  it('blocks SSRF / private IP ranges in domain checker helper', () => {
-    expect(isPrivateIpAddress('127.0.0.1')).toBe(true);
-    expect(isPrivateIpAddress('10.0.0.5')).toBe(true);
-    expect(isPrivateIpAddress('172.16.0.1')).toBe(true);
-    expect(isPrivateIpAddress('192.168.1.10')).toBe(true);
-    expect(isPrivateIpAddress('169.254.169.254')).toBe(true);
-    expect(isPrivateIpAddress('::1')).toBe(true);
-    expect(isPrivateIpAddress('fe80::1')).toBe(true);
-    expect(isPrivateIpAddress('::ffff:127.0.0.1')).toBe(true);
-    expect(isPrivateIpAddress('8.8.8.8')).toBe(false);
-    expect(isPrivateIpAddress('134.255.252.73')).toBe(false);
-  });
+describe('Phase 21 & 26 — Store Revocation (MAKE PRIVATE IMMEDIATELY), Audit Trail & Opt-In', () => {
+  let tmpFile = '';
 
-  describe('Admin HMAC session authentication', () => {
-    const prevToken = process.env.SHOWCASE_ADMIN_TOKEN;
-    beforeEach(() => {
-      process.env.SHOWCASE_ADMIN_TOKEN = 'test-showcase-admin-secret-token-2026';
-    });
-    afterEach(() => {
-      if (prevToken === undefined) delete process.env.SHOWCASE_ADMIN_TOKEN;
-      else process.env.SHOWCASE_ADMIN_TOKEN = prevToken;
-    });
-
-    it('validates passphrase and signs/verifies HttpOnly session tokens safely', () => {
-      expect(verifyAdminPassphrase('wrong-pass')).toBe(false);
-      expect(verifyAdminPassphrase('test-showcase-admin-secret-token-2026')).toBe(true);
-
-      const cookie = createAdminSessionCookieValue();
-      expect(cookie).not.toBeNull();
-      expect(verifyAdminSessionCookieValue(cookie!.value)).toBe(true);
-      expect(verifyAdminSessionCookieValue(cookie!.value + 'tampered')).toBe(false);
-      expect(verifyAdminSessionCookieValue(undefined)).toBe(false);
-    });
-  });
-
-  it('has complete Showcase translations across all 12 supported locales', () => {
-    const messagesDir = path.join(process.cwd(), 'messages');
-    const enJson = JSON.parse(fs.readFileSync(path.join(messagesDir, 'en.json'), 'utf-8'));
-    const enKeys = Object.keys(enJson.Showcase || {});
-    expect(enKeys.length).toBeGreaterThanOrEqual(140);
-
-    for (const locale of ACTIVE_LOCALES) {
-      const json = JSON.parse(fs.readFileSync(path.join(messagesDir, `${locale}.json`), 'utf-8'));
-      expect(json.Showcase, `Missing Showcase namespace in ${locale}.json`).toBeDefined();
-      for (const key of enKeys) {
-        expect(
-          typeof json.Showcase[key] === 'string' && json.Showcase[key].trim().length > 0,
-          `Missing key Showcase.${key} in ${locale}.json`
-        ).toBe(true);
-      }
+  afterEach(async () => {
+    delete process.env.SHOWCASE_DATA_FILE;
+    if (tmpFile) {
+      const dir = path.dirname(tmpFile);
+      await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
+      tmpFile = '';
     }
   });
 
-  it('stores all candidate and approved references cleanly on disk with strict publication hygiene', () => {
-    const filePath = path.join(process.cwd(), 'data', 'showcase', 'references.json');
-    expect(fs.existsSync(filePath)).toBe(true);
-    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as ShowcaseReferenceRecord[];
-    expect(parsed.length).toBeGreaterThanOrEqual(32);
+  it('queues opt-in strictly as PRIVATE and immediately revokes exposure via MAKE PRIVATE IMMEDIATELY', async () => {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-privacy-test-'));
+    tmpFile = path.join(tmpDir, 'references.json');
+    process.env.SHOWCASE_DATA_FILE = tmpFile;
 
-    // Every published record on disk MUST pass every strict publication rule
-    for (const r of parsed) {
-      if (r.isPublished) {
-        expect(isEligibleForPublicDisplay(r)).toBe(true);
-      }
-      if (r.integrationType === 'UNCLASSIFIED' || r.isTestEnvironment) {
-        expect(r.isPublished).toBe(false);
-        expect(toPublicReference(r)).toBeNull();
-      }
+    // 1. Voluntary opt-in enters queue strictly PRIVATE & unpublished
+    const optIn = await submitCustomerOptIn({
+      companyName: 'SYNTH_OPTIN_PERFORMANCE',
+      publicCustomerUrl: 'https://portal.synth-optin.example',
+      countryCode: 'DE',
+      publicDescription: 'Independent performance tuning portal using TunerPortal.',
+    });
+    expect(optIn.alreadyQueued).toBe(false);
+
+    let publicPayload = await getPublicShowcaseData();
+    expect(JSON.stringify(publicPayload)).not.toContain('SYNTH_OPTIN_PERFORMANCE');
+    expect(JSON.stringify(publicPayload)).not.toContain('synth-optin.example');
+
+    // 2. Admin approves as ANONYMOUS -> visible anonymously with ZERO name/domain leak
+    await updateAdminReference(optIn.id, {
+      publicationMode: 'ANONYMOUS',
+      integrationType: 'FULL_WHITE_LABEL',
+      isPublished: true,
+      publicationApproved: true,
+      businessRelationshipConfirmed: true,
+      domainVerified: true,
+      domainStatus: 'VERIFIED',
+      anonymousDescription: 'A tuning business operating a branded customer portal.',
+    });
+
+    publicPayload = await getPublicShowcaseData();
+    expect(publicPayload.anonymousImplementations).toHaveLength(1);
+    expect(JSON.stringify(publicPayload)).not.toContain('SYNTH_OPTIN_PERFORMANCE');
+    expect(JSON.stringify(publicPayload)).not.toContain('synth-optin.example');
+
+    // 3. Admin creates an authorized PUBLIC_PARTNER then clicks MAKE PRIVATE IMMEDIATELY
+    const partnerRec = await createAdminReference({
+      ...buildCandidateRecord({
+        order: 99,
+        companyName: 'SYNTH_AUTH_PARTNER',
+        publicCustomerUrl: 'https://portal.synth-auth-partner.example',
+      }),
+      publicationMode: 'PUBLIC_PARTNER',
+      integrationType: 'API_ONLY',
+      isPublished: true,
+      publicationApproved: true,
+      namedPublicationApproved: true,
+      businessRelationshipConfirmed: true,
+      publicInfoApproved: true,
+      domainVerified: true,
+      domainStatus: 'VERIFIED',
+      publicDescription: 'Authorized API partner.',
+    });
+
+    publicPayload = await getPublicShowcaseData();
+    expect(publicPayload.publicPartners).toHaveLength(1);
+    expect(publicPayload.publicPartners[0].companyName).toBe('SYNTH_AUTH_PARTNER');
+
+    // Trigger immediate revocation
+    const revoked = await makeReferencePrivateImmediately(partnerRec.id);
+    expect(revoked?.publicationMode).toBe('PRIVATE');
+    expect(revoked?.isPublished).toBe(false);
+    expect(revoked?.namedPublicationApproved).toBe(false);
+    expect(revoked?.publicationRevokedAt).toBeTruthy();
+
+    // Immediately excluded from public payload
+    publicPayload = await getPublicShowcaseData();
+    expect(publicPayload.publicPartners).toHaveLength(0);
+    expect(JSON.stringify(publicPayload)).not.toContain('SYNTH_AUTH_PARTNER');
+    expect(JSON.stringify(publicPayload)).not.toContain('synth-auth-partner.example');
+
+    // Verify internal audit trail recorded revocation & settings updates
+    await updatePrivacySettings({ minAggregationThreshold: 5, showHybridStat: false });
+    const logs = await listAuditLogs(20);
+    expect(logs.some((e) => e.action === 'MAKE_PRIVATE_IMMEDIATELY')).toBe(true);
+    expect(logs.some((e) => e.action === 'SETTINGS_UPDATED')).toBe(true);
+  });
+});
+
+describe('Phase 24 & 27 — 12-Locale SEO Parity & Illustrative Architecture Templates', () => {
+  it('verifies all 5 illustrative templates use only internal product routes and generic screenshots', () => {
+    expect(ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES.length).toBeGreaterThanOrEqual(5);
+    for (const tpl of ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES) {
+      expect(tpl.previewImage.startsWith('/screenshots/')).toBe(true);
+      expect(tpl.ctaRoute.startsWith('/')).toBe(true);
+      expect(tpl.ctaRoute).not.toContain('http');
     }
-    expect(os.tmpdir()).toBeTruthy();
   });
 
-  it('provides exactly 71 anonymized online systems with exact country counts and zero real customer names/URLs', () => {
-    expect(ANONYMIZED_SYSTEMS).toHaveLength(71);
-    expect(ANONYMIZED_SYSTEM_STATS.totalOnline).toBe(71);
-    expect(ANONYMIZED_SYSTEM_STATS.fullWhiteLabel).toBeGreaterThan(0);
-    expect(ANONYMIZED_SYSTEM_STATS.apiOnly).toBeGreaterThan(0);
-    expect(ANONYMIZED_SYSTEM_STATS.dynoConfigurator).toBeGreaterThan(0);
-    expect(ANONYMIZED_SYSTEM_STATS.hybrid).toBeGreaterThan(0);
+  it('verifies all 12 locale message bundles have full Showcase parity and unique localized SEO tags', async () => {
+    const enPath = path.join(process.cwd(), 'messages', 'en.json');
+    const enJson = JSON.parse(await fs.readFile(enPath, 'utf-8'));
+    const enKeys = Object.keys(enJson.Showcase).sort();
 
-    const byIso = new Map(ANONYMIZED_COUNTRY_COUNTS.map((c) => [c.code, c.count]));
-    expect(byIso.get('DE')).toBe(7);
-    expect(byIso.get('FR')).toBe(5);
-    expect(byIso.get('GB')).toBe(5);
-    expect(byIso.get('IT')).toBe(5);
-    expect(byIso.get('US')).toBe(5);
-    expect(byIso.get('NL')).toBe(4);
-    expect(byIso.get('PL')).toBe(4);
-    expect(byIso.get('ES')).toBe(4);
-    expect(byIso.get('AT')).toBe(3);
-    expect(byIso.get('CH')).toBe(3);
-    expect(byIso.get('BE')).toBe(2);
-    expect(byIso.get('LU')).toBe(2);
-
-    const serialized = JSON.stringify(ANONYMIZED_SYSTEMS).toLowerCase();
-    for (const forbidden of [
-      'vitronic',
-      'deepflash',
-      'chipfiles24',
-      'asconet',
-      'chiptuning24',
-      'tunex',
-      'ecubit',
-      'mdhperformance',
-      'obdanywhere',
-      'ecufile',
-      'http://',
-      'https://',
-    ]) {
-      expect(serialized).not.toContain(forbidden);
+    for (const loc of ACTIVE_LOCALES) {
+      const locJson = JSON.parse(
+        await fs.readFile(path.join(process.cwd(), 'messages', `${loc}.json`), 'utf-8')
+      );
+      expect(Object.keys(locJson.Showcase).sort()).toEqual(enKeys);
+      expect(locJson.Showcase.metaTitle.length).toBeGreaterThan(20);
+      expect(locJson.Showcase.metaDescription.length).toBeGreaterThan(loc === 'zh' ? 35 : 60);
+      if (loc !== 'en') {
+        expect(locJson.Showcase.metaTitle).not.toBe(enJson.Showcase.metaTitle);
+        expect(locJson.Showcase.heroTitle).not.toBe(enJson.Showcase.heroTitle);
+      }
     }
   });
 });

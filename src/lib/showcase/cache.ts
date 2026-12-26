@@ -4,12 +4,14 @@ import { revalidatePath } from 'next/cache';
 import { ACTIVE_LOCALES } from '@/config/site';
 
 /**
- * Immediately invalidates public showcase pages, homepage featured strip,
- * and sitemap whenever a reference is published, edited, or unpublished.
+ * PHASE 21 & 23 — Immediately invalidates public showcase pages, public showcase API,
+ * homepage sections, and sitemap whenever a reference's privacy mode or publication
+ * status changes (including MAKE PRIVATE IMMEDIATELY).
  */
 export function revalidateShowcasePages(): void {
   try {
     revalidatePath('/sitemap.xml');
+    revalidatePath('/api/showcase');
     for (const locale of ACTIVE_LOCALES) {
       revalidatePath(`/${locale}`);
       revalidatePath(`/${locale}/powered-by-tunerportal`);

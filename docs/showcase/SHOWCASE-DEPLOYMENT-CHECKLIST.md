@@ -1,31 +1,50 @@
-# SHOWCASE-DEPLOYMENT-CHECKLIST.md
+# TunerPortal — Privacy-First Showcase Deployment & Cache Cleanup Checklist
 
-## Pre-Deployment Verification (Local Branch `feat/powered-by-tunerportal`)
-- [x] Safe Git branch created from clean `master` (`feat/powered-by-tunerportal`).
-- [x] Zero destructive database migrations required (file-backed store in `data/showcase/references.json`).
-- [x] All 32 initial candidates seeded strictly `UNCLASSIFIED` & unpublished.
-- [x] Strict public allowlist & SSRF/admin-domain protections unit tested.
-- [x] All 12 locales translated with 150 `Showcase` keys each (verified by automated test).
-- [x] Vitest suite passing (`60/60` tests across 8 suites).
-- [x] Production `next build` passing with 0 TypeScript errors.
-- [ ] **Awaiting explicit owner approval before merging to `master` / deploying to production.**
+> **IMPORTANT:** Do not deploy to production until explicit approval is granted after reviewing all local verification results.
 
-## Production Server Setup Steps (After Approval)
-1. Merge `feat/powered-by-tunerportal` into `master` and push to `https://github.com/theripperlux/tuner-portal-landing`.
-2. On the target production server, set a strong random `SHOWCASE_ADMIN_TOKEN` (>= 32 chars) in `.env`.
-3. Ensure write permissions for the Node/PM2 process on:
-   - `data/showcase/` (reference store persistence)
-   - `public/uploads/showcase/` (admin-uploaded logos & `1440×900` WebP/AVIF screenshots)
-4. Rebuild and restart the Next.js server (`pnpm build && pm2 restart tunerportal --update-env` or auto-deploy pipeline).
-5. Verify live:
-   - `GET /en/powered-by-tunerportal` & `/de/powered-by-tunerportal` & `/ar/powered-by-tunerportal` → `200 OK`
-   - `GET /api/showcase` → `200 OK` returning `independent: []` until references are approved (confirm zero private fields!)
-   - `GET /api/admin/showcase` without session cookie → `401 Unauthorized`
-   - `GET /sitemap.xml` includes all 12 `/powered-by-tunerportal` URLs and zero external customer domains
-   - `GET /robots.txt` disallows `/admin/` and `/*/admin/`
-6. Sign into `/en/admin/showcase`, run domain verification on approved customers, classify (`FULL_WHITE_LABEL` / `API_ONLY` / `HYBRID` / `INTERNAL_PROJECT`), upload approved logos/screenshots, and publish only customers with confirmed permission.
+## 1. Pre-Deployment Verification
 
-## Known Limitations & Follow-Ups
-- **Automatic headless screenshot capture**: Intentionally deferred in favor of the safer admin-approved manual upload workflow (Phase 10 preference), keeping the server free of Chromium/Puppeteer resource overhead.
-- **Storage persistence across ephemeral serverless deployments**: If hosted on an ephemeral filesystem (e.g. standard Vercel Serverless), `data/showcase/references.json` and `public/uploads/showcase/` should be backed by your persistent backend API (`BACKEND_API_URL`) or object storage rather than local disk. On a persistent VPS / Docker volume, local atomic JSON + disk uploads work out of the box.
-- **Lighthouse production score measurement**: Run Lighthouse against live production URLs after deployment and after approving initial customer references.
+- [ ] Verify branch (`feat/showcase-privacy-first`) is clean and contains no untracked secrets or `package-lock.json`.
+- [ ] Run `npm run privacy:audit` -> must exit `0` (`PASS`).
+- [ ] Run `npm run showcase:validate` -> all Vitest privacy & i18n tests pass.
+- [ ] Run `npm run seo:validate` -> must exit `0` (`PASS`).
+- [ ] Run `npm run test:content` -> full test suite passes.
+- [ ] Run `npm run build` -> clean Next.js production build with zero TypeScript errors.
+- [ ] Confirm `SHOWCASE_ADMIN_TOKEN` (min. 16 chars) is configured in production `.env`.
+
+## 2. Database / Store Migration on Production
+
+- [ ] Run the idempotent, reversible privacy migration before switching traffic or immediately after pull:
+  ```bash
+  node scripts/migrate-showcase-privacy.mjs
+  ```
+- [ ] Confirm `data/showcase/references.pre-privacy-migration.json` backup was created.
+- [ ] Confirm `data/showcase/settings.json` has `minAggregationThreshold >= 5`.
+- [ ] Rollback procedure (if ever required):
+  ```bash
+  node scripts/migrate-showcase-privacy.mjs --rollback
+  ```
+
+## 3. Cache Invalidation & Public Asset Cleanup (Phase 23)
+
+- [ ] Rebuild Next.js production bundle (`rm -rf .next && pnpm build`) and restart the application process (`pm2 restart tunerportal` or systemd/Docker restart) so all server HTML, RSC/Flight payloads, and `/api/showcase` responses are refreshed.
+- [ ] Purge CDN / reverse-proxy caches (Cloudflare / Nginx proxy cache) for:
+  - `/{locale}/powered-by-tunerportal` (all 12 locales)
+  - `/{locale}` (all 12 homepages)
+  - `/api/showcase`
+  - `/api/og/showcase`
+  - `/sitemap.xml`
+- [ ] Audit `public/uploads/showcase/` on the production server and remove any previously uploaded confidential customer logos or screenshots belonging to records now set to `PRIVATE` or `ANONYMOUS` (do NOT touch TunerPortal's own `/screenshots/*` or unrelated assets).
+
+## 4. Post-Deployment Verification & Search Engine Recrawl
+
+- [ ] Fetch `https://tunerportal.com/api/showcase` and confirm zero confidential customer names or domains appear in the JSON response.
+- [ ] Inspect raw HTML (`curl -s https://tunerportal.com/en/powered-by-tunerportal` and `/de/powered-by-tunerportal`) for:
+  - HTTP `200 OK`
+  - Correct `<link rel="canonical">` and reciprocal `hreflang` + `x-default`
+  - Dedicated `og:image` pointing to `https://tunerportal.com/api/og/showcase?locale=...`
+  - Zero confidential customer names/domains in HTML, Flight payloads, or JSON-LD
+- [ ] **Google Search Console:** Use URL Inspection on `/en/powered-by-tunerportal` and `/de/powered-by-tunerportal` and click **Request Indexing** to accelerate snippet refresh.
+- [ ] **Outdated Snippets Review:** Monitor Google & Bing search results (`site:tunerportal.com/en/powered-by-tunerportal` and `/de/powered-by-tunerportal`) until old snippets are replaced; use Google's *Refresh Outdated Content* tool if cached snippets retain old names.
+- [ ] **Social Preview Cache Refresh:** Re-scrape `/en/powered-by-tunerportal` and `/de/powered-by-tunerportal` in Meta Sharing Debugger, LinkedIn Post Inspector, and X Card Validator so the new `1200x630` Open Graph image is cached.
+- [ ] **Protected Customer Functionality Smoke Check:** Confirm `/login`, `/register`, `/contact`, `/dyno-configurator`, `/api/dyno/*`, and independent customer portals remain 100% operational.

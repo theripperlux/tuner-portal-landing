@@ -1,59 +1,59 @@
-import { getLocale } from 'next-intl/server';
+import Image from 'next/image';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { ArrowRight, Building2, Cpu, Gauge, Layers, Lock, Users } from 'lucide-react';
-import {
-  ANONYMIZED_SYSTEMS,
-  ANONYMIZED_SYSTEM_STATS,
-  type AnonymizedSystemType,
-} from '@/data/anonymizedSystems';
-
-function typeLabel(type: AnonymizedSystemType, isDe: boolean) {
-  switch (type) {
-    case 'API_ONLY':
-      return isDe ? 'API-Automatisierung' : 'API Automation';
-    case 'DYNO_CONFIGURATOR':
-      return isDe ? 'Dyno Konfigurator API' : 'Dyno Configurator API';
-    case 'HYBRID':
-      return isDe ? 'Hybride Integration' : 'Hybrid Integration';
-    default:
-      return 'Full White Label Portal';
-  }
-}
+import { ArrowRight, Building2, Cpu, Layers, Lock, Sparkles, Webhook } from 'lucide-react';
+import { getPublicShowcaseData } from '@/lib/showcase/store';
+import { ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES } from '@/lib/showcase/illustrativeTemplates';
+import type { PublicIntegrationType } from '@/lib/showcase/types';
 
 /**
- * Homepage Anonymized Showcase Section:
- * Displays 8 anonymized live systems across key countries (DE, LU, AT, FR, BE, GB, IT, US)
- * covering Full White Label Portals, API Automation, Dyno Configurator, and Hybrid —
- * with ZERO customer names and ZERO customer portal URLs to prevent customer poaching.
+ * PHASE 20 — Homepage Privacy-First Showcase Section.
+ * - Never displays confidential independent customer names, domains, or invented user numbers.
+ * - Displays verified ANONYMOUS implementations (and explicitly authorized PUBLIC_PARTNERs),
+ *   or clearly labeled illustrative solution architectures when 0 anonymous items are active yet.
+ * - Links directly to /{locale}/powered-by-tunerportal, /register, and /api-integration.
  */
 export async function HomepagePoweredBySection() {
   const locale = await getLocale();
-  const isDe = locale === 'de';
-  const featured = ANONYMIZED_SYSTEMS.filter((s) => s.featured).slice(0, 8);
+  const t = await getTranslations({ locale, namespace: 'Showcase' });
+  const data = await getPublicShowcaseData();
+
+  const hasLiveAnonymous = data.anonymousImplementations.length > 0;
+  const liveCards = (
+    data.featuredAnonymous.length > 0
+      ? data.featuredAnonymous
+      : data.anonymousImplementations
+  ).slice(0, 4);
+
+  const badgeIcon = (type: PublicIntegrationType | null) => {
+    if (type === 'API_ONLY') return <Cpu className="w-3 h-3 text-sky-500" />;
+    if (type === 'HYBRID') return <Layers className="w-3 h-3 text-purple-500" />;
+    return <Building2 className="w-3 h-3 text-emerald-500" />;
+  };
+
+  const badgeText = (type: PublicIntegrationType | null) => {
+    if (type === 'API_ONLY') return t('badgeApiOnly');
+    if (type === 'HYBRID') return t('badgeHybrid');
+    return t('badgeFullWhiteLabel');
+  };
 
   return (
     <section className="py-20 lg:py-28 bg-white dark:bg-[#07070a] text-zinc-950 dark:text-white border-b border-zinc-200 dark:border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/10 border border-red-600/25 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-red-600 dark:text-red-400">
-                {isDe
-                  ? `${ANONYMIZED_SYSTEM_STATS.totalOnline} Systeme Online · ${ANONYMIZED_SYSTEM_STATS.countriesRepresented} Länder`
-                  : `${ANONYMIZED_SYSTEM_STATS.totalOnline} Systems Online · ${ANONYMIZED_SYSTEM_STATS.countriesRepresented} Countries`}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 mb-3">
+              <Lock className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
+                {t('eyebrow')} · {t('confidentialByDefaultShort')}
               </span>
             </div>
 
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08]">
-              {isDe
-                ? '71 aktive Systeme — 100 % Kundenschutz.'
-                : '71 Active Systems — 100% Client Privacy.'}
+              {t('homeSectionTitle')}
             </h2>
             <p className="mt-3 text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              {isDe
-                ? 'Ob Full White Label Portal, API-Automatisierung oder Dyno-Konfigurator: Um unsere Partner vor Abwerbung zu schützen, bleiben alle Firmennamen und Kundendomains anonym.'
-                : 'Whether Full White Label Portal, API Automation, or Dyno Configurator: to protect our operators from competitor poaching, all business names and customer domains remain strictly anonymous.'}
+              {t('homeSectionBody')}
             </p>
           </div>
 
@@ -62,79 +62,101 @@ export async function HomepagePoweredBySection() {
               href="/powered-by-tunerportal"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-200 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-sm font-semibold text-zinc-950 dark:text-white transition-colors"
             >
-              {isDe
-                ? `Alle ${ANONYMIZED_SYSTEM_STATS.totalOnline} Systeme ansehen`
-                : `Explore All ${ANONYMIZED_SYSTEM_STATS.totalOnline} Systems`}
+              {t('homeCtaSolutions')}
               <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/api-integration"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-200 dark:border-white/15 bg-zinc-50 dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-sm font-semibold text-zinc-950 dark:text-white transition-colors"
+            >
+              <Webhook className="w-4 h-4 text-sky-500" />
+              {t('ctaExploreApiAutomation')}
             </Link>
             <Link
               href="/register"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors"
             >
-              {isDe ? 'Kostenloses Portal erstellen' : 'Create Your Free Portal'}
+              {t('ctaCreateFreePortal')}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featured.map((item) => (
-            <div
-              key={item.code}
-              className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] hover:border-red-500/40 p-5 transition-all hover:-translate-y-0.5 flex flex-col justify-between gap-4"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <img
-                    src={`/flags/${item.countryCode.toLowerCase()}.svg`}
-                    alt={isDe ? item.countryDe : item.countryEn}
-                    width={24}
-                    height={16}
-                    loading="lazy"
-                    className="w-6 h-4 rounded-[2px] object-cover border border-zinc-200 dark:border-white/15 shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-display text-sm font-bold text-zinc-950 dark:text-white truncate">
-                      {isDe ? item.countryDe : item.countryEn}
-                    </p>
-                    <p className="font-mono text-[10px] text-zinc-500">
-                      #{item.code}
-                    </p>
+          {hasLiveAnonymous
+            ? liveCards.map((item) => (
+                <Link
+                  key={item.publicId}
+                  href={item.ctaRoute}
+                  className="group rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] hover:border-red-500/40 overflow-hidden transition-all hover:-translate-y-0.5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] bg-zinc-100 dark:bg-[#0c0d12] border-b border-zinc-200 dark:border-white/10 overflow-hidden">
+                      <Image
+                        src={item.previewImage}
+                        alt={badgeText(item.integrationType)}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-4 space-y-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                        {badgeIcon(item.integrationType)}
+                        {badgeText(item.integrationType)}
+                      </span>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                        {item.localizedDescriptions[locale] ||
+                          item.description ||
+                          t('defaultAnonymousDesc')}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <span className="inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase text-emerald-600 dark:text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  ONLINE
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between rounded-xl bg-white dark:bg-black/40 border border-zinc-200/80 dark:border-white/10 px-3 py-2.5">
-                <span className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                  <Users className="w-3.5 h-3.5 text-red-500" />
-                  {isDe ? 'Nutzer' : 'Users'}
-                </span>
-                <span className="font-mono text-sm font-bold text-zinc-950 dark:text-white">
-                  {item.registeredUsers.toLocaleString(isDe ? 'de-DE' : 'en-US')}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between pt-3 border-t border-zinc-200/80 dark:border-white/10 text-[10px] font-mono">
-                <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-                  {item.systemType === 'API_ONLY' ? (
-                    <Cpu className="w-3 h-3 text-sky-500" />
-                  ) : item.systemType === 'DYNO_CONFIGURATOR' ? (
-                    <Gauge className="w-3 h-3 text-amber-500" />
-                  ) : item.systemType === 'HYBRID' ? (
-                    <Layers className="w-3 h-3 text-purple-500" />
-                  ) : (
-                    <Building2 className="w-3 h-3 text-emerald-500" />
-                  )}
-                  {typeLabel(item.systemType, isDe)}
-                </span>
-                <Lock className="w-3 h-3 text-zinc-400 shrink-0" aria-label="Protected" />
-              </div>
-            </div>
-          ))}
+                  <div className="px-4 py-3 border-t border-zinc-200/80 dark:border-white/10 flex items-center justify-between text-[11px] font-semibold text-red-600 dark:text-red-400">
+                    <span>{t('homeCtaSolutions')}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              ))
+            : ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES.slice(0, 4).map((tpl) => (
+                <Link
+                  key={tpl.templateId}
+                  href={tpl.ctaRoute}
+                  className="group rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] hover:border-red-500/40 overflow-hidden transition-all hover:-translate-y-0.5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] bg-zinc-100 dark:bg-[#0c0d12] border-b border-zinc-200 dark:border-white/10 overflow-hidden">
+                      <Image
+                        src={tpl.previewImage}
+                        alt={t(tpl.titleKey)}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                      <span className="absolute top-2.5 start-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 text-[9px] font-mono font-bold uppercase tracking-wider text-zinc-200">
+                        <Sparkles className="w-2.5 h-2.5 text-amber-400" />
+                        {t('illustrativeUseCaseBadge')}
+                      </span>
+                    </div>
+                    <div className="p-4 space-y-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                        {badgeIcon(tpl.integrationType)}
+                        {badgeText(tpl.integrationType)}
+                      </span>
+                      <h3 className="font-display text-sm font-bold text-zinc-950 dark:text-white leading-snug">
+                        {t(tpl.titleKey)}
+                      </h3>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                        {t(tpl.descKey)}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-4 py-3 border-t border-zinc-200/80 dark:border-white/10 flex items-center justify-between text-[11px] font-semibold text-red-600 dark:text-red-400">
+                    <span>{t(tpl.ctaKey)}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              ))}
         </div>
       </div>
     </section>

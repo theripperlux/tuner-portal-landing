@@ -1,39 +1,21 @@
-# SHOWCASE-REFERENCE-STATUS.md — Administrative Reference Overview
+# Showcase Reference Governance — Aggregate Status Summary
 
-> Updated: 2026-12-26 · Strictly contains public customer-facing URLs only (zero admin domains, emails, phone numbers, or account credentials).
+> **Confidentiality Policy:** This document contains **aggregate governance statistics only**. Independent customer names, domains, portal URLs, and contact details are strictly excluded from public or repository documentation.
 
-## Summary Counts
-| Metric | Count |
+## Current Store Summary (Post Privacy-First Migration)
+
+| Governance Dimension | Aggregate Count |
 | --- | ---: |
-| Total records | 34 |
-| Approved references | 10 |
-| Live Published (HTTP 200 & Verified HTTPS) | 8 |
-| Approved but Temporarily Unavailable (SSL/DNS check failed) | 2 |
-| Featured on Homepage | 8 |
-| Pending Review (`UNCLASSIFIED`) | 24 |
-| Full White Label (`FULL_WHITE_LABEL`) | 10 (8 live + 2 pending SSL/DNS) |
-| API Only (`API_ONLY`) | 0 |
-| Hybrid (`HYBRID`) | 0 |
-| Flagged Internal Projects (`isInternalProject`) | 1 (`Tuner Portal`) |
-| Flagged Test Environments (`isTestEnvironment`) | 1 (`AK` — `test.aktuning.com`) |
+| Total Internal Governance Records | 34 |
+| Records in `PRIVATE` Mode (Default) | 34 |
+| Live `ANONYMOUS` Implementations Published | 0 (pending individual privacy review) |
+| Live `PUBLIC_PARTNER` References Published | 0 (explicit written authorization required) |
+| Live `OWN_PROJECT` Admin Records Published | 0 (company-owned platform shown in dedicated Technology Showcase) |
+| Records Flagged as Test Environment | 1 (permanently excluded from public display & stats) |
+| Minimum Aggregation Threshold (`settings.json`) | 5 independent businesses per segment |
 
-## Live Published References (8)
-| # | Company | Public Customer URL | Integration Type | Country | Domain Status | Featured |
-| ---: | --- | --- | --- | --- | --- | --- |
-| 1 | ECUFILE.EU | `https://portal.ecufile.eu` | FULL_WHITE_LABEL | LU | VERIFIED (HTTP 200) | Yes |
-| 2 | VI TRONIC car-software | `https://portal.vitronic.software` | FULL_WHITE_LABEL | DE | VERIFIED (HTTP 200) | Yes |
-| 3 | Deepflash | `https://fileservice.deepflash.de` | FULL_WHITE_LABEL | DE | VERIFIED (HTTP 200) | Yes |
-| 4 | Chipfiles24.de | `https://portal.chipfiles24.de` | FULL_WHITE_LABEL | DE | VERIFIED (HTTP 200) | Yes |
-| 5 | CHIPupdate Tuning GmbH | `https://portal.chiptuning24.at` | FULL_WHITE_LABEL | AT | VERIFIED (HTTP 200) | Yes |
-| 6 | ASCONET | `https://portal.asconet.pl` | FULL_WHITE_LABEL | PL | VERIFIED (HTTP 200) | Yes |
-| 7 | TuneX Automotive | `https://portal.tunex.uk` | FULL_WHITE_LABEL | GB | VERIFIED (HTTP 200) | Yes |
-| 8 | ecubit | `https://portal.ecubit.net` | FULL_WHITE_LABEL | — | VERIFIED (HTTP 200) | Yes |
+## Migration & Data Preservation Verification
 
-## Approved — Held Back Due to Domain Check (2)
-| Company | Public Customer URL | Domain Status | Technical Finding |
-| --- | --- | --- | --- |
-| MDH Performance | `https://portal.mdhperformance.com` | TEMPORARILY_UNAVAILABLE | SSL certificate expired — re-verify in `/admin/showcase` once renewed |
-| OBD Anywhere | `https://files.obdanywhere.com` | TEMPORARILY_UNAVAILABLE | DNS record does not resolve — re-verify in `/admin/showcase` once active |
-
-## Remaining Pending Candidates (24)
-All remaining 24 records from the initial 32-record import remain strictly `UNCLASSIFIED` and unpublished pending explicit approval, classification, and domain verification.
+- **Reversible Backup:** `data/showcase/references.pre-privacy-migration.json` created automatically before migration.
+- **Zero Data Loss:** All internal records, prior integration classifications, and domain verification timestamps were preserved server-side in `data/showcase/references.json`.
+- **Zero Public Exposure of Independent Customers:** Named publication is disabled (`namedPublicationApproved = false`), logos and customer screenshots are disabled, and all independent customers default to `PRIVATE`.

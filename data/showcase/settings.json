@@ -1,0 +1,10 @@
+{
+  "minAggregationThreshold": 5,
+  "roundDownStep": 5,
+  "showActiveIntegrationsStat": true,
+  "showWhiteLabelStat": true,
+  "showApiStat": true,
+  "showHybridStat": true,
+  "showRegionsStat": true,
+  "updatedAt": "2026-12-26T15:02:40.824Z"
+}

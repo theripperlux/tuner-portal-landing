@@ -44,3 +44,5 @@ prisma/*.db
 .agents
 skills-lock.json
 public/videos
+data/showcase/references.pre-privacy-migration.json
+data/showcase/audit.log.json

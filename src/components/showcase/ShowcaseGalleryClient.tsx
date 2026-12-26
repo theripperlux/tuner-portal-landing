@@ -1,44 +1,93 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { useLocale } from 'next-intl';
+import Image from 'next/image';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import {
+  ArrowRight,
   Building2,
-  ChevronDown,
-  ChevronUp,
   Cpu,
-  Gauge,
+  ExternalLink,
   Globe2,
   Layers,
   Lock,
   ShieldCheck,
-  Users,
+  Sparkles,
 } from 'lucide-react';
-import {
-  ANONYMIZED_COUNTRY_COUNTS,
-  ANONYMIZED_SYSTEMS,
-  ANONYMIZED_SYSTEM_STATS,
-  type AnonymizedSystemCard,
-  type AnonymizedSystemType,
-} from '@/data/anonymizedSystems';
+import type {
+  AnonymousBusinessCategory,
+  InternalShowcaseCtaRoute,
+  OwnProjectBadge,
+  PublicAnonymousImplementation,
+  PublicIntegrationType,
+  PublicOwnProject,
+  PublicPartnerReference,
+  VerifiedPublicFeature,
+} from '@/lib/showcase/types';
+import { ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES } from '@/lib/showcase/illustrativeTemplates';
 import { trackEvent } from '@/lib/analytics';
 
-type TypeFilter = 'ALL' | AnonymizedSystemType;
+type CategoryFilter =
+  | 'ALL'
+  | 'FULL_WHITE_LABEL'
+  | 'API_ONLY'
+  | 'HYBRID'
+  | 'OWN_PROJECT';
 
-function TypeBadge({ type, isDe }: { type: AnonymizedSystemType; isDe: boolean }) {
+interface Props {
+  anonymousImplementations: PublicAnonymousImplementation[];
+  publicPartners: PublicPartnerReference[];
+  ownProjects: PublicOwnProject[];
+}
+
+const CATEGORY_TRANSLATION_KEY: Record<AnonymousBusinessCategory, string> = {
+  performance_tuning_company: 'bizCatPerformanceTuning',
+  ecu_file_service_provider: 'bizCatFileServiceProvider',
+  tuning_dealer_network: 'bizCatDealerNetwork',
+  chiptuning_workshop: 'bizCatChiptuningWorkshop',
+  automotive_software_platform: 'bizCatSoftwarePlatform',
+};
+
+const FEATURE_TRANSLATION_KEY: Record<VerifiedPublicFeature, string> = {
+  winols_lua: 'featWinolsLua',
+  evc_integration: 'featEvcIntegration',
+  automated_delivery: 'featAutomatedDelivery',
+  intelligent_file_matching: 'featIntelligentMatching',
+  api_integration: 'featApiIntegration',
+  custom_branding: 'featCustomBranding',
+  reseller_management: 'featResellerManagement',
+  payment_integration: 'featPaymentIntegration',
+  dyno_configurator: 'featDynoConfigurator',
+};
+
+const CTA_LABEL_BY_ROUTE: Record<InternalShowcaseCtaRoute, string> = {
+  '/white-label-tuning-portal': 'ctaExploreWhiteLabel',
+  '/api-integration': 'ctaExploreApi',
+  '/winols-automation': 'ctaExploreWinols',
+  '/automated-file-service': 'ctaDiscoverAutomatedDelivery',
+  '/reseller-management': 'ctaExploreReseller',
+};
+
+const OWN_BADGE_KEY: Record<OwnProjectBadge, string> = {
+  TECHNOLOGY_SHOWCASE: 'ownBadgeTechShowcase',
+  OFFICIAL_DEMO: 'ownBadgeOfficialDemo',
+  COMPANY_PROJECT: 'ownBadgeCompanyProject',
+  LIVE_PLATFORM: 'ownBadgeLivePlatform',
+};
+
+function IntegrationBadge({
+  type,
+  label,
+}: {
+  type: PublicIntegrationType;
+  label: string;
+}) {
   if (type === 'API_ONLY') {
     return (
       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 font-mono text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
         <Cpu className="w-3 h-3" />
-        {isDe ? 'API-Automatisierung' : 'API Automation'}
-      </span>
-    );
-  }
-  if (type === 'DYNO_CONFIGURATOR') {
-    return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-        <Gauge className="w-3 h-3" />
-        {isDe ? 'Dyno Konfigurator API' : 'Dyno Configurator API'}
+        {label}
       </span>
     );
   }
@@ -46,196 +95,158 @@ function TypeBadge({ type, isDe }: { type: AnonymizedSystemType; isDe: boolean }
     return (
       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/25 font-mono text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">
         <Layers className="w-3 h-3" />
-        {isDe ? 'Hybride Integration' : 'Hybrid Integration'}
+        {label}
+      </span>
+    );
+  }
+  if (type === 'INTERNAL_PROJECT') {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+        <Sparkles className="w-3 h-3" />
+        {label}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
       <Building2 className="w-3 h-3" />
-      {isDe ? 'Full White Label Portal' : 'Full White Label Portal'}
+      {label}
     </span>
   );
 }
 
-function getSystemTitle(item: AnonymizedSystemCard, isDe: boolean): string {
-  switch (item.systemType) {
-    case 'API_ONLY':
-      return isDe ? `API-System #${item.code}` : `API System #${item.code}`;
-    case 'DYNO_CONFIGURATOR':
-      return isDe ? `Konfigurator #${item.code}` : `Configurator #${item.code}`;
-    case 'HYBRID':
-      return isDe ? `Hybrid-System #${item.code}` : `Hybrid System #${item.code}`;
-    default:
-      return isDe ? `Tuning-Portal #${item.code}` : `Tuning Portal #${item.code}`;
-  }
-}
-
-export function ShowcaseGalleryClient() {
+/**
+ * PHASE 6, 7, 8, 13 & 22 — Privacy-First Implementation Gallery.
+ *
+ * - Displays verified ANONYMOUS implementations without company names, domains, logos,
+ *   or external customer URLs (using generic TunerPortal UI previews and internal product CTAs).
+ * - Displays explicitly authorized PUBLIC_PARTNER entries only when approved.
+ * - Falls back to clearly labeled ILLUSTRATIVE ARCHITECTURE TEMPLATES when 0 anonymous
+ *   customer records are currently active — never pretending templates are real customers.
+ * - Hides every filter tab that has 0 matching items (no empty filters).
+ * - Removes public company-name search for anonymous records.
+ */
+export function ShowcaseGalleryClient({
+  anonymousImplementations,
+  publicPartners,
+  ownProjects,
+}: Props) {
   const locale = useLocale();
-  const isDe = locale === 'de';
+  const t = useTranslations('Showcase');
 
-  const [typeFilter, setTypeFilter] = useState<TypeFilter>('ALL');
-  const [countryFilter, setCountryFilter] = useState<string>('ALL');
-  const [showAllCountries, setShowAllCountries] = useState(false);
-  const [showAllCards, setShowAllCards] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
 
   useEffect(() => {
     trackEvent('showcase_viewed', { locale, location: 'powered_by_tunerportal' });
   }, [locale]);
 
-  const visibleCountries = useMemo(
-    () => (showAllCountries ? ANONYMIZED_COUNTRY_COUNTS : ANONYMIZED_COUNTRY_COUNTS.slice(0, 12)),
-    [showAllCountries]
-  );
+  const usingIllustrativeMode =
+    anonymousImplementations.length === 0 && publicPartners.length === 0;
 
-  const filtered = useMemo(() => {
-    return ANONYMIZED_SYSTEMS.filter((item) => {
-      if (typeFilter !== 'ALL' && item.systemType !== typeFilter) return false;
-      if (countryFilter !== 'ALL' && item.countryCode !== countryFilter) return false;
-      return true;
-    });
-  }, [typeFilter, countryFilter]);
+  // Build available broad category filters — strictly omit any category with 0 items (PHASE 13)
+  const availableFilters = useMemo(() => {
+    let wlCount = 0;
+    let apiCount = 0;
+    let hybridCount = 0;
 
-  const displayedCards = showAllCards ? filtered : filtered.slice(0, 12);
+    if (usingIllustrativeMode) {
+      for (const tpl of ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES) {
+        if (tpl.integrationType === 'FULL_WHITE_LABEL') wlCount += 1;
+        else if (tpl.integrationType === 'API_ONLY') apiCount += 1;
+        else if (tpl.integrationType === 'HYBRID') hybridCount += 1;
+      }
+    } else {
+      for (const item of anonymousImplementations) {
+        if (item.integrationType === 'FULL_WHITE_LABEL') wlCount += 1;
+        else if (item.integrationType === 'API_ONLY') apiCount += 1;
+        else if (item.integrationType === 'HYBRID') hybridCount += 1;
+      }
+      for (const partner of publicPartners) {
+        if (partner.integrationType === 'FULL_WHITE_LABEL') wlCount += 1;
+        else if (partner.integrationType === 'API_ONLY') apiCount += 1;
+        else if (partner.integrationType === 'HYBRID') hybridCount += 1;
+      }
+    }
+
+    const tabs: { key: CategoryFilter; label: string }[] = [
+      { key: 'ALL', label: t('filterAllSolutions') },
+    ];
+    if (wlCount > 0) tabs.push({ key: 'FULL_WHITE_LABEL', label: t('filterWhiteLabel') });
+    if (apiCount > 0) tabs.push({ key: 'API_ONLY', label: t('filterApiAutomation') });
+    if (hybridCount > 0) tabs.push({ key: 'HYBRID', label: t('filterHybrid') });
+    if (ownProjects.length > 0) {
+      tabs.push({ key: 'OWN_PROJECT', label: t('filterTechnologyShowcases') });
+    }
+    return tabs;
+  }, [anonymousImplementations, publicPartners, ownProjects, usingIllustrativeMode, t]);
+
+  const badgeLabel = (type: PublicIntegrationType) => {
+    if (type === 'API_ONLY') return t('badgeApiOnly');
+    if (type === 'HYBRID') return t('badgeHybrid');
+    if (type === 'INTERNAL_PROJECT') return t('badgeInternal');
+    return t('badgeFullWhiteLabel');
+  };
+
+  const filteredAnonymous = useMemo(() => {
+    if (categoryFilter === 'OWN_PROJECT') return [];
+    if (categoryFilter === 'ALL') return anonymousImplementations;
+    return anonymousImplementations.filter((item) => item.integrationType === categoryFilter);
+  }, [anonymousImplementations, categoryFilter]);
+
+  const filteredPartners = useMemo(() => {
+    if (categoryFilter === 'OWN_PROJECT') return [];
+    if (categoryFilter === 'ALL') return publicPartners;
+    return publicPartners.filter((item) => item.integrationType === categoryFilter);
+  }, [publicPartners, categoryFilter]);
+
+  const filteredTemplates = useMemo(() => {
+    if (!usingIllustrativeMode || categoryFilter === 'OWN_PROJECT') return [];
+    if (categoryFilter === 'ALL') return ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES;
+    return ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES.filter(
+      (item) => item.integrationType === categoryFilter
+    );
+  }, [usingIllustrativeMode, categoryFilter]);
+
+  const showOwnProjectsInGrid =
+    categoryFilter === 'OWN_PROJECT' && ownProjects.length > 0;
 
   return (
     <div className="space-y-8">
-      {/* Anti-Poaching Privacy Protection Notice */}
+      {/* Privacy Notice Banner */}
       <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08] p-4 sm:p-5 flex items-start gap-3.5">
         <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
           <ShieldCheck className="w-5 h-5" />
         </div>
         <div className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
           <p className="font-semibold text-zinc-950 dark:text-white mb-0.5">
-            {isDe
-              ? '100 % Anonymisiert — Schutz vor Kundenabwerbung (NDA & Datenschutz)'
-              : '100% Anonymized — Strict Customer & Dealer Network Protection'}
+            {t('privacyNoticeTitle')}
           </p>
-          <p>
-            {isDe
-              ? 'Zum Schutz unserer 71 aktiven Betreiber und ihrer Händlernetzwerke vor Abwerbung veröffentlichen wir weder Firmennamen noch Kundendomains oder Kontaktdaten. Alle laufenden Systeme werden ausschließlich anonymisiert nach Land, Integrationsmodell und aktiver Nutzergröße dargestellt.'
-              : 'To protect all 71 active operators and their dealer networks from competitor poaching, we never publish customer company names, portal domains, or contact details. Active deployments are displayed strictly anonymized by country, integration model, and active account scale.'}
-          </p>
+          <p>{t('privacyNoticeBody')}</p>
         </div>
       </div>
 
-      {/* Country Filter Pills (Exact 71 Systems Distribution: DE 7, FR 5, GB 5, IT 5, US 5, NL 4, PL 4, ES 4, AT 3, CH 3, BE 2, LU 2...) */}
-      <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111116]">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-          <h3 className="font-display text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-            <Globe2 className="w-4 h-4 text-red-600 dark:text-red-400" />
-            {isDe
-              ? `71 Systeme online nach Land (${ANONYMIZED_SYSTEM_STATS.countriesRepresented} Länder)`
-              : `71 Systems Online by Country (${ANONYMIZED_SYSTEM_STATS.countriesRepresented} Countries)`}
-          </h3>
-          <div className="flex items-center gap-3">
-            {countryFilter !== 'ALL' && (
-              <button
-                type="button"
-                onClick={() => setCountryFilter('ALL')}
-                className="text-xs font-mono text-red-600 dark:text-red-400 hover:underline"
-              >
-                {isDe ? 'Alle Länder anzeigen' : 'Show all countries'}
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowAllCountries((v) => !v)}
-              className="inline-flex items-center gap-1 text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
-            >
-              {showAllCountries ? (
-                <>
-                  <ChevronUp className="w-3.5 h-3.5" />
-                  {isDe ? 'Weniger Länder' : 'Fewer countries'}
-                </>
-              ) : (
-                <>
-                  <ChevronDown className="w-3.5 h-3.5" />
-                  {isDe
-                    ? `+${ANONYMIZED_COUNTRY_COUNTS.length - 12} weitere Länder`
-                    : `+${ANONYMIZED_COUNTRY_COUNTS.length - 12} more countries`}
-                </>
-              )}
-            </button>
-          </div>
+      {/* Illustrative Mode Disclosure (shown honestly only when 0 live anonymous items are published yet) */}
+      {usingIllustrativeMode && (
+        <div className="rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111116] px-4 py-3 text-xs text-zinc-600 dark:text-zinc-400 flex items-center gap-2.5">
+          <Sparkles className="w-4 h-4 text-red-500 shrink-0" />
+          <span>{t('illustrativeModeNotice')}</span>
         </div>
+      )}
 
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setCountryFilter('ALL');
-              trackEvent('showcase_filter_used', { locale, country: 'ALL' });
-            }}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-semibold transition-all ${
-              countryFilter === 'ALL'
-                ? 'bg-red-600 border-red-600 text-white'
-                : 'bg-zinc-50 dark:bg-white/[0.04] border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-red-500/40'
-            }`}
-          >
-            {isDe ? `Alle (${ANONYMIZED_SYSTEM_STATS.totalOnline})` : `All (${ANONYMIZED_SYSTEM_STATS.totalOnline})`}
-          </button>
-
-          {visibleCountries.map((c) => {
-            const active = countryFilter === c.code;
+      {/* PHASE 13 — Privacy-Safe Broad Category Filters (Empty Categories Hidden, Zero Search Leak) */}
+      {availableFilters.length > 1 && (
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('filterAriaLabel')}>
+          {availableFilters.map((tab) => {
+            const active = categoryFilter === tab.key;
             return (
               <button
-                key={c.code}
-                type="button"
-                onClick={() => {
-                  const next = active ? 'ALL' : c.code;
-                  setCountryFilter(next);
-                  setShowAllCards(false);
-                  trackEvent('showcase_filter_used', { locale, country: next });
-                }}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs transition-all ${
-                  active
-                    ? 'bg-red-600 border-red-600 text-white shadow-sm'
-                    : 'bg-zinc-50 dark:bg-white/[0.04] border-zinc-200 dark:border-white/10 text-zinc-800 dark:text-zinc-200 hover:border-red-500/40'
-                }`}
-              >
-                <img
-                  src={`/flags/${c.code.toLowerCase()}.svg`}
-                  alt={isDe ? c.de : c.en}
-                  width={16}
-                  height={11}
-                  loading="lazy"
-                  className="w-4 h-[11px] rounded-[2px] object-cover border border-black/10 dark:border-white/15 shrink-0"
-                />
-                <span className="font-medium">{isDe ? c.de : c.en}</span>
-                <span className={`font-mono text-[11px] font-bold ${active ? 'text-white' : 'text-red-600 dark:text-red-400'}`}>
-                  {c.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Integration Model Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by system type">
-          {(
-            [
-              ['ALL', isDe ? `Alle Systeme (${ANONYMIZED_SYSTEM_STATS.totalOnline})` : `All Systems (${ANONYMIZED_SYSTEM_STATS.totalOnline})`],
-              ['FULL_WHITE_LABEL', isDe ? `Full Portal (${ANONYMIZED_SYSTEM_STATS.fullWhiteLabel})` : `Full Portal (${ANONYMIZED_SYSTEM_STATS.fullWhiteLabel})`],
-              ['API_ONLY', isDe ? `API Automation (${ANONYMIZED_SYSTEM_STATS.apiOnly})` : `API Automation (${ANONYMIZED_SYSTEM_STATS.apiOnly})`],
-              ['DYNO_CONFIGURATOR', isDe ? `Dyno Konfigurator (${ANONYMIZED_SYSTEM_STATS.dynoConfigurator})` : `Dyno Configurator (${ANONYMIZED_SYSTEM_STATS.dynoConfigurator})`],
-              ['HYBRID', isDe ? `Hybrid (${ANONYMIZED_SYSTEM_STATS.hybrid})` : `Hybrid (${ANONYMIZED_SYSTEM_STATS.hybrid})`],
-            ] as [TypeFilter, string][]
-          ).map(([key, label]) => {
-            const active = typeFilter === key;
-            return (
-              <button
-                key={key}
+                key={tab.key}
                 type="button"
                 role="tab"
                 aria-selected={active}
                 onClick={() => {
-                  setTypeFilter(key);
-                  setShowAllCards(false);
-                  trackEvent('showcase_filter_used', { locale, category: key });
+                  setCategoryFilter(tab.key);
+                  trackEvent('showcase_filter_used', { locale, category: tab.key });
                 }}
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider border transition-all ${
                   active
@@ -243,117 +254,302 @@ export function ShowcaseGalleryClient() {
                     : 'bg-white dark:bg-[#111116] border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25'
                 }`}
               >
-                {label}
+                {tab.label}
               </button>
             );
           })}
         </div>
+      )}
 
-        <span className="font-mono text-xs text-zinc-500">
-          {isDe
-            ? `${filtered.length} von 71 Systemen angezeigt`
-            : `Showing ${displayedCards.length} of ${filtered.length} matching systems`}
-        </span>
-      </div>
+      {/* VERIFIED ANONYMOUS IMPLEMENTATIONS */}
+      {filteredAnonymous.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredAnonymous.map((item) => {
+            const desc =
+              item.localizedDescriptions[locale] ||
+              item.description ||
+              t('defaultAnonymousDesc');
+            return (
+              <article
+                key={item.publicId}
+                className="group rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111116] hover:border-red-500/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
+              >
+                <div>
+                  {/* Generic TunerPortal Demonstration Preview (Zero Customer Screenshots) */}
+                  <div className="relative aspect-[16/10] bg-zinc-100 dark:bg-[#0c0d12] border-b border-zinc-200 dark:border-white/10 overflow-hidden">
+                    <Image
+                      src={item.previewImage}
+                      alt={t(CATEGORY_TRANSLATION_KEY[item.businessCategory])}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                    />
+                    <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+                      <Lock className="w-3 h-3 text-emerald-400" />
+                      {t('confidentialClientLabel')}
+                    </div>
+                  </div>
 
-      {/* Anonymized Systems Grid (Zero Customer Names / Zero Domains) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        {displayedCards.map((item) => (
-          <article
-            key={item.code}
-            className="group rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111116] hover:border-red-500/40 p-5 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between gap-4"
-          >
-            {/* Top Row: Flag + Country + Live Online Status */}
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <img
-                  src={`/flags/${item.countryCode.toLowerCase()}.svg`}
-                  alt={isDe ? item.countryDe : item.countryEn}
-                  width={26}
-                  height={18}
-                  loading="lazy"
-                  className="w-[26px] h-[18px] rounded-[3px] object-cover border border-zinc-200 dark:border-white/15 shrink-0 shadow-xs"
-                />
-                <div className="min-w-0">
-                  <p className="font-display text-sm font-bold text-zinc-950 dark:text-white truncate">
-                    {isDe ? item.countryDe : item.countryEn}
+                  <div className="p-5 space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      {item.integrationType && (
+                        <IntegrationBadge
+                          type={item.integrationType}
+                          label={badgeLabel(item.integrationType)}
+                        />
+                      )}
+                      {item.broadRegion && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                          <Globe2 className="w-3 h-3" />
+                          {item.broadRegion}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="font-display text-lg font-bold text-zinc-950 dark:text-white leading-snug">
+                      {t(CATEGORY_TRANSLATION_KEY[item.businessCategory])}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {desc}
+                    </p>
+
+                    {item.approvedFeatures.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {item.approvedFeatures.map((feat) => (
+                          <span
+                            key={feat}
+                            className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+                          >
+                            {t(FEATURE_TRANSLATION_KEY[feat])}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* PHASE 22 — Internal Product Route CTA (Zero External Customer Links) */}
+                <div className="px-5 py-4 border-t border-zinc-200/80 dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02]">
+                  <Link
+                    href={item.ctaRoute}
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors"
+                  >
+                    {t(CTA_LABEL_BY_ROUTE[item.ctaRoute])}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {/* EXPLICITLY AUTHORIZED PUBLIC PARTNERS (ONLY WHEN NAMED PUBLICATION IS APPROVED) */}
+      {filteredPartners.length > 0 && (
+        <div className="space-y-4">
+          <h3 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
+            {t('approvedPartnersHeading')}
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredPartners.map((partner) => {
+              const desc = partner.localizedDescriptions[locale] || partner.description;
+              return (
+                <article
+                  key={partner.slug}
+                  className="group rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111116] hover:border-red-500/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] bg-zinc-100 dark:bg-[#0c0d12] border-b border-zinc-200 dark:border-white/10 overflow-hidden">
+                      <Image
+                        src={partner.previewImage || '/screenshots/customer-dashboard.png'}
+                        alt={`${partner.companyName} — ${badgeLabel(partner.integrationType)}`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover object-top"
+                      />
+                      <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600/90 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                        <ShieldCheck className="w-3 h-3" />
+                        {t('approvedPartnerBadge')}
+                      </div>
+                    </div>
+                    <div className="p-5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <IntegrationBadge
+                          type={partner.integrationType}
+                          label={badgeLabel(partner.integrationType)}
+                        />
+                        {partner.broadRegion && (
+                          <span className="font-mono text-[10px] text-zinc-500">
+                            {partner.broadRegion}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="font-display text-lg font-bold text-zinc-950 dark:text-white">
+                        {partner.companyName}
+                      </h4>
+                      {desc && (
+                        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                          {desc}
+                        </p>
+                      )}
+                      {partner.approvedFeatures.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {partner.approvedFeatures.map((feat) => (
+                            <span
+                              key={feat}
+                              className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+                            >
+                              {t(FEATURE_TRANSLATION_KEY[feat])}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="px-5 py-4 border-t border-zinc-200/80 dark:border-white/10 flex items-center justify-between gap-2 bg-zinc-50/70 dark:bg-white/[0.02]">
+                    <span className="font-mono text-[11px] text-zinc-500 truncate">
+                      {partner.displayDomain}
+                    </span>
+                    <a
+                      href={partner.publicCustomerUrl}
+                      target="_blank"
+                      rel={
+                        partner.isSponsored
+                          ? 'noopener noreferrer sponsored'
+                          : 'noopener noreferrer'
+                      }
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline shrink-0"
+                    >
+                      {t('visitWebsite')}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* PHASE 7 — ILLUSTRATIVE ARCHITECTURE EXAMPLES (Clearly Labeled, Never Claimed as Real Customers) */}
+      {filteredTemplates.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredTemplates.map((tpl) => (
+            <article
+              key={tpl.templateId}
+              className="group rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111116] hover:border-red-500/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
+            >
+              <div>
+                <div className="relative aspect-[16/10] bg-zinc-100 dark:bg-[#0c0d12] border-b border-zinc-200 dark:border-white/10 overflow-hidden">
+                  <Image
+                    src={tpl.previewImage}
+                    alt={t(tpl.titleKey)}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-200">
+                    <Sparkles className="w-3 h-3 text-amber-400" />
+                    {t('illustrativeUseCaseBadge')}
+                  </div>
+                </div>
+
+                <div className="p-5 space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <IntegrationBadge
+                      type={tpl.integrationType}
+                      label={badgeLabel(tpl.integrationType)}
+                    />
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                      <Lock className="w-3 h-3" />
+                      {t('confidentialByDefaultShort')}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-lg font-bold text-zinc-950 dark:text-white leading-snug">
+                    {t(tpl.titleKey)}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    {t(tpl.descKey)}
                   </p>
-                  <p className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">
-                    {getSystemTitle(item, isDe)}
-                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {tpl.capabilities.map((feat) => (
+                      <span
+                        key={feat}
+                        className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+                      >
+                        {t(FEATURE_TRANSLATION_KEY[feat])}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-[9px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 motion-safe:animate-pulse" />
-                ONLINE
-              </span>
-            </div>
-
-            {/* Integration Type Badge */}
-            <div>
-              <TypeBadge type={item.systemType} isDe={isDe} />
-            </div>
-
-            {/* Registered Portal Users Metric */}
-            <div className="rounded-xl bg-zinc-50 dark:bg-black/40 border border-zinc-200/80 dark:border-white/10 px-3.5 py-3 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-                <Users className="w-4 h-4 text-red-500 shrink-0" />
-                <span>{isDe ? 'Registrierte Nutzer' : 'Registered Users'}</span>
-              </div>
-              <span className="font-mono text-base font-bold text-zinc-950 dark:text-white">
-                {item.registeredUsers.toLocaleString(isDe ? 'de-DE' : 'en-US')}
-              </span>
-            </div>
-
-            {/* Active Modules */}
-            <div className="flex flex-wrap gap-1.5">
-              {item.modules.map((mod) => (
-                <span
-                  key={mod}
-                  className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+              <div className="px-5 py-4 border-t border-zinc-200/80 dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02]">
+                <Link
+                  href={tpl.ctaRoute}
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors"
                 >
-                  {mod}
-                </span>
-              ))}
-            </div>
+                  {t(tpl.ctaKey)}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
 
-            {/* Privacy Footer */}
-            <div className="pt-3 border-t border-zinc-200/80 dark:border-white/10 flex items-center justify-between text-[11px] text-zinc-500">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px]">
-                <Lock className="w-3 h-3 text-zinc-400" />
-                {isDe ? 'Name & Domain geschützt' : 'Name & domain protected'}
-              </span>
-              <span className="font-mono text-[10px] font-bold text-zinc-400">
-                {item.countryCode}
-              </span>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {/* Expand / Collapse All 71 Systems */}
-      {filtered.length > 12 && (
-        <div className="text-center pt-2">
-          <button
-            type="button"
-            onClick={() => setShowAllCards((v) => !v)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#111116] hover:border-red-500/50 text-xs font-mono font-bold uppercase tracking-wider text-zinc-900 dark:text-white transition-all"
-          >
-            {showAllCards ? (
-              <>
-                <ChevronUp className="w-4 h-4" />
-                {isDe ? 'Kompakte Ansicht (12 anzeigen)' : 'Compact view (show 12)'}
-              </>
-            ) : (
-              <>
-                <ChevronDown className="w-4 h-4" />
-                {isDe
-                  ? `Alle ${filtered.length} anonymisierten Systeme anzeigen`
-                  : `Show all ${filtered.length} anonymized systems`}
-              </>
-            )}
-          </button>
+      {/* TECHNOLOGY SHOWCASES FILTER VIEW */}
+      {showOwnProjectsInGrid && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {ownProjects.map((proj) => {
+            const desc = proj.localizedDescriptions[locale] || proj.description;
+            return (
+              <article
+                key={proj.slug}
+                className="rounded-2xl border border-amber-500/30 bg-white dark:bg-[#111116] overflow-hidden shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-[16/10] bg-zinc-100 dark:bg-[#0c0d12] border-b border-zinc-200 dark:border-white/10 overflow-hidden">
+                    <Image
+                      src={proj.previewImage || '/screenshots/customer-dashboard.png'}
+                      alt={`${proj.projectName} — ${t(OWN_BADGE_KEY[proj.badge])}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-top"
+                    />
+                    <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                      <Sparkles className="w-3 h-3" />
+                      {t(OWN_BADGE_KEY[proj.badge])}
+                    </div>
+                  </div>
+                  <div className="p-5 space-y-3">
+                    <h4 className="font-display text-lg font-bold text-zinc-950 dark:text-white">
+                      {proj.projectName}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {desc}
+                    </p>
+                  </div>
+                </div>
+                <div className="px-5 py-4 border-t border-zinc-200/80 dark:border-white/10 flex items-center justify-between gap-2 bg-zinc-50/70 dark:bg-white/[0.02]">
+                  <span className="font-mono text-[11px] text-zinc-500">{proj.displayDomain}</span>
+                  <a
+                    href={proj.publicCustomerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
+                  >
+                    {t('visitDemoPlatform')}
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </div>
