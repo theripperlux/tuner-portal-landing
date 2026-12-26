@@ -110,6 +110,8 @@ export function buildCandidateRecord(
     allowCategoryDisplay: true,
     allowFeaturesDisplay: true,
     allowRegionDisplay: true,
+    verifiedUserSizeRange: null,
+    allowSizeRangeDisplay: false,
     includeInAggregateStats: !isInternal && !isTest,
     isPublished: false,
     isFeatured: false,

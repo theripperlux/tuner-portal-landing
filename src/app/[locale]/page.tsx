@@ -247,7 +247,7 @@ export default async function HomePage() {
         {/* MANUFACTURER & PAYMENT BRAND LOGOS SHOWCASE */}
         <BrandLogosBar />
 
-        {/* GLOBAL PORTAL NETWORK — 71 ACTIVE PORTALS WORLDWIDE */}
+        {/* PRIVACY-SAFE INTERNATIONAL INFRASTRUCTURE MAP */}
         <GlobalNetworkMap />
 
         {/* 02 / INTERACTIVE 4-STEP SETUP COCKPIT + ANIMATED SUBDOMAIN SIGNAL FLOW */}

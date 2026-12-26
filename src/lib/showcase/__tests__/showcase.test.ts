@@ -16,6 +16,7 @@ import {
   isEligibleForOwnProjectDisplay,
   isEligibleForPublicPartnerDisplay,
   isForbiddenAdminOrPrivateUrl,
+  mapExactUserCountToSizeRange,
   normalizeLegacyRecord,
   sanitizeAnonymousText,
   toPublicAnonymousImplementation,
@@ -283,6 +284,72 @@ describe('Phase 26 — Privacy-First Governance, Allowlists & Leakage Prevention
     expect(summary.ownProjectPublished).toBe(1);
     expect(summary.testEnvironments).toBe(1);
   });
+
+  it('maps exact user counts strictly into the 8 anonymized size ranges and enforces combination suppression', () => {
+    expect(mapExactUserCountToSizeRange(0)).toBeNull();
+    expect(mapExactUserCountToSizeRange(-5)).toBeNull();
+    expect(mapExactUserCountToSizeRange(1)).toBe('1_49');
+    expect(mapExactUserCountToSizeRange(49)).toBe('1_49');
+    expect(mapExactUserCountToSizeRange(50)).toBe('50_99');
+    expect(mapExactUserCountToSizeRange(150)).toBe('100_249');
+    expect(mapExactUserCountToSizeRange(412)).toBe('250_499');
+    expect(mapExactUserCountToSizeRange(890)).toBe('500_999');
+    expect(mapExactUserCountToSizeRange(1800)).toBe('1000_2499');
+    expect(mapExactUserCountToSizeRange(3200)).toBe('2500_4999');
+    expect(mapExactUserCountToSizeRange(7500)).toBe('5000_plus');
+
+    // Cohort: 5 Central Europe FULL_WHITE_LABEL + 1 Central Europe API_ONLY
+    // Central Europe meets >= 5 overall, but Central Europe + API_ONLY has only 1 record ->
+    // its broadRegion AND userSizeRange MUST be suppressed to prevent re-identification!
+    const cohort: ShowcaseReferenceRecord[] = [];
+    for (let i = 1; i <= 5; i++) {
+      cohort.push(
+        makeSyntheticConfidentialRecord({
+          id: `ref_wl_${i}`,
+          companyName: `Synth WL ${i}`,
+          publicCustomerUrl: `https://portal.synth-wl-${i}.example`,
+          publicationMode: 'ANONYMOUS',
+          integrationType: 'FULL_WHITE_LABEL',
+          anonymousRegion: 'Central Europe',
+          verifiedUserSizeRange: '100_249',
+          allowSizeRangeDisplay: true,
+        })
+      );
+    }
+    const uniqueApiInCe = makeSyntheticConfidentialRecord({
+      id: 'ref_api_unique',
+      companyName: 'Synth Unique API',
+      publicCustomerUrl: 'https://api.synth-unique.example',
+      publicationMode: 'ANONYMOUS',
+      integrationType: 'API_ONLY',
+      anonymousRegion: 'Central Europe',
+      verifiedUserSizeRange: '250_499',
+      allowSizeRangeDisplay: true,
+    });
+    cohort.push(uniqueApiInCe);
+
+    const { allowedRegions, allowedRegionTypeCombos, allowedTypeCohorts } =
+      computePrivacySafeStats(cohort, DEFAULT_PRIVACY_SETTINGS);
+
+    const safeWl = toPublicAnonymousImplementation(
+      cohort[0],
+      allowedRegions,
+      allowedRegionTypeCombos,
+      allowedTypeCohorts
+    );
+    expect(safeWl?.broadRegion).toBe('Central Europe');
+    expect(safeWl?.userSizeRange).toBe('100_249');
+
+    const safeUniqueApi = toPublicAnonymousImplementation(
+      uniqueApiInCe,
+      allowedRegions,
+      allowedRegionTypeCombos,
+      allowedTypeCohorts
+    );
+    // Geography + size range suppressed because Central Europe + API_ONLY cohort < 5!
+    expect(safeUniqueApi?.broadRegion).toBeNull();
+    expect(safeUniqueApi?.userSizeRange).toBeNull();
+  });
 });
 
 describe('Phase 21 & 26 — Store Revocation (MAKE PRIVATE IMMEDIATELY), Audit Trail & Opt-In', () => {
@@ -398,10 +465,21 @@ describe('Phase 24 & 27 — 12-Locale SEO Parity & Illustrative Architecture Tem
       expect(Object.keys(locJson.Showcase).sort()).toEqual(enKeys);
       expect(locJson.Showcase.metaTitle.length).toBeGreaterThan(20);
       expect(locJson.Showcase.metaDescription.length).toBeGreaterThan(loc === 'zh' ? 35 : 60);
+      expect(locJson.Showcase.brandPositioningLine.length).toBeGreaterThan(10);
+      expect(locJson.Showcase.sizeRange_1_49.length).toBeGreaterThan(3);
+      expect(locJson.Showcase.sizeRange_5000_plus.length).toBeGreaterThan(3);
+      const serialized = JSON.stringify(locJson.Showcase).toLowerCase();
+      expect(serialized).not.toContain('poaching');
+      expect(serialized).not.toContain('abwerbung');
       if (loc !== 'en') {
         expect(locJson.Showcase.metaTitle).not.toBe(enJson.Showcase.metaTitle);
         expect(locJson.Showcase.heroTitle).not.toBe(enJson.Showcase.heroTitle);
       }
     }
+    expect(enJson.Showcase.privacyNoticeTitle).toBe('Confidentiality by Design');
+    const deJson = JSON.parse(
+      await fs.readFile(path.join(process.cwd(), 'messages', 'de.json'), 'utf-8')
+    );
+    expect(deJson.Showcase.privacyNoticeTitle).toBe('Vertraulichkeit als Standard');
   });
 });

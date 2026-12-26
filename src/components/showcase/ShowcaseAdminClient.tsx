@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import {
   ANONYMOUS_BUSINESS_CATEGORIES,
+  ANONYMOUS_USER_SIZE_RANGES,
   BROAD_REGIONS,
   DOMAIN_STATUSES,
   GENERIC_PREVIEW_ASSETS,
@@ -34,6 +35,7 @@ import {
   VERIFIED_PUBLIC_FEATURES,
   type AdminShowcaseSummary,
   type AnonymousBusinessCategory,
+  type AnonymousUserSizeRange,
   type BroadRegion,
   type DomainStatus,
   type GenericPreviewAsset,
@@ -88,6 +90,17 @@ const CATEGORY_LABELS: Record<AnonymousBusinessCategory, string> = {
   automotive_software_platform: 'Automotive Software Platform',
 };
 
+const SIZE_RANGE_LABELS: Record<AnonymousUserSizeRange, string> = {
+  '1_49': '1–49 users',
+  '50_99': '50–99 users',
+  '100_249': '100–249 users',
+  '250_499': '250–499 users',
+  '500_999': '500–999 users',
+  '1000_2499': '1,000–2,499 users',
+  '2500_4999': '2,500–4,999 users',
+  '5000_plus': '5,000+ users',
+};
+
 type AdminFilter =
   | 'ALL'
   | 'PRIVATE'
@@ -128,6 +141,8 @@ const EMPTY_DRAFT = {
   allowCategoryDisplay: true,
   allowFeaturesDisplay: true,
   allowRegionDisplay: true,
+  verifiedUserSizeRange: '' as '' | AnonymousUserSizeRange,
+  allowSizeRangeDisplay: false,
   includeInAggregateStats: true,
 
   isPublished: false,
@@ -371,6 +386,8 @@ export function ShowcaseAdminClient({
       allowCategoryDisplay: rec.allowCategoryDisplay,
       allowFeaturesDisplay: rec.allowFeaturesDisplay,
       allowRegionDisplay: rec.allowRegionDisplay,
+      verifiedUserSizeRange: rec.verifiedUserSizeRange || '',
+      allowSizeRangeDisplay: rec.allowSizeRangeDisplay,
       includeInAggregateStats: rec.includeInAggregateStats,
 
       isPublished: rec.isPublished,
@@ -465,6 +482,8 @@ export function ShowcaseAdminClient({
       allowCategoryDisplay: draft.allowCategoryDisplay,
       allowFeaturesDisplay: draft.allowFeaturesDisplay,
       allowRegionDisplay: draft.allowRegionDisplay,
+      verifiedUserSizeRange: draft.verifiedUserSizeRange || null,
+      allowSizeRangeDisplay: draft.allowSizeRangeDisplay,
       includeInAggregateStats: draft.includeInAggregateStats,
 
       isPublished: draft.publicationMode === 'PRIVATE' ? false : draft.isPublished,
@@ -1127,6 +1146,9 @@ export function ShowcaseAdminClient({
                       {draft.allowRegionDisplay && draft.anonymousRegion
                         ? ` · ${draft.anonymousRegion}`
                         : ''}
+                      {draft.allowSizeRangeDisplay && draft.verifiedUserSizeRange
+                        ? ` · ${SIZE_RANGE_LABELS[draft.verifiedUserSizeRange]}`
+                        : ''}
                     </p>
                     <p className="text-zinc-400">
                       {draft.anonymousDescription || '(Uses generic localized description)'}
@@ -1229,8 +1251,8 @@ export function ShowcaseAdminClient({
                 </div>
               </div>
 
-              {/* Generic Preview & Anonymous Copy */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Generic Preview, Size Bracket & Domain Status */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-zinc-400 mb-1">
                     Generic Anonymous Preview Asset (TunerPortal-Owned)
@@ -1248,6 +1270,28 @@ export function ShowcaseAdminClient({
                     {GENERIC_PREVIEW_ASSETS.map((asset) => (
                       <option key={asset} value={asset}>
                         {asset}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-zinc-400 mb-1">
+                    Anonymized User Size Range (Verified Only)
+                  </label>
+                  <select
+                    value={draft.verifiedUserSizeRange}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        verifiedUserSizeRange: e.target.value as '' | AnonymousUserSizeRange,
+                      })
+                    }
+                    className="w-full rounded-lg bg-black/50 border border-white/15 px-3 py-2 text-white"
+                  >
+                    <option value="">Hidden / Not set</option>
+                    {ANONYMOUS_USER_SIZE_RANGES.map((rng) => (
+                      <option key={rng} value={rng}>
+                        {SIZE_RANGE_LABELS[rng]}
                       </option>
                     ))}
                   </select>
@@ -1341,6 +1385,7 @@ export function ShowcaseAdminClient({
                     ['allowCategoryDisplay', 'Display approved integration category'],
                     ['allowFeaturesDisplay', 'Display approved technology features'],
                     ['allowRegionDisplay', 'Display broad geographic region'],
+                    ['allowSizeRangeDisplay', 'Display anonymized user size range'],
                     ['includeInAggregateStats', 'Include in approved aggregate statistics'],
                     ['isFeatured', 'Feature on homepage'],
                     ['isTestEnvironment', 'Flag as test environment (always blocked)'],

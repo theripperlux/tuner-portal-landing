@@ -65,6 +65,8 @@ export async function POST(req: NextRequest) {
       allowCategoryDisplay: data.allowCategoryDisplay,
       allowFeaturesDisplay: data.allowFeaturesDisplay,
       allowRegionDisplay: data.allowRegionDisplay,
+      verifiedUserSizeRange: data.verifiedUserSizeRange ?? null,
+      allowSizeRangeDisplay: data.allowSizeRangeDisplay,
       includeInAggregateStats: data.includeInAggregateStats,
       isPublished: data.isPublished,
       isFeatured: data.isFeatured,

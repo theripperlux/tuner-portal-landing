@@ -4,7 +4,7 @@
 
 The previous `/powered-by-tunerportal` showcase implementation could expose named independent customer portals, customer domains, and later relied on static fabricated system counts (`src/data/anonymizedSystems.ts`) and exact sub-threshold country pin counts (`GlobalNetworkMap.tsx`).
 
-To protect TunerPortal's B2B customers from competitor poaching and uphold strict white-label confidentiality, the showcase has been refactored into a **Privacy-First Architecture** guided by:
+To respect our partners' business relationships, brand identities, and competitive advantages, the showcase uses a **Confidentiality by Design** architecture guided by:
 
 > **YOUR BRAND. YOUR CUSTOMERS. YOUR AUTOMATION. YOUR PRIVACY.**
 

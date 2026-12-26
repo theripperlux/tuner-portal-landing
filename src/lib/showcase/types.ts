@@ -60,6 +60,23 @@ export const BROAD_REGIONS = [
 export type BroadRegion = (typeof BROAD_REGIONS)[number];
 
 /**
+ * Anonymized platform user size brackets.
+ * Exact individual customer user counts are NEVER exposed publicly.
+ */
+export const ANONYMOUS_USER_SIZE_RANGES = [
+  '1_49',
+  '50_99',
+  '100_249',
+  '250_499',
+  '500_999',
+  '1000_2499',
+  '2500_4999',
+  '5000_plus',
+] as const;
+
+export type AnonymousUserSizeRange = (typeof ANONYMOUS_USER_SIZE_RANGES)[number];
+
+/**
  * PHASE 7 — Generic non-identifying business categories for anonymous cards.
  */
 export const ANONYMOUS_BUSINESS_CATEGORIES = [
@@ -158,6 +175,8 @@ export interface ShowcaseReferenceRecord {
   allowCategoryDisplay: boolean;
   allowFeaturesDisplay: boolean;
   allowRegionDisplay: boolean;
+  verifiedUserSizeRange: AnonymousUserSizeRange | null;
+  allowSizeRangeDisplay: boolean;
   includeInAggregateStats: boolean;
 
   // PHASE 3, 5 & 21 — Strict named publication & company ownership controls
@@ -208,6 +227,8 @@ export interface PublicAnonymousImplementation {
   description: string;
   localizedDescriptions: LocalizedStringMap;
   approvedFeatures: VerifiedPublicFeature[];
+  /** Optional anonymized size bracket (never exact user count). Suppressed if cohort < threshold. */
+  userSizeRange: AnonymousUserSizeRange | null;
   previewImage: GenericPreviewAsset;
   ctaRoute: InternalShowcaseCtaRoute;
   isFeatured: boolean;

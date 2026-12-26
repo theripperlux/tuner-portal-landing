@@ -341,6 +341,10 @@ export default async function PoweredByTunerPortalPage() {
                   {t('heroSupportingHeadline')}
                 </p>
 
+                <p className="font-mono text-xs sm:text-sm font-semibold tracking-[0.06em] text-zinc-800 dark:text-zinc-200 border-s-2 border-red-600 ps-3.5">
+                  {t('brandPositioningLine')}
+                </p>
+
                 <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
                   {t('heroBody1')}
                 </p>

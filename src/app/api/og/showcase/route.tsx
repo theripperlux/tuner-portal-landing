@@ -3,34 +3,81 @@ import type { NextRequest } from 'next/server';
 
 export const runtime = 'nodejs';
 
-const LOCALE_COPY: Record<string, { badge: string; sub: string; pill1: string; pill2: string; pill3: string }> = {
+const LOCALE_COPY: Record<
+  string,
+  { badge: string; sub: string; pill1: string; pill2: string; pill3: string; footer: string }
+> = {
   en: {
-    badge: 'CONFIDENTIAL BY DEFAULT',
+    badge: 'CONFIDENTIALITY BY DESIGN',
     sub: 'White Label Portals. API Automation. Your Own Brand.',
     pill1: 'White Label Portals',
     pill2: 'API Automation',
-    pill3: 'Customer Privacy',
+    pill3: 'Confidentiality by Design',
+    footer: 'YOUR BRAND · YOUR CUSTOMERS · YOUR AUTOMATION · YOUR PRIVACY',
   },
   de: {
-    badge: 'VERTRAULICH PER STANDARD',
+    badge: 'VERTRAULICHKEIT ALS STANDARD',
     sub: 'White-Label-Portale. API-Automatisierung. Deine eigene Marke.',
     pill1: 'White-Label-Portale',
     pill2: 'API-Automatisierung',
-    pill3: 'Kundenschutz',
+    pill3: 'Vertraulichkeit',
+    footer: 'DEINE MARKE · DEINE KUNDEN · DEINE AUTOMATISIERUNG · DEINE PRIVATSPHAERE',
   },
   fr: {
-    badge: 'CONFIDENTIEL PAR DEFAUT',
+    badge: 'CONFIDENTIALITE PAR CONCEPTION',
     sub: 'Portails Marque Blanche. Automatisation API. Votre Marque.',
     pill1: 'Portails Marque Blanche',
     pill2: 'Automatisation API',
     pill3: 'Confidentialite',
+    footer: 'VOTRE MARQUE · VOS CLIENTS · VOTRE AUTOMATISATION · VOTRE CONFIDENTIALITE',
   },
   es: {
-    badge: 'CONFIDENCIAL POR DEFECTO',
+    badge: 'CONFIDENCIALIDAD POR DISENO',
     sub: 'Portales Marca Blanca. Automatizacion API. Tu Propia Marca.',
     pill1: 'Portales Marca Blanca',
     pill2: 'Automatizacion API',
-    pill3: 'Privacidad',
+    pill3: 'Confidencialidad',
+    footer: 'TU MARCA · TUS CLIENTES · TU AUTOMATIZACION · TU PRIVACIDAD',
+  },
+  it: {
+    badge: 'RISERVATEZZA PER PROGETTO',
+    sub: 'Portali White Label. Automazione API. Il Tuo Brand.',
+    pill1: 'Portali White Label',
+    pill2: 'Automazione API',
+    pill3: 'Riservatezza',
+    footer: 'IL TUO BRAND · I TUOI CLIENTI · LA TUA AUTOMAZIONE · LA TUA PRIVACY',
+  },
+  nl: {
+    badge: 'VERTROUWELIJKHEID ALS STANDAARD',
+    sub: 'White Label Portalen. API-Automatisering. Jouw Eigen Merk.',
+    pill1: 'White Label Portalen',
+    pill2: 'API-Automatisering',
+    pill3: 'Vertrouwelijkheid',
+    footer: 'JOUW MERK · JOUW KLANTEN · JOUW AUTOMATISERING · JOUW PRIVACY',
+  },
+  pt: {
+    badge: 'CONFIDENCIALIDADE POR DESIGN',
+    sub: 'Portais White Label. Automacao API. A Sua Propria Marca.',
+    pill1: 'Portais White Label',
+    pill2: 'Automacao API',
+    pill3: 'Confidencialidade',
+    footer: 'A SUA MARCA · OS SEUS CLIENTES · A SUA AUTOMACAO · A SUA PRIVACIDADE',
+  },
+  no: {
+    badge: 'KONFIDENSIALITET SOM STANDARD',
+    sub: 'White Label-portaler. API-automatisering. Din Egen Merkevare.',
+    pill1: 'White Label-portaler',
+    pill2: 'API-automatisering',
+    pill3: 'Konfidensialitet',
+    footer: 'DIN MERKEVARE · DINE KUNDER · DIN AUTOMATISERING · DITT PERSONVERN',
+  },
+  sv: {
+    badge: 'KONFIDENTIALITET SOM STANDARD',
+    sub: 'White Label-portaler. API-automatisering. Ditt Eget Varumarke.',
+    pill1: 'White Label-portaler',
+    pill2: 'API-automatisering',
+    pill3: 'Konfidentialitet',
+    footer: 'DITT VARUMARKE · DINA KUNDER · DIN AUTOMATISERING · DIN INTEGRITET',
   },
 };
 
@@ -225,7 +272,7 @@ export async function GET(req: NextRequest) {
               textAlign: 'center',
             }}
           >
-            YOUR BRAND · YOUR CUSTOMERS · YOUR PRIVACY
+            {copy.footer}
           </div>
         </div>
       </div>

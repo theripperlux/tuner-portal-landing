@@ -169,7 +169,32 @@ async function main() {
     errors.push(`Protected customer domains found in: ${leakedFiles.join(', ')}`);
   }
 
-  // 5. Verify public showcase API uses strict server-side allowlist projection
+  // 5. Verify no poaching / Abwerbung wording or hardcoded 71-portal statistics remain
+  const FORBIDDEN_MARKETING_PATTERNS = [
+    /poaching/i,
+    /abwerbung/i,
+    /TOTAL_ONLINE_PORTALS/,
+    /PORTAL_MAP_PINS/,
+    /PORTAL_COUNTRY_STATS/,
+  ];
+  const wordingHits = [];
+  for (const file of files) {
+    const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+    const content = await fs.readFile(file, 'utf-8');
+    if (FORBIDDEN_MARKETING_PATTERNS.some((re) => re.test(content))) {
+      wordingHits.push(rel);
+    }
+  }
+  checks.push({
+    name: 'Zero poaching wording or hardcoded map portal counts',
+    passed: wordingHits.length === 0,
+    detail: wordingHits.length === 0 ? 'clean' : `hits=${wordingHits.join(', ')}`,
+  });
+  if (wordingHits.length > 0) {
+    errors.push(`Forbidden legacy wording/hardcoded stats found in: ${wordingHits.join(', ')}`);
+  }
+
+  // 6. Verify public showcase API uses strict server-side allowlist projection
   const publicApiSrc = await fs.readFile(
     path.join(ROOT, 'src', 'app', 'api', 'showcase', 'route.ts'),
     'utf-8'

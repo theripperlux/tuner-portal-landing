@@ -402,6 +402,8 @@ export async function submitCustomerOptIn(input: {
     allowCategoryDisplay: true,
     allowFeaturesDisplay: true,
     allowRegionDisplay: true,
+    verifiedUserSizeRange: null,
+    allowSizeRangeDisplay: false,
     includeInAggregateStats: false,
     isPublished: false,
     isFeatured: false,
@@ -453,7 +455,8 @@ export interface PublicShowcasePayload {
  */
 export async function getPublicShowcaseData(): Promise<PublicShowcasePayload> {
   const [records, settings] = await Promise.all([listAdminReferences(), getPrivacySettings()]);
-  const { stats, allowedRegions } = computePrivacySafeStats(records, settings);
+  const { stats, allowedRegions, allowedRegionTypeCombos, allowedTypeCohorts } =
+    computePrivacySafeStats(records, settings);
 
   const anonymousImplementations: PublicAnonymousImplementation[] = [];
   const publicPartners: PublicPartnerReference[] = [];
@@ -462,7 +465,12 @@ export async function getPublicShowcaseData(): Promise<PublicShowcasePayload> {
 
   for (const raw of records) {
     if (raw.publicationMode === 'ANONYMOUS') {
-      const anon = toPublicAnonymousImplementation(raw, allowedRegions);
+      const anon = toPublicAnonymousImplementation(
+        raw,
+        allowedRegions,
+        allowedRegionTypeCombos,
+        allowedTypeCohorts
+      );
       if (anon) {
         anonymousImplementations.push(anon);
         if (!latestUpdatedAt || raw.updatedAt > latestUpdatedAt) latestUpdatedAt = raw.updatedAt;

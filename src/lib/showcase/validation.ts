@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { z } from 'zod';
 import {
   ANONYMOUS_BUSINESS_CATEGORIES,
+  ANONYMOUS_USER_SIZE_RANGES,
   APPROVAL_REVIEW_STATUSES,
   BROAD_REGIONS,
   DOMAIN_STATUSES,
@@ -12,6 +13,7 @@ import {
   VERIFIED_PUBLIC_FEATURES,
   type AdminShowcaseSummary,
   type AnonymousBusinessCategory,
+  type AnonymousUserSizeRange,
   type BroadRegion,
   type GenericPreviewAsset,
   type InternalShowcaseCtaRoute,
@@ -97,6 +99,26 @@ const COUNTRY_TO_BROAD_REGION: Record<string, BroadRegion> = {
 export function mapCountryToBroadRegion(countryCode: string | null | undefined): BroadRegion {
   if (!countryCode) return 'International';
   return COUNTRY_TO_BROAD_REGION[countryCode.trim().toUpperCase()] || 'International';
+}
+
+/**
+ * Converts an exact verified user count into an anonymized size bracket.
+ * Exact user counts must NEVER be stored in public DTOs or sent to browsers.
+ */
+export function mapExactUserCountToSizeRange(
+  exactCount: number | null | undefined
+): AnonymousUserSizeRange | null {
+  if (typeof exactCount !== 'number' || !Number.isFinite(exactCount) || exactCount < 1) {
+    return null;
+  }
+  if (exactCount <= 49) return '1_49';
+  if (exactCount <= 99) return '50_99';
+  if (exactCount <= 249) return '100_249';
+  if (exactCount <= 499) return '250_499';
+  if (exactCount <= 999) return '500_999';
+  if (exactCount <= 2499) return '1000_2499';
+  if (exactCount <= 4999) return '2500_4999';
+  return '5000_plus';
 }
 
 export function slugifyCompanyName(input: string): string {
@@ -326,7 +348,9 @@ export function isEligibleForAnyPublicDisplay(record: ShowcaseReferenceRecord): 
  */
 export function toPublicAnonymousImplementation(
   record: ShowcaseReferenceRecord,
-  allowedRegions?: ReadonlySet<BroadRegion>
+  allowedRegions?: ReadonlySet<BroadRegion>,
+  allowedRegionTypeCombos?: ReadonlySet<string>,
+  allowedTypeCohorts?: ReadonlySet<string>
 ): PublicAnonymousImplementation | null {
   if (!isEligibleForAnonymousDisplay(record)) return null;
 
@@ -334,10 +358,31 @@ export function toPublicAnonymousImplementation(
     ? record.anonymousRegion || mapCountryToBroadRegion(record.countryCode)
     : null;
 
-  // Enforce region aggregation safety: suppress region if below threshold
-  const safeRegion: BroadRegion | null =
+  const publicIntegrationType = record.allowCategoryDisplay
+    ? (record.integrationType as Exclude<PublicIntegrationType, 'INTERNAL_PROJECT'>)
+    : null;
+
+  // Enforce region AND region+technology combination suppression:
+  // If displaying both geography and integration type could narrow down an individual
+  // customer (< minAggregationThreshold in that combo), suppress the geographic region.
+  let safeRegion: BroadRegion | null =
     candidateRegion && (!allowedRegions || allowedRegions.has(candidateRegion))
       ? candidateRegion
+      : null;
+
+  if (safeRegion && publicIntegrationType && allowedRegionTypeCombos) {
+    const comboKey = `${safeRegion}|${publicIntegrationType}`;
+    if (!allowedRegionTypeCombos.has(comboKey)) {
+      safeRegion = null;
+    }
+  }
+
+  // Only expose anonymized size bracket if explicitly approved AND cohort meets threshold
+  const cohortSafeForSize =
+    !allowedTypeCohorts || allowedTypeCohorts.has(record.integrationType);
+  const safeUserSizeRange =
+    record.allowSizeRangeDisplay && record.verifiedUserSizeRange && cohortSafeForSize
+      ? record.verifiedUserSizeRange
       : null;
 
   const sanitizedLocalized: Record<string, string> = {};
@@ -352,13 +397,12 @@ export function toPublicAnonymousImplementation(
     publicId: buildOpaqueAnonymousId(record.id),
     publicationMode: 'ANONYMOUS',
     businessCategory: record.anonymousBusinessCategory || 'performance_tuning_company',
-    integrationType: record.allowCategoryDisplay
-      ? (record.integrationType as Exclude<PublicIntegrationType, 'INTERNAL_PROJECT'>)
-      : null,
+    integrationType: publicIntegrationType,
     broadRegion: safeRegion,
     description: sanitizeAnonymousText(record.anonymousDescription || '', record),
     localizedDescriptions: sanitizedLocalized,
     approvedFeatures: record.allowFeaturesDisplay ? [...record.enabledPublicFeatures] : [],
+    userSizeRange: safeUserSizeRange,
     previewImage: selectGenericPreviewForRecord(record),
     ctaRoute: selectInternalCtaRoute(record),
     isFeatured: Boolean(record.isFeatured),
@@ -465,7 +509,12 @@ export function formatRoundedThreshold(
 export function computePrivacySafeStats(
   records: ShowcaseReferenceRecord[],
   settings: ShowcasePrivacySettings = DEFAULT_PRIVACY_SETTINGS
-): { stats: PublicAggregateStats; allowedRegions: Set<BroadRegion> } {
+): {
+  stats: PublicAggregateStats;
+  allowedRegions: Set<BroadRegion>;
+  allowedRegionTypeCombos: Set<string>;
+  allowedTypeCohorts: Set<string>;
+} {
   const minThreshold = Math.max(5, settings.minAggregationThreshold || 5);
   const step = Math.max(1, settings.roundDownStep || 5);
 
@@ -474,6 +523,7 @@ export function computePrivacySafeStats(
   let apiCount = 0;
   let hybridCount = 0;
   const regionCounts = new Map<BroadRegion, number>();
+  const regionTypeCounts = new Map<string, number>();
 
   for (const r of records) {
     if (!r.includeInAggregateStats) continue;
@@ -496,6 +546,8 @@ export function computePrivacySafeStats(
     const region = r.anonymousRegion || mapCountryToBroadRegion(r.countryCode);
     if (region && region !== 'International') {
       regionCounts.set(region, (regionCounts.get(region) || 0) + 1);
+      const comboKey = `${region}|${r.integrationType}`;
+      regionTypeCounts.set(comboKey, (regionTypeCounts.get(comboKey) || 0) + 1);
     }
   }
 
@@ -507,6 +559,19 @@ export function computePrivacySafeStats(
       allowedRegions.add(region);
     }
   }
+
+  const allowedRegionTypeCombos = new Set<string>();
+  for (const [combo, count] of regionTypeCounts.entries()) {
+    if (count >= minThreshold) {
+      allowedRegionTypeCombos.add(combo);
+    }
+  }
+
+  const allowedTypeCohorts = new Set<string>();
+  if (whiteLabelCount >= minThreshold) allowedTypeCohorts.add('FULL_WHITE_LABEL');
+  if (apiCount >= minThreshold) allowedTypeCohorts.add('API_ONLY');
+  if (hybridCount >= minThreshold) allowedTypeCohorts.add('HYBRID');
+
   const publishedRegions = Array.from(allowedRegions);
 
   const activeIntegrationsLabel = settings.showActiveIntegrationsStat
@@ -545,6 +610,8 @@ export function computePrivacySafeStats(
       hasVisibleStats,
     },
     allowedRegions,
+    allowedRegionTypeCombos,
+    allowedTypeCohorts,
   };
 }
 
@@ -648,6 +715,8 @@ export function normalizeLegacyRecord(raw: Partial<ShowcaseReferenceRecord>): Sh
     allowCategoryDisplay: raw.allowCategoryDisplay ?? true,
     allowFeaturesDisplay: raw.allowFeaturesDisplay ?? true,
     allowRegionDisplay: raw.allowRegionDisplay ?? true,
+    verifiedUserSizeRange: raw.verifiedUserSizeRange ?? null,
+    allowSizeRangeDisplay: Boolean(raw.allowSizeRangeDisplay),
     includeInAggregateStats: raw.includeInAggregateStats ?? (!isInternal && !raw.isTestEnvironment),
 
     isPublished: Boolean(raw.isPublished),
@@ -739,6 +808,8 @@ export const adminCreateReferenceSchema = z.object({
   allowCategoryDisplay: z.boolean().default(true),
   allowFeaturesDisplay: z.boolean().default(true),
   allowRegionDisplay: z.boolean().default(true),
+  verifiedUserSizeRange: z.enum(ANONYMOUS_USER_SIZE_RANGES).nullable().optional(),
+  allowSizeRangeDisplay: z.boolean().default(false),
   includeInAggregateStats: z.boolean().default(true),
 
   isPublished: z.boolean().default(false),

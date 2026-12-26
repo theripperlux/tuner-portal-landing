@@ -14,9 +14,11 @@ import {
   Lock,
   ShieldCheck,
   Sparkles,
+  Users,
 } from 'lucide-react';
 import type {
   AnonymousBusinessCategory,
+  AnonymousUserSizeRange,
   InternalShowcaseCtaRoute,
   OwnProjectBadge,
   PublicAnonymousImplementation,
@@ -74,6 +76,17 @@ const OWN_BADGE_KEY: Record<OwnProjectBadge, string> = {
   OFFICIAL_DEMO: 'ownBadgeOfficialDemo',
   COMPANY_PROJECT: 'ownBadgeCompanyProject',
   LIVE_PLATFORM: 'ownBadgeLivePlatform',
+};
+
+const SIZE_RANGE_KEY: Record<AnonymousUserSizeRange, string> = {
+  '1_49': 'sizeRange_1_49',
+  '50_99': 'sizeRange_50_99',
+  '100_249': 'sizeRange_100_249',
+  '250_499': 'sizeRange_250_499',
+  '500_999': 'sizeRange_500_999',
+  '1000_2499': 'sizeRange_1000_2499',
+  '2500_4999': 'sizeRange_2500_4999',
+  '5000_plus': 'sizeRange_5000_plus',
 };
 
 function IntegrationBadge({
@@ -313,6 +326,13 @@ export function ShowcaseGalleryClient({
                     <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {desc}
                     </p>
+
+                    {item.userSizeRange && (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                        <Users className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                        <span>{t(SIZE_RANGE_KEY[item.userSizeRange])}</span>
+                      </div>
+                    )}
 
                     {item.approvedFeatures.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
