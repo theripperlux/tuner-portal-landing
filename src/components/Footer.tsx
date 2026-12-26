@@ -21,12 +21,20 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center">
               <Image
+                src="/logo-light.png"
+                alt="TunerPortal"
+                width={156}
+                height={34}
+                style={{ width: 'auto', height: '30px' }}
+                className="object-contain dark:hidden"
+              />
+              <Image
                 src="/logo.png"
                 alt="TunerPortal"
                 width={156}
                 height={34}
                 style={{ width: 'auto', height: '30px' }}
-                className="object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
+                className="hidden object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] dark:block"
               />
             </Link>
 

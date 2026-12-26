@@ -12,6 +12,8 @@ import { portalMetadata } from "@/features/portal/metadata";
 import { PortalApiError } from "@/features/portal/api";
 import { getUsage, type UsageMonth } from "@/features/portal/usage/api";
 import { UsageCard } from "@/features/portal/usage/usage-card";
+import { getAutoManagedEnabled } from "@/features/portal/auto-managed/api";
+import { AutoManagedCard } from "@/features/portal/auto-managed/dashboard-card";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/portal/dashboard">): Promise<Metadata> {
   const { locale } = await params;
@@ -27,8 +29,9 @@ export default async function PortalDashboardPage({ params }: PageProps<"/[local
   }
   const t = await getTranslations("Portal.app");
   let usage: UsageMonth[] | null = null;
+  let autoManaged: boolean | null = null;
   try {
-    usage = await getUsage();
+    [usage, autoManaged] = await Promise.all([getUsage(), getAutoManagedEnabled()]);
   } catch (err) {
     if (!(err instanceof PortalApiError)) throw err;
   }
@@ -36,6 +39,7 @@ export default async function PortalDashboardPage({ params }: PageProps<"/[local
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight">{t("welcome", { name: session.name })}</h1>
+      {autoManaged !== null && <AutoManagedCard enabled={autoManaged} />}
       <div className="grid gap-4 md:grid-cols-2">
         {session.companyName && (
           <Card className="p-6">

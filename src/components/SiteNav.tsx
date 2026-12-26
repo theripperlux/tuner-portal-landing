@@ -469,13 +469,23 @@ export function SiteNav() {
       >
         {/* Brand Logo (preserved) */}
         <Link href="/" className="flex items-center shrink-0 focus:outline-none">
+          {/* White "TUNER" for dark backgrounds, dark "TUNER" for light ones. */}
+          <Image
+            src="/logo-light.png"
+            alt="TunerPortal"
+            width={160}
+            height={36}
+            style={{ width: 'auto', height: '32px' }}
+            className="object-contain dark:hidden"
+            priority
+          />
           <Image
             src="/logo.png"
             alt="TunerPortal"
             width={160}
             height={36}
             style={{ width: 'auto', height: '32px' }}
-            className="object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+            className="hidden object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] dark:block"
             priority
           />
         </Link>

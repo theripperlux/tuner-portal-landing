@@ -1267,7 +1267,7 @@
     "stepCompany": "Ditt företag",
     "stepDomains": "Dina domäner",
     "stepCounter": "Steg {current} av {total}",
-    "domainIntro": "Din portal körs på dina egna adresser. Ange din webbplats domän så föreslår vi två — eller skriv valfri domän eller underdomän.",
+    "domainIntro": "Vill du ha portalen på egna adresser? Ange din webbplats domän så föreslår vi två — eller skriv valfri domän eller underdomän.",
     "domainOptional": "Ingen domän ännu? Lämna båda fälten tomma — när ditt konto har godkänts börjar du på tunerportal.com och kan lägga till egna domäner senare under Inställningar.",
     "domainLabel": "Din webbplats domän",
     "domainPlaceholder": "dittforetag.se",
@@ -1290,6 +1290,11 @@
     "aside2": "Du får dina inloggningsuppgifter — plus DNS-posterna om du valde egna domäner.",
     "aside3": "Vi hjälper dig att komma igång och svarar på alla frågor.",
     "asideContact": "Vill du hellre prata först?",
+    "servicesTitle": "Två sätt vi kan göra jobbet åt dig",
+    "servicesManagedTitle": "Auto-Managed:",
+    "servicesManagedBody": "vårt tuningteam slutför dina kunders filer under ditt varumärke. Kan slås på när som helst efter godkännande.",
+    "servicesApiTitle": "API:",
+    "servicesApiBody": "ingen portal behövs — lämna domänerna tomma och koppla din egen programvara till vårt automatiska lösningssystem.",
     "suggestionNote": "Bara förslag — ändra dem som du vill.",
     "domainGuideLink": "Steg-för-steg-guide för DNS"
   },
@@ -1413,6 +1418,7 @@
     "metaForgotTitle": "Återställ ditt lösenord",
     "metaDashboardTitle": "API-portal",
     "metaFileServicesTitle": "Filtjänster",
+    "metaAutoManagedTitle": "Auto-Managed",
     "metaApiKeysTitle": "API-nycklar",
     "metaBillingTitle": "Krediter",
     "metaBillingProfileTitle": "Faktureringsprofil",
@@ -1454,6 +1460,7 @@
       "nav": {
         "dashboard": "Översikt",
         "fileServices": "Filtjänster",
+        "autoManaged": "Auto-Managed",
         "apiKeys": "API-nycklar",
         "billing": "Krediter",
         "settings": "Inställningar",
@@ -1485,7 +1492,8 @@
           "title": "Välj dina mejl",
           "body": "Få ett mejl när vårt team skriver eller ändrar ett jobb."
         }
-      }
+      },
+      "balance": "Saldo"
     },
     "fileServices": {
       "title": "Filtjänster",
@@ -1649,6 +1657,7 @@
     "billing": {
       "title": "Krediter",
       "lead": "Varje färdigt skarpt jobb debiteras i krediter. Köp krediter här; testjobb debiteras aldrig.",
+      "calculatorLink": "Hur många krediter behöver ett jobb? Öppna priskalkylatorn →",
       "loadError": "Det här kunde inte laddas. Försök igen om en stund.",
       "balance": "Ditt saldo",
       "creditsAmount": "{amount} krediter",
@@ -1957,6 +1966,161 @@
       "hours": "{count} h",
       "days": "{count} dagar",
       "note": "Jobb med testnyckel räknas inte. Månader i UTC; jobb räknas i den månad de skickades in."
+    },
+    "autoManaged": {
+      "title": "Auto-Managed — vårt tuningteam gör jobbet",
+      "lead": "Skicka dina jobb till oss så slutför vårt tuningteam dem: automatiskt med vårt lösningssystem där det går, annars av en av våra tekniker. Du betalar bara för färdiga jobb, med dina krediter.",
+      "loadError": "Priserna kunde inte laddas just nu. Försök igen om en stund.",
+      "credits": "{amount} krediter",
+      "chargedNote": "Krediter dras först när ett jobb är klart. Jobb som skickas med en testnyckel debiteras aldrig.",
+      "how": {
+        "title": "Så fungerar det",
+        "sendTitle": "Din applikation skickar jobbet",
+        "sendBody": "Via API:t, som vanligt. Med Auto-Managed på går varje nytt jobb direkt till vårt tuningteam. Du kan också vidarebefordra ett enskilt jobb senare.",
+        "tuneTitle": "Vårt team slutför det",
+        "tuneBody": "De flesta filer blir klara på sekunder tack vare vårt automatiska lösningssystem; resten gör en tekniker. Frågor går via jobbets chatt.",
+        "resultTitle": "Du får resultatet",
+        "resultBody": "En webhook meddelar din applikation när jobbet är klart och var filen kan laddas ner. Först då dras krediterna.",
+        "controlTitle": "Du har kontrollen",
+        "controlBody": "Stäng av Auto-Managed för att slutföra jobb med ditt eget team, eller välj per jobb med \"managed\": true eller false i API:t."
+      },
+      "prices": {
+        "title": "Vad ett färdigt jobb kostar",
+        "lead": "Ditt kontos priser i krediter. Med Auto-Managed debiteras varje lösningskategori i ett jobb en gång — två lösningar i samma kategori kostar lika mycket som en.",
+        "creditValue": "1 kredit = {price}",
+        "managedTitle": "Med Auto-Managed (vårt team)",
+        "category": "Lösningskategori",
+        "noPrices": "Inga Auto-Managed-priser är satta för ditt konto ännu — fråga oss under Support.",
+        "dtcOnly": "Ett jobb med bara DTC-borttagning kostar {credits} med Auto-Managed, plus DTC-tjänsten nedan.",
+        "ownTitle": "Utan Auto-Managed (ditt team)",
+        "ownBody": "{credits} per jobb, oavsett innehåll — ditt team slutför det med egna skript eller lösningar du köper av oss.",
+        "servicesTitle": "Extratjänster (i båda fallen)",
+        "dtcService": "DTC-borttagning med vår DTC-tjänst: {credits} per jobb",
+        "cvnService": "CVN-korrigering med vår CVN-tjänst: {credits} per jobb",
+        "servicesNote": "Läggs bara till när ett jobb använder tjänsten.",
+        "dtcServiceName": "DTC-tjänst",
+        "cvnServiceName": "CVN-tjänst",
+        "bundlesTitle": "Paketerbjudanden",
+        "bundlesLead": "När ett jobb innehåller alla delar i ett erbjudande debiteras de till erbjudandets pris.",
+        "bundleItem": "{name}: {credits}"
+      },
+      "calc": {
+        "title": "Priskalkylator",
+        "lead": "Välj vad ett jobb innehåller och jämför båda sätten.",
+        "vehicle": "Fordonstyp",
+        "jobType": "Jobbet innehåller",
+        "jobSolutions": "Tuninglösningar",
+        "jobDtcOnly": "Bara DTC-borttagning",
+        "categories": "Lösningskategorier",
+        "withDtc": "Ta också bort DTC-koder",
+        "withCvn": "CVN-korrigering",
+        "pickCategory": "Välj minst en lösningskategori för att se ett pris.",
+        "resultManaged": "Med Auto-Managed (vårt team)",
+        "resultOwn": "Utan Auto-Managed (ditt team)",
+        "workFee": "Tuningarbete",
+        "workFeeOwn": "Jobbavgift",
+        "dealSaving": "Paketerbjudandet sparar {amount}",
+        "dtcFee": "DTC-tjänst",
+        "cvnFee": "CVN-tjänst",
+        "total": "Totalt per jobb",
+        "approx": "≈ {money}"
+      },
+      "categories": {
+        "TUNING": "Tuning",
+        "DEACTIVATION": "Avaktivering",
+        "MISCLE": "Övrigt",
+        "DTC": "Bara DTC-borttagning"
+      },
+      "vehicles": {
+        "CAR": "Bil",
+        "MOTORCYCLE": "Motorcykel",
+        "TRUCK-BUS": "Lastbil och buss",
+        "AGRICULTURE": "Jordbruk",
+        "CONSTRUCTION": "Anläggningsmaskiner"
+      },
+      "card": {
+        "title": "Auto-Managed",
+        "on": "På",
+        "off": "Av",
+        "bodyOn": "Nya jobb går till vårt tuningteam, som slutför dem åt dig. Se priserna och hur det fungerar.",
+        "bodyOff": "Ditt team slutför nya jobb. Slå på Auto-Managed så gör vårt tuningteam jobbet åt dig.",
+        "action": "Priser och hur det fungerar"
+      }
+    },
+    "devices": {
+      "title": "Slave-verktyg, DTC- och CVN-konton",
+      "lead": "Koppla dina egna verktygskonton. Filer som lästs med ett slave-verktyg (KESS3, AutoTuner, AutoFlasher, Flex, bFlash) avkodas och kodas med ditt konto. Ditt eget DTC-/CVN-konto används före vårt, utan serviceavgift. Sparade värden visas aldrig igen — ange ett nytt värde för att ersätta ett.",
+      "notConnected": "Inte kopplat",
+      "active": "Kopplat · på",
+      "inactive": "Kopplat · av",
+      "activeLabel": "Använd det här kontot",
+      "savedPlaceholder": "Sparat — ange ett nytt värde för att ersätta",
+      "save": "Spara",
+      "update": "Spara nya värden",
+      "saved": "Sparat.",
+      "autoDecode": "Automatisk avkodning",
+      "autoDecodeOn": "På: filer från det här verktyget avkodas automatiskt, så att lösningar, DTC och vårt automatiska system kan köras. Kontot ovan måste vara kopplat och på.",
+      "autoDecodeOff": "Av: filer tas emot som de är, utan avkodning. Inga automatiska lösningar eller DTC — jobbet slutförs för hand.",
+      "blocked": "Jobb med filer från det här verktyget avvisas tills kontot är kopplat och på — eller stäng av automatisk avkodning.",
+      "vendors": {
+        "alienTech": {
+          "title": "Alientech (KESS3)",
+          "description": "Klient-ID, klienthemlighet och kund-ID från ditt Alientech-konto."
+        },
+        "autoTuner": {
+          "title": "AutoTuner",
+          "description": "API-nyckel och tuner-ID från AutoTuner."
+        },
+        "autoFlasher": {
+          "title": "AutoFlasher",
+          "description": "API-nyckel från AutoFlasher."
+        },
+        "flexSlave": {
+          "title": "Magic Motorsport Flex",
+          "description": "API-nyckel för ditt Flex-slave-konto."
+        },
+        "bFlash": {
+          "title": "bFlash",
+          "description": "API-nyckel och token från bFlash."
+        },
+        "dtc": {
+          "title": "Ditt DTC-konto",
+          "description": "Valfritt. Utan det använder vi vår DTC-tjänst och lägger till dess avgift."
+        },
+        "cvn": {
+          "title": "Ditt CVN-konto",
+          "description": "Valfritt. Utan det använder vi vår CVN-tjänst och lägger till dess avgift."
+        }
+      },
+      "fields": {
+        "clientId": "Klient-ID",
+        "clientSecret": "Klienthemlighet",
+        "customerId": "Kund-ID",
+        "apiKey": "API-nyckel",
+        "tunerId": "Tuner-ID",
+        "apiToken": "API-token"
+      }
+    }
+  },
+  "HomeServices": {
+    "eyebrow": "Valfria tillägg",
+    "title": "Låt vårt team tunea dina filer — eller koppla in din egen programvara",
+    "lead": "Två valfria sätt att använda vårt automatiska lösningssystem och vårt tuningteam — du kan alltid sköta allt själv.",
+    "managed": {
+      "title": "Vårt tuningteam gör jobbet",
+      "body": "Slå på Auto-Managed så går varje fil dina kunder laddar upp till vårt tuningteam. De flesta blir klara på sekunder tack vare vårt automatiska lösningssystem; resten tar en erfaren tekniker.",
+      "p1": "Levereras under ditt varumärke — dina kunder ser bara ditt företag",
+      "p2": "Du sätter dina egna priser; vi debiterar dig per färdig fil, med dina krediter",
+      "p4": "Slå på eller av när du vill — eller lämna bara över enstaka filer",
+      "cta": "Se priser och hur det fungerar"
+    },
+    "api": {
+      "title": "Koppla din programvara till vårt automatiska lösningssystem",
+      "body": "Skicka ECU-filer från din egen butik, app eller arbetsflöde via vårt REST-API och få tillbaka det tunade resultatet automatiskt — utan portal eller domän.",
+      "p1": "ECU-identifiering, tuninglösningar, DTC-borttagning — samma motor som i våra portaler",
+      "p2": "Resultat via webhook och nedladdningslänk, med chatt för frågor",
+      "p3": "Gratis testnycklar för att bygga integrationen innan du går live",
+      "cta": "Få API-åtkomst"
     }
   }
 }

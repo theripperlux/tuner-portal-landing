@@ -6,12 +6,13 @@ import { Card } from "@/features/app-ui/card";
 import { PortalApiError } from "@/features/portal/api";
 import { getPortalSession } from "@/features/portal/auth/session";
 import { portalMetadata } from "@/features/portal/metadata";
-import { getForwardingDefault, getLowCreditThreshold, getNotificationOptions } from "@/features/portal/settings/api";
-import { ForwardingForm } from "@/features/portal/settings/forwarding-form";
+import { getLowCreditThreshold, getNotificationOptions } from "@/features/portal/settings/api";
 import { LowCreditForm } from "@/features/portal/settings/low-credit-form";
 import { NotificationsForm } from "@/features/portal/settings/notifications-form";
 import { PasswordForm } from "@/features/portal/settings/password-form";
 import { DomainsForm } from "@/features/portal/settings/domains-form";
+import { getDeviceStatuses } from "@/features/portal/devices/api";
+import { DeviceCredentials } from "@/features/portal/devices/device-credentials";
 import type { NotificationOption } from "@/features/portal/settings/types";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/portal/settings">): Promise<Metadata> {
@@ -26,13 +27,13 @@ export default async function PortalSettingsPage({ params }: PageProps<"/[locale
   const session = await getPortalSession();
 
   let options: NotificationOption[] | null = null;
-  let forwarding: boolean | null = null;
   let lowCredit: number | null = null;
+  let devices: Awaited<ReturnType<typeof getDeviceStatuses>> | null = null;
   try {
-    [options, forwarding, lowCredit] = await Promise.all([
+    [options, lowCredit, devices] = await Promise.all([
       getNotificationOptions(),
-      getForwardingDefault(),
       getLowCreditThreshold(),
+      getDeviceStatuses(),
     ]);
   } catch (err) {
     if (!(err instanceof PortalApiError)) throw err;
@@ -51,8 +52,8 @@ export default async function PortalSettingsPage({ params }: PageProps<"/[locale
           {t("loadError")}
         </Card>
       )}
-      {forwarding !== null && <ForwardingForm initial={forwarding} />}
       {lowCredit !== null && <LowCreditForm initial={lowCredit} />}
+      {devices && <DeviceCredentials initial={devices} />}
       <DomainsForm />
       <PasswordForm />
     </div>

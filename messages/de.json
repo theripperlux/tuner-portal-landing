@@ -1267,7 +1267,7 @@
     "stepCompany": "Ihr Unternehmen",
     "stepDomains": "Ihre Domains",
     "stepCounter": "Schritt {current} von {total}",
-    "domainIntro": "Ihr Portal läuft unter Ihren eigenen Adressen. Geben Sie Ihre Website-Domain ein und wir schlagen zwei vor — oder tragen Sie jede Domain oder Subdomain ein, die Sie möchten.",
+    "domainIntro": "Möchten Sie Ihr Portal unter eigenen Adressen? Geben Sie Ihre Website-Domain ein und wir schlagen Ihnen zwei vor — oder tragen Sie eine beliebige Domain oder Subdomain ein.",
     "domainOptional": "Noch keine Domain? Lassen Sie beide Felder leer — nach der Freigabe Ihres Kontos starten Sie auf tunerportal.com und können Ihre eigenen Domains später in den Einstellungen hinzufügen.",
     "domainLabel": "Ihre Website-Domain",
     "domainPlaceholder": "ihrefirma.de",
@@ -1290,6 +1290,11 @@
     "aside2": "Sie erhalten Ihre Zugangsdaten — und die DNS-Einträge, falls Sie eigene Domains gewählt haben.",
     "aside3": "Wir helfen Ihnen beim Start und beantworten alle Fragen.",
     "asideContact": "Lieber erst sprechen?",
+    "servicesTitle": "Zwei Wege, wie wir die Arbeit für Sie erledigen",
+    "servicesManagedTitle": "Auto-Managed:",
+    "servicesManagedBody": "unser Tuning-Team stellt die Dateien Ihrer Kunden unter Ihrer Marke fertig. Nach der Freigabe jederzeit einschaltbar.",
+    "servicesApiTitle": "API:",
+    "servicesApiBody": "kein Portal nötig — lassen Sie die Domains leer und binden Sie Ihre eigene Software an unser automatisches Lösungssystem an.",
     "suggestionNote": "Nur Vorschläge — ändern Sie sie nach Belieben.",
     "domainGuideLink": "Schritt-für-Schritt-Anleitung für DNS"
   },
@@ -1413,6 +1418,7 @@
     "metaForgotTitle": "Passwort zurücksetzen",
     "metaDashboardTitle": "API-Portal",
     "metaFileServicesTitle": "File-Services",
+    "metaAutoManagedTitle": "Auto-Managed",
     "metaApiKeysTitle": "API-Schlüssel",
     "metaBillingTitle": "Credits",
     "metaBillingProfileTitle": "Rechnungsprofil",
@@ -1454,6 +1460,7 @@
       "nav": {
         "dashboard": "Übersicht",
         "fileServices": "File-Services",
+        "autoManaged": "Auto-Managed",
         "apiKeys": "API-Schlüssel",
         "billing": "Credits",
         "settings": "Einstellungen",
@@ -1485,7 +1492,8 @@
           "title": "E-Mails wählen",
           "body": "Erhalten Sie eine E-Mail, wenn unser Team schreibt oder einen Auftrag ändert."
         }
-      }
+      },
+      "balance": "Guthaben"
     },
     "fileServices": {
       "title": "File-Services",
@@ -1649,6 +1657,7 @@
     "billing": {
       "title": "Credits",
       "lead": "Jeder fertige Live-Auftrag wird in Credits abgerechnet. Kaufen Sie hier Credits; Testaufträge werden nie berechnet.",
+      "calculatorLink": "Wie viele Credits braucht ein Auftrag? Zum Preisrechner →",
       "loadError": "Das konnte nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.",
       "balance": "Ihr Guthaben",
       "creditsAmount": "{amount} Credits",
@@ -1957,6 +1966,161 @@
       "hours": "{count} Std.",
       "days": "{count} Tage",
       "note": "Aufträge mit Test-Schlüsseln werden nicht gezählt. Monate in UTC; Aufträge zählen im Monat ihrer Einreichung."
+    },
+    "autoManaged": {
+      "title": "Auto-Managed — unser Tuning-Team erledigt die Arbeit",
+      "lead": "Senden Sie uns Ihre Aufträge und unser Tuning-Team stellt sie fertig: wo möglich automatisch mit unserem Lösungssystem, sonst durch einen unserer Techniker. Sie zahlen nur für fertige Aufträge, aus Ihren Credits.",
+      "loadError": "Die Preise konnten gerade nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.",
+      "credits": "{amount} Credits",
+      "chargedNote": "Credits werden erst abgebucht, wenn ein Auftrag fertig ist. Aufträge mit einem Test-Schlüssel werden nie berechnet.",
+      "how": {
+        "title": "So funktioniert es",
+        "sendTitle": "Ihre Anwendung sendet den Auftrag",
+        "sendBody": "Wie gewohnt über die API. Mit Auto-Managed geht jeder neue Auftrag direkt an unser Tuning-Team. Sie können auch einen einzelnen Auftrag später weiterleiten.",
+        "tuneTitle": "Unser Team stellt ihn fertig",
+        "tuneBody": "Die meisten Dateien erledigt unser automatisches Lösungssystem in Sekunden; alles andere übernimmt ein Techniker. Fragen laufen über den Chat des Auftrags.",
+        "resultTitle": "Sie erhalten das Ergebnis",
+        "resultBody": "Ein Webhook meldet Ihrer Anwendung, wann der Auftrag fertig ist und wo die Datei heruntergeladen werden kann. Erst dann werden die Credits abgebucht.",
+        "controlTitle": "Sie behalten die Kontrolle",
+        "controlBody": "Schalten Sie Auto-Managed aus, um Aufträge mit Ihrem eigenen Team fertigzustellen, oder entscheiden Sie pro Auftrag mit \"managed\": true oder false in der API."
+      },
+      "prices": {
+        "title": "Was ein fertiger Auftrag kostet",
+        "lead": "Die Preise Ihres Kontos in Credits. Mit Auto-Managed wird jede Lösungskategorie eines Auftrags einmal berechnet — zwei Lösungen derselben Kategorie kosten so viel wie eine.",
+        "creditValue": "1 Credit = {price}",
+        "managedTitle": "Mit Auto-Managed (unser Team)",
+        "category": "Lösungskategorie",
+        "noPrices": "Für Ihr Konto sind noch keine Auto-Managed-Preise hinterlegt — fragen Sie uns unter Support.",
+        "dtcOnly": "Ein Auftrag nur mit DTC-Entfernung kostet mit Auto-Managed {credits}, zuzüglich des DTC-Service unten.",
+        "ownTitle": "Ohne Auto-Managed (Ihr Team)",
+        "ownBody": "{credits} pro Auftrag, egal was er enthält — Ihr Team stellt ihn mit eigenen Skripten oder bei uns gekauften Lösungen fertig.",
+        "servicesTitle": "Zusatzleistungen (in beiden Fällen)",
+        "dtcService": "DTC-Entfernung mit unserem DTC-Service: {credits} pro Auftrag",
+        "cvnService": "CVN-Korrektur mit unserem CVN-Service: {credits} pro Auftrag",
+        "servicesNote": "Wird nur berechnet, wenn ein Auftrag den Service nutzt.",
+        "dtcServiceName": "DTC-Service",
+        "cvnServiceName": "CVN-Service",
+        "bundlesTitle": "Paketangebote",
+        "bundlesLead": "Enthält ein Auftrag alle Positionen eines Angebots, werden diese zum Angebotspreis berechnet.",
+        "bundleItem": "{name}: {credits}"
+      },
+      "calc": {
+        "title": "Preisrechner",
+        "lead": "Wählen Sie, was ein Auftrag enthält, und vergleichen Sie beide Wege.",
+        "vehicle": "Fahrzeugtyp",
+        "jobType": "Der Auftrag enthält",
+        "jobSolutions": "Tuning-Lösungen",
+        "jobDtcOnly": "Nur DTC-Entfernung",
+        "categories": "Lösungskategorien",
+        "withDtc": "Zusätzlich DTC-Codes entfernen",
+        "withCvn": "CVN-Korrektur",
+        "pickCategory": "Wählen Sie mindestens eine Lösungskategorie, um einen Preis zu sehen.",
+        "resultManaged": "Mit Auto-Managed (unser Team)",
+        "resultOwn": "Ohne Auto-Managed (Ihr Team)",
+        "workFee": "Tuning-Arbeit",
+        "workFeeOwn": "Auftragsgebühr",
+        "dealSaving": "Paketangebot spart {amount}",
+        "dtcFee": "DTC-Service",
+        "cvnFee": "CVN-Service",
+        "total": "Gesamt pro Auftrag",
+        "approx": "≈ {money}"
+      },
+      "categories": {
+        "TUNING": "Tuning",
+        "DEACTIVATION": "Deaktivierung",
+        "MISCLE": "Sonstiges",
+        "DTC": "Nur DTC-Entfernung"
+      },
+      "vehicles": {
+        "CAR": "Pkw",
+        "MOTORCYCLE": "Motorrad",
+        "TRUCK-BUS": "Lkw & Bus",
+        "AGRICULTURE": "Landwirtschaft",
+        "CONSTRUCTION": "Baumaschinen"
+      },
+      "card": {
+        "title": "Auto-Managed",
+        "on": "An",
+        "off": "Aus",
+        "bodyOn": "Neue Aufträge gehen an unser Tuning-Team, das sie für Sie fertigstellt. Sehen Sie die Preise und wie es funktioniert.",
+        "bodyOff": "Ihr Team stellt neue Aufträge fertig. Schalten Sie Auto-Managed ein und unser Tuning-Team erledigt die Arbeit für Sie.",
+        "action": "Preise & Funktionsweise"
+      }
+    },
+    "devices": {
+      "title": "Slave-Tools, DTC- und CVN-Konten",
+      "lead": "Verbinden Sie Ihre eigenen Tool-Konten. Mit einem Slave-Tool gelesene Dateien (KESS3, AutoTuner, AutoFlasher, Flex, bFlash) werden mit Ihrem Konto dekodiert und kodiert. Ihr eigenes DTC-/CVN-Konto wird vor unserem genutzt, ohne Servicegebühr. Gespeicherte Werte werden nie wieder angezeigt — geben Sie einen neuen Wert ein, um ihn zu ersetzen.",
+      "notConnected": "Nicht verbunden",
+      "active": "Verbunden · an",
+      "inactive": "Verbunden · aus",
+      "activeLabel": "Dieses Konto nutzen",
+      "savedPlaceholder": "Gespeichert — neuen Wert eingeben zum Ersetzen",
+      "save": "Speichern",
+      "update": "Neue Werte speichern",
+      "saved": "Gespeichert.",
+      "autoDecode": "Automatisch dekodieren",
+      "autoDecodeOn": "An: Dateien dieses Tools werden automatisch dekodiert, damit Lösungen, DTC und unser automatisches System laufen können. Dafür muss das Konto oben verbunden und eingeschaltet sein.",
+      "autoDecodeOff": "Aus: Dateien werden ohne Dekodierung angenommen. Keine automatischen Lösungen und kein DTC — der Auftrag wird von Hand fertiggestellt.",
+      "blocked": "Aufträge mit Dateien dieses Tools werden abgelehnt, bis das Konto verbunden und eingeschaltet ist — oder schalten Sie das automatische Dekodieren aus.",
+      "vendors": {
+        "alienTech": {
+          "title": "Alientech (KESS3)",
+          "description": "Client-ID, Client-Secret und Kunden-ID aus Ihrem Alientech-Konto."
+        },
+        "autoTuner": {
+          "title": "AutoTuner",
+          "description": "API-Schlüssel und Tuner-ID von AutoTuner."
+        },
+        "autoFlasher": {
+          "title": "AutoFlasher",
+          "description": "API-Schlüssel von AutoFlasher."
+        },
+        "flexSlave": {
+          "title": "Magic Motorsport Flex",
+          "description": "API-Schlüssel Ihres Flex-Slave-Kontos."
+        },
+        "bFlash": {
+          "title": "bFlash",
+          "description": "API-Schlüssel und Token von bFlash."
+        },
+        "dtc": {
+          "title": "Ihr DTC-Konto",
+          "description": "Optional. Ohne es nutzen wir unseren DTC-Service und berechnen dessen Gebühr."
+        },
+        "cvn": {
+          "title": "Ihr CVN-Konto",
+          "description": "Optional. Ohne es nutzen wir unseren CVN-Service und berechnen dessen Gebühr."
+        }
+      },
+      "fields": {
+        "clientId": "Client-ID",
+        "clientSecret": "Client-Secret",
+        "customerId": "Kunden-ID",
+        "apiKey": "API-Schlüssel",
+        "tunerId": "Tuner-ID",
+        "apiToken": "API-Token"
+      }
+    }
+  },
+  "HomeServices": {
+    "eyebrow": "Optionale Extras",
+    "title": "Lassen Sie unser Team Ihre Dateien tunen — oder binden Sie Ihre eigene Software an",
+    "lead": "Zwei optionale Wege, unser automatisches Lösungssystem und unser Tuning-Team zu nutzen — Sie können jederzeit alles selbst erledigen.",
+    "managed": {
+      "title": "Unser Tuning-Team erledigt die Arbeit",
+      "body": "Schalten Sie Auto-Managed ein und jede Datei, die Ihre Kunden hochladen, geht an unser Tuning-Team. Die meisten erledigt unser automatisches Lösungssystem in Sekunden, den Rest ein erfahrener Techniker.",
+      "p1": "Geliefert unter Ihrer Marke — Ihre Kunden sehen nur Ihr Unternehmen",
+      "p2": "Sie legen Ihre eigenen Preise fest; wir berechnen Ihnen pro fertiger Datei, aus Ihren Credits",
+      "p4": "Jederzeit ein- oder ausschaltbar — oder nur einzelne Dateien übergeben",
+      "cta": "Preise und Funktionsweise ansehen"
+    },
+    "api": {
+      "title": "Binden Sie Ihre Software an unser automatisches Lösungssystem an",
+      "body": "Senden Sie ECU-Dateien aus Ihrem eigenen Shop, Ihrer App oder Ihrem Workflow über unsere REST-API und erhalten Sie das getunte Ergebnis automatisch zurück — ohne Portal oder Domain.",
+      "p1": "ECU-Erkennung, Tuning-Lösungen, DTC-Entfernung — dieselbe Technik wie in unseren Portalen",
+      "p2": "Ergebnisse per Webhook und Download-Link, mit Chat für Rückfragen",
+      "p3": "Kostenlose Test-Schlüssel, um Ihre Integration vor dem Start aufzubauen",
+      "cta": "API-Zugang erhalten"
     }
   }
 }

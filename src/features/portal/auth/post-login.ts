@@ -1,7 +1,15 @@
 import { PORTAL_PATHS } from "./constants";
 
 // Signed-in sections (first segment after /portal). Extend with each new section.
-const APP_SECTIONS = new Set(["dashboard", "file-service", "api-keys", "billing", "settings", "support"]);
+const APP_SECTIONS = new Set([
+  "dashboard",
+  "file-service",
+  "auto-managed",
+  "api-keys",
+  "billing",
+  "settings",
+  "support",
+]);
 
 /**
  * Where to go after sign-in: only a known portal section (locale-free path),

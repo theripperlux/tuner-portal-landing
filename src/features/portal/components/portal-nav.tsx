@@ -1,6 +1,6 @@
 "use client";
 
-import { Coins, FileCog, KeyRound, LayoutDashboard, LifeBuoy, Settings } from "lucide-react";
+import { Coins, FileCog, KeyRound, LayoutDashboard, LifeBuoy, Settings, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/features/portal/navigation";
@@ -12,6 +12,7 @@ import { PORTAL_PATHS } from "../auth/constants";
 const ITEMS = [
   { href: PORTAL_PATHS.dashboard, key: "dashboard", icon: LayoutDashboard },
   { href: PORTAL_PATHS.fileServices, key: "fileServices", icon: FileCog },
+  { href: PORTAL_PATHS.autoManaged, key: "autoManaged", icon: Sparkles },
   { href: PORTAL_PATHS.billing, key: "billing", icon: Coins },
   { href: PORTAL_PATHS.apiKeys, key: "apiKeys", icon: KeyRound },
   { href: PORTAL_PATHS.support, key: "support", icon: LifeBuoy },

@@ -1267,7 +1267,7 @@
     "stepCompany": "Je bedrijf",
     "stepDomains": "Je domeinen",
     "stepCounter": "Stap {current} van {total}",
-    "domainIntro": "Je portaal draait op je eigen adressen. Vul het domein van je website in en we stellen er twee voor — of typ elk domein of subdomein dat je wilt.",
+    "domainIntro": "Wil je je portaal op je eigen adressen? Vul het domein van je website in en we stellen er twee voor — of typ elk domein of subdomein dat je wilt.",
     "domainOptional": "Nog geen domein? Laat beide velden leeg — zodra we je account hebben goedgekeurd, start je op tunerportal.com en kun je je eigen domeinen later toevoegen in Instellingen.",
     "domainLabel": "Domein van je website",
     "domainPlaceholder": "jouwbedrijf.nl",
@@ -1290,6 +1290,11 @@
     "aside2": "Je ontvangt je inloggegevens — plus de DNS-records als je eigen domeinen hebt gekozen.",
     "aside3": "We helpen je live te gaan en beantwoorden al je vragen.",
     "asideContact": "Liever eerst even praten?",
+    "servicesTitle": "Twee manieren waarop wij het werk voor je doen",
+    "servicesManagedTitle": "Auto-Managed:",
+    "servicesManagedBody": "ons tuningteam rondt de bestanden van je klanten af onder jouw merk. Na goedkeuring op elk moment aan te zetten.",
+    "servicesApiTitle": "API:",
+    "servicesApiBody": "geen portaal nodig — laat de domeinen leeg en koppel je eigen software aan ons automatische oplossingssysteem.",
     "suggestionNote": "Alleen suggesties — pas ze aan zoals je wilt.",
     "domainGuideLink": "Stapsgewijze DNS-handleiding"
   },
@@ -1413,6 +1418,7 @@
     "metaForgotTitle": "Wachtwoord opnieuw instellen",
     "metaDashboardTitle": "API-portaal",
     "metaFileServicesTitle": "Bestandsservices",
+    "metaAutoManagedTitle": "Auto-Managed",
     "metaApiKeysTitle": "API-sleutels",
     "metaBillingTitle": "Credits",
     "metaBillingProfileTitle": "Factuurprofiel",
@@ -1454,6 +1460,7 @@
       "nav": {
         "dashboard": "Dashboard",
         "fileServices": "Bestandsservices",
+        "autoManaged": "Auto-Managed",
         "apiKeys": "API-sleutels",
         "billing": "Credits",
         "settings": "Instellingen",
@@ -1485,7 +1492,8 @@
           "title": "Kies je e-mails",
           "body": "Ontvang een e-mail als ons team schrijft of een opdracht wijzigt."
         }
-      }
+      },
+      "balance": "Saldo"
     },
     "fileServices": {
       "title": "Bestandsservices",
@@ -1649,6 +1657,7 @@
     "billing": {
       "title": "Credits",
       "lead": "Elke afgeronde live opdracht wordt in credits gefactureerd. Koop hier credits; testopdrachten worden nooit gefactureerd.",
+      "calculatorLink": "Hoeveel credits kost een opdracht? Open de prijscalculator →",
       "loadError": "Dit kon niet worden geladen. Probeer het zo meteen opnieuw.",
       "balance": "Je saldo",
       "creditsAmount": "{amount} credits",
@@ -1957,6 +1966,161 @@
       "hours": "{count} u",
       "days": "{count} dagen",
       "note": "Opdrachten met een testsleutel tellen niet mee. Maanden in UTC; opdrachten tellen in de maand waarin ze zijn ingediend."
+    },
+    "autoManaged": {
+      "title": "Auto-Managed — ons tuningteam doet het werk",
+      "lead": "Stuur ons je opdrachten en ons tuningteam rondt ze af: automatisch met ons oplossingssysteem waar mogelijk, anders door een van onze technici. Je betaalt alleen voor afgeronde opdrachten, met je credits.",
+      "loadError": "De prijzen konden nu niet worden geladen. Probeer het zo opnieuw.",
+      "credits": "{amount} credits",
+      "chargedNote": "Credits worden pas afgeschreven als een opdracht klaar is. Opdrachten met een testsleutel worden nooit gerekend.",
+      "how": {
+        "title": "Zo werkt het",
+        "sendTitle": "Je applicatie stuurt de opdracht",
+        "sendBody": "Via de API, zoals altijd. Met Auto-Managed aan gaat elke nieuwe opdracht direct naar ons tuningteam. Je kunt ook later één opdracht doorsturen.",
+        "tuneTitle": "Ons team rondt hem af",
+        "tuneBody": "De meeste bestanden zijn in seconden klaar dankzij ons automatische oplossingssysteem; de rest doet een technicus. Vragen lopen via de chat van de opdracht.",
+        "resultTitle": "Je krijgt het resultaat",
+        "resultBody": "Een webhook laat je applicatie weten wanneer de opdracht klaar is en waar het bestand te downloaden is. Pas dan worden de credits afgeschreven.",
+        "controlTitle": "Jij houdt de regie",
+        "controlBody": "Zet Auto-Managed uit om opdrachten met je eigen team af te ronden, of kies per opdracht met \"managed\": true of false in de API."
+      },
+      "prices": {
+        "title": "Wat een afgeronde opdracht kost",
+        "lead": "De prijzen van je account in credits. Met Auto-Managed wordt elke oplossingscategorie in een opdracht één keer gerekend — twee oplossingen uit dezelfde categorie kosten evenveel als één.",
+        "creditValue": "1 credit = {price}",
+        "managedTitle": "Met Auto-Managed (ons team)",
+        "category": "Oplossingscategorie",
+        "noPrices": "Er zijn nog geen Auto-Managed-prijzen voor je account ingesteld — vraag het ons via Support.",
+        "dtcOnly": "Een opdracht met alleen DTC-verwijdering kost {credits} met Auto-Managed, plus de DTC-service hieronder.",
+        "ownTitle": "Zonder Auto-Managed (je eigen team)",
+        "ownBody": "{credits} per opdracht, wat er ook in zit — je team rondt hem af met je eigen scripts of met oplossingen die je bij ons koopt.",
+        "servicesTitle": "Extra services (in beide gevallen)",
+        "dtcService": "DTC-verwijdering met onze DTC-service: {credits} per opdracht",
+        "cvnService": "CVN-correctie met onze CVN-service: {credits} per opdracht",
+        "servicesNote": "Alleen gerekend als een opdracht de service gebruikt.",
+        "dtcServiceName": "DTC-service",
+        "cvnServiceName": "CVN-service",
+        "bundlesTitle": "Bundelaanbiedingen",
+        "bundlesLead": "Bevat een opdracht alle onderdelen van een aanbieding, dan worden die tegen de aanbiedingsprijs gerekend.",
+        "bundleItem": "{name}: {credits}"
+      },
+      "calc": {
+        "title": "Prijscalculator",
+        "lead": "Kies wat een opdracht bevat en vergelijk beide manieren.",
+        "vehicle": "Voertuigtype",
+        "jobType": "De opdracht bevat",
+        "jobSolutions": "Tuningoplossingen",
+        "jobDtcOnly": "Alleen DTC-verwijdering",
+        "categories": "Oplossingscategorieën",
+        "withDtc": "Ook DTC-codes verwijderen",
+        "withCvn": "CVN-correctie",
+        "pickCategory": "Kies minstens één oplossingscategorie om een prijs te zien.",
+        "resultManaged": "Met Auto-Managed (ons team)",
+        "resultOwn": "Zonder Auto-Managed (je eigen team)",
+        "workFee": "Tuningwerk",
+        "workFeeOwn": "Opdrachtkosten",
+        "dealSaving": "Bundelaanbieding bespaart {amount}",
+        "dtcFee": "DTC-service",
+        "cvnFee": "CVN-service",
+        "total": "Totaal per opdracht",
+        "approx": "≈ {money}"
+      },
+      "categories": {
+        "TUNING": "Tuning",
+        "DEACTIVATION": "Deactivering",
+        "MISCLE": "Overig",
+        "DTC": "Alleen DTC-verwijdering"
+      },
+      "vehicles": {
+        "CAR": "Auto",
+        "MOTORCYCLE": "Motor",
+        "TRUCK-BUS": "Vrachtwagen & bus",
+        "AGRICULTURE": "Landbouw",
+        "CONSTRUCTION": "Bouwmachines"
+      },
+      "card": {
+        "title": "Auto-Managed",
+        "on": "Aan",
+        "off": "Uit",
+        "bodyOn": "Nieuwe opdrachten gaan naar ons tuningteam, dat ze voor je afrondt. Bekijk de prijzen en hoe het werkt.",
+        "bodyOff": "Je eigen team rondt nieuwe opdrachten af. Zet Auto-Managed aan en ons tuningteam doet het werk voor je.",
+        "action": "Prijzen & hoe het werkt"
+      }
+    },
+    "devices": {
+      "title": "Slave-tools, DTC- en CVN-accounts",
+      "lead": "Koppel je eigen tool-accounts. Bestanden die met een slave-tool zijn gelezen (KESS3, AutoTuner, AutoFlasher, Flex, bFlash) worden met jouw account gedecodeerd en gecodeerd. Je eigen DTC-/CVN-account wordt vóór het onze gebruikt, zonder servicekosten. Opgeslagen waarden worden nooit meer getoond — vul een nieuwe waarde in om er een te vervangen.",
+      "notConnected": "Niet gekoppeld",
+      "active": "Gekoppeld · aan",
+      "inactive": "Gekoppeld · uit",
+      "activeLabel": "Dit account gebruiken",
+      "savedPlaceholder": "Opgeslagen — vul een nieuwe waarde in om te vervangen",
+      "save": "Opslaan",
+      "update": "Nieuwe waarden opslaan",
+      "saved": "Opgeslagen.",
+      "autoDecode": "Automatisch decoderen",
+      "autoDecodeOn": "Aan: bestanden van deze tool worden automatisch gedecodeerd, zodat oplossingen, DTC en ons automatische systeem kunnen draaien. Het account hierboven moet gekoppeld en aan zijn.",
+      "autoDecodeOff": "Uit: bestanden worden aangenomen zoals ze zijn, zonder decoderen. Geen automatische oplossingen of DTC — de opdracht wordt met de hand afgerond.",
+      "blocked": "Opdrachten met bestanden van deze tool worden geweigerd tot het account gekoppeld en aan is — of zet automatisch decoderen uit.",
+      "vendors": {
+        "alienTech": {
+          "title": "Alientech (KESS3)",
+          "description": "Client-ID, client-secret en klant-ID uit je Alientech-account."
+        },
+        "autoTuner": {
+          "title": "AutoTuner",
+          "description": "API-sleutel en tuner-ID van AutoTuner."
+        },
+        "autoFlasher": {
+          "title": "AutoFlasher",
+          "description": "API-sleutel van AutoFlasher."
+        },
+        "flexSlave": {
+          "title": "Magic Motorsport Flex",
+          "description": "API-sleutel van je Flex-slave-account."
+        },
+        "bFlash": {
+          "title": "bFlash",
+          "description": "API-sleutel en token van bFlash."
+        },
+        "dtc": {
+          "title": "Je DTC-account",
+          "description": "Optioneel. Zonder dit gebruiken we onze DTC-service en rekenen we de kosten ervan."
+        },
+        "cvn": {
+          "title": "Je CVN-account",
+          "description": "Optioneel. Zonder dit gebruiken we onze CVN-service en rekenen we de kosten ervan."
+        }
+      },
+      "fields": {
+        "clientId": "Client-ID",
+        "clientSecret": "Client-secret",
+        "customerId": "Klant-ID",
+        "apiKey": "API-sleutel",
+        "tunerId": "Tuner-ID",
+        "apiToken": "API-token"
+      }
+    }
+  },
+  "HomeServices": {
+    "eyebrow": "Optionele extra's",
+    "title": "Laat ons team je bestanden tunen — of koppel je eigen software",
+    "lead": "Twee optionele manieren om ons automatische oplossingssysteem en ons tuningteam te gebruiken — je kunt altijd alles zelf doen.",
+    "managed": {
+      "title": "Ons tuningteam doet het werk",
+      "body": "Zet Auto-Managed aan en elk bestand dat je klanten uploaden gaat naar ons tuningteam. De meeste zijn in seconden klaar dankzij ons automatische oplossingssysteem; de rest doet een ervaren technicus.",
+      "p1": "Geleverd onder jouw merk — je klanten zien alleen jouw bedrijf",
+      "p2": "Jij bepaalt je eigen prijzen; wij rekenen per afgerond bestand, met je credits",
+      "p4": "Zet het aan of uit wanneer je wilt — of geef alleen losse bestanden door",
+      "cta": "Bekijk prijzen en hoe het werkt"
+    },
+    "api": {
+      "title": "Koppel je software aan ons automatische oplossingssysteem",
+      "body": "Stuur ECU-bestanden vanuit je eigen shop, app of workflow via onze REST-API en krijg het getunede resultaat automatisch terug — zonder portaal of domein.",
+      "p1": "ECU-herkenning, tuningoplossingen, DTC-verwijdering — dezelfde techniek als in onze portalen",
+      "p2": "Resultaten via webhook en downloadlink, met een chat voor vragen",
+      "p3": "Gratis testsleutels om je integratie te bouwen voordat je live gaat",
+      "cta": "API-toegang krijgen"
     }
   }
 }

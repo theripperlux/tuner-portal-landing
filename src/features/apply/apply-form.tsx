@@ -41,6 +41,9 @@ function issuesToErrors(issues: { path: PropertyKey[]; message: string }[], only
   return errors;
 }
 
+/** The domains step — optional (no domain = the account starts on this site). */
+const DOMAIN_STEP = 2;
+
 export function ApplyForm() {
   const t = useTranslations("Apply");
   const tf = useTranslations("Form");
@@ -161,6 +164,7 @@ export function ApplyForm() {
             <div className={cn("h-1 rounded-full", index <= step ? "bg-brand" : "bg-line")} />
             <p className={cn("mt-2 text-xs font-medium sm:text-sm", index === step ? "text-fg" : "text-fg-subtle")}>
               {label}
+              {index === DOMAIN_STEP && <span className="font-normal text-fg-subtle"> · {tf("optional")}</span>}
             </p>
           </li>
         ))}
@@ -192,13 +196,16 @@ export function ApplyForm() {
           </Field>
         )}
 
-        {step === 2 && (
+        {step === DOMAIN_STEP && (
           <>
+            <div className="flex items-start gap-3 rounded-xl border border-brand-line bg-brand-soft px-4 py-3">
+              <span className="mt-0.5 shrink-0 rounded-full border border-brand-line px-2 py-0.5 text-xs font-semibold text-brand">
+                {tf("optional")}
+              </span>
+              <p className="text-sm leading-relaxed text-fg">{t("domainOptional")}</p>
+            </div>
             <p className="text-sm leading-relaxed text-fg-muted">{t("domainIntro")}</p>
-            <p className="rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm leading-relaxed text-fg-muted">
-              {t("domainOptional")}
-            </p>
-            <Field id="apply-base-domain" label={t("domainLabel")} hint={t("domainHelp")}>
+            <Field id="apply-base-domain" label={t("domainLabel")} hint={t("domainHelp")} optional={tf("optional")}>
               <Input
                 id="apply-base-domain"
                 dir="ltr"
@@ -221,6 +228,7 @@ export function ApplyForm() {
                 id="apply-customerDomain"
                 label={t("customerDomainLabel")}
                 hint={t("customerDomainHint")}
+                optional={tf("optional")}
                 error={errorText(errors.customerDomain)}
               >
                 <Input {...input("customerDomain", { dir: "ltr", inputMode: "url", placeholder: "portal.yourcompany.com" })} />
@@ -229,6 +237,7 @@ export function ApplyForm() {
                 id="apply-adminDomain"
                 label={t("adminDomainLabel")}
                 hint={t("adminDomainHint")}
+                optional={tf("optional")}
                 error={errorText(errors.adminDomain)}
               >
                 <Input {...input("adminDomain", { dir: "ltr", inputMode: "url", placeholder: "admin.yourcompany.com" })} />

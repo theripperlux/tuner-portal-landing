@@ -27,12 +27,6 @@ export async function getNotificationOptions(): Promise<NotificationOption[]> {
   });
 }
 
-/** The account's default: forward new files to the platform (Auto-Managed). */
-export async function getForwardingDefault(): Promise<boolean> {
-  const res = asRecord(await portalFetch<unknown>("/admin/tenant/auto-managed"));
-  return res.enabled === true;
-}
-
 /** Low-credit warning level; 0 = off. */
 export async function getLowCreditThreshold(): Promise<number> {
   const res = asRecord(await portalFetch<unknown>("/admin/tenant/low-credit-warning"));

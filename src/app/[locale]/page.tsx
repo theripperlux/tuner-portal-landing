@@ -21,6 +21,7 @@ import { RevenueCalculator } from '@/components/home/RevenueCalculator';
 import { EcosystemMarquee, MotionReveal } from '@/components/ui/DynamicPrimitives';
 import { BrandLogosBar } from '@/components/home/BrandLogosBar';
 import { GlobalNetworkMap } from '@/components/home/GlobalNetworkMap';
+import { ServicesHighlight } from '@/components/home/ServicesHighlight';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
 import { PRICING_CONFIG } from '@/config/pricing';
 import { FAQ_ITEMS } from '@/data/faqData';
@@ -442,6 +443,9 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* OPTIONAL EXTRAS: AUTO-MANAGED (OUR TEAM) + API (YOUR SOFTWARE) */}
+        <ServicesHighlight />
 
         {/* 08 / VERIFIED FAQ SECTION */}
         <section className="py-24 bg-[#fafafa] dark:bg-[#09090b] border-b border-zinc-200 dark:border-white/10">

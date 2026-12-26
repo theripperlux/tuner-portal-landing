@@ -172,7 +172,7 @@ export function LiveChatWidget() {
   };
 
   const inputClass =
-    'w-full bg-[#0a0b10] border border-white/10 p-2.5 rounded-lg text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-red-500';
+    'w-full bg-surface-2 border border-line p-2.5 rounded-lg text-fg text-sm placeholder:text-fg-subtle focus:outline-none focus:border-brand';
 
   return (
     <div className="fixed bottom-6 end-5 z-50">
@@ -194,18 +194,18 @@ export function LiveChatWidget() {
         <div
           role="dialog"
           aria-label={t('title')}
-          className="bg-[#161821] border border-white/10 w-[22rem] max-w-[calc(100vw-2.5rem)] h-[30rem] max-h-[calc(100vh-6rem)] rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+          className="bg-surface text-fg border border-line w-[22rem] max-w-[calc(100vw-2.5rem)] h-[30rem] max-h-[calc(100vh-6rem)] rounded-2xl shadow-2xl flex flex-col overflow-hidden"
         >
-          <div className="bg-[#0a0b10] border-b border-white/5 p-4 flex justify-between items-center">
+          <div className="bg-surface-2 border-b border-line p-4 flex justify-between items-center">
             <div>
-              <h3 className="text-white font-bold text-sm tracking-wide">{t('title')}</h3>
-              <p className="text-[11px] text-zinc-400">{t('subtitle')}</p>
+              <h3 className="text-fg font-bold text-sm tracking-wide">{t('title')}</h3>
+              <p className="text-[11px] text-fg-muted">{t('subtitle')}</p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label={t('close')}
-              className="text-gray-400 hover:text-white"
+              className="text-fg-muted hover:text-fg"
             >
               <X className="w-5 h-5" />
             </button>
@@ -214,7 +214,7 @@ export function LiveChatWidget() {
           <div ref={listRef} className="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
             {!ref ? (
               <form onSubmit={start} className="space-y-3 relative">
-                <p className="text-xs text-gray-400 leading-relaxed">{t('intro')}</p>
+                <p className="text-xs text-fg-muted leading-relaxed">{t('intro')}</p>
                 <input
                   required
                   minLength={2}
@@ -252,7 +252,7 @@ export function LiveChatWidget() {
                 >
                   {busy ? t('starting') : t('start')}
                 </button>
-                <p className="text-[10px] text-zinc-500 leading-relaxed">{t('privacy')}</p>
+                <p className="text-[10px] text-fg-subtle leading-relaxed">{t('privacy')}</p>
               </form>
             ) : (
               <>
@@ -260,7 +260,7 @@ export function LiveChatWidget() {
                   <div key={m.id} className={`flex ${m.author === 'agent' ? 'justify-start' : 'justify-end'}`}>
                     <div
                       className={`px-3 py-2 rounded-xl max-w-[85%] text-sm whitespace-pre-wrap break-words ${
-                        m.author === 'agent' ? 'bg-white/10 text-white' : 'bg-[#ef4444] text-white'
+                        m.author === 'agent' ? 'bg-surface-2 text-fg' : 'bg-brand text-white'
                       }`}
                     >
                       {m.text}
@@ -268,19 +268,19 @@ export function LiveChatWidget() {
                   </div>
                 ))}
                 {!messages.some((m) => m.author === 'agent') && (
-                  <p className="text-xs text-gray-500 text-center">{t('waiting')}</p>
+                  <p className="text-xs text-fg-subtle text-center">{t('waiting')}</p>
                 )}
               </>
             )}
             {error && (
-              <p role="alert" className="text-xs text-red-400 text-center">
+              <p role="alert" className="text-xs text-brand text-center">
                 {error}
               </p>
             )}
           </div>
 
           {ref && (
-            <form onSubmit={send} className="p-3 bg-[#0a0b10] border-t border-white/5 flex gap-2">
+            <form onSubmit={send} className="p-3 bg-surface-2 border-t border-line flex gap-2">
               <input
                 type="text"
                 value={draft}
@@ -288,9 +288,9 @@ export function LiveChatWidget() {
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder={t('typeMessage')}
                 aria-label={t('typeMessage')}
-                className="flex-1 bg-transparent border-none text-white text-sm focus:outline-none"
+                className="flex-1 bg-transparent border-none text-fg placeholder:text-fg-subtle text-sm focus:outline-none"
               />
-              <button type="submit" disabled={busy} aria-label={t('send')} className="text-red-400 hover:text-white disabled:opacity-50">
+              <button type="submit" disabled={busy} aria-label={t('send')} className="text-brand hover:text-brand-hover disabled:opacity-50">
                 <Send className="w-4 h-4" />
               </button>
             </form>

@@ -1267,7 +1267,7 @@
     "stepCompany": "您的公司",
     "stepDomains": "您的域名",
     "stepCounter": "第 {current} 步，共 {total} 步",
-    "domainIntro": "您的门户运行在您自己的地址上。输入您网站的域名，我们会为您推荐两个——也可以填写任何您喜欢的域名或子域名。",
+    "domainIntro": "想让门户使用您自己的地址吗？输入您的网站域名，我们会为您推荐两个地址——您也可以填写任意域名或子域名。",
     "domainOptional": "还没有域名？两个字段都留空即可——账户获批后，您将在 tunerportal.com 上开始使用，稍后可在设置中添加自己的域名。",
     "domainLabel": "您的网站域名",
     "domainPlaceholder": "yourcompany.com",
@@ -1290,6 +1290,11 @@
     "aside2": "您将收到登录信息——如果您选择了自己的域名，还会收到相应的 DNS 记录。",
     "aside3": "我们帮助您上线，并解答您的所有问题。",
     "asideContact": "想先聊一聊？",
+    "servicesTitle": "我们为您完成工作的两种方式",
+    "servicesManagedTitle": "Auto-Managed：",
+    "servicesManagedBody": "由我们的调校团队以您的品牌完成客户的文件。审核通过后可随时开启。",
+    "servicesApiTitle": "API：",
+    "servicesApiBody": "无需门户——将域名留空，把您自己的软件接入我们的自动方案系统。",
     "suggestionNote": "仅为建议——可随意修改。",
     "domainGuideLink": "DNS 分步指南"
   },
@@ -1413,6 +1418,7 @@
     "metaForgotTitle": "重置密码",
     "metaDashboardTitle": "API 门户",
     "metaFileServicesTitle": "文件服务",
+    "metaAutoManagedTitle": "Auto-Managed",
     "metaApiKeysTitle": "API 密钥",
     "metaBillingTitle": "积分",
     "metaBillingProfileTitle": "账单资料",
@@ -1454,6 +1460,7 @@
       "nav": {
         "dashboard": "概览",
         "fileServices": "文件服务",
+        "autoManaged": "Auto-Managed",
         "apiKeys": "API 密钥",
         "billing": "积分",
         "settings": "设置",
@@ -1485,7 +1492,8 @@
           "title": "选择您的邮件",
           "body": "当我们的团队留言或更改任务时收到邮件。"
         }
-      }
+      },
+      "balance": "余额"
     },
     "fileServices": {
       "title": "文件服务",
@@ -1649,6 +1657,7 @@
     "billing": {
       "title": "积分",
       "lead": "每个完成的正式任务都以积分计费。在这里购买积分；测试任务永不计费。",
+      "calculatorLink": "一个任务需要多少点数？打开价格计算器 →",
       "loadError": "无法加载，请稍后重试。",
       "balance": "您的余额",
       "creditsAmount": "{amount} 积分",
@@ -1957,6 +1966,161 @@
       "hours": "{count} 小时",
       "days": "{count} 天",
       "note": "测试密钥的任务不计入。月份按 UTC 计算；任务计入其提交的月份。"
+    },
+    "autoManaged": {
+      "title": "Auto-Managed——由我们的调校团队完成工作",
+      "lead": "把任务发给我们，由我们的调校团队完成：能自动处理的由我们的方案系统自动完成，其余由我们的技术人员处理。您只需为已完成的任务支付点数。",
+      "loadError": "暂时无法加载价格，请稍后再试。",
+      "credits": "{amount} 点",
+      "chargedNote": "只有任务完成时才会扣除点数。使用测试密钥发送的任务从不收费。",
+      "how": {
+        "title": "运作方式",
+        "sendTitle": "您的应用发送任务",
+        "sendBody": "照常通过 API 发送。开启 Auto-Managed 后，每个新任务都会直接交给我们的调校团队。您也可以稍后转交单个任务。",
+        "tuneTitle": "我们的团队完成任务",
+        "tuneBody": "大多数文件由我们的自动方案系统在几秒内完成，其余由技术人员处理。问题通过该任务的聊天沟通。",
+        "resultTitle": "您收到结果",
+        "resultBody": "Webhook 会通知您的应用任务何时完成以及从哪里下载文件。只有这时才会扣除点数。",
+        "controlTitle": "一切由您掌控",
+        "controlBody": "关闭 Auto-Managed 即由您自己的团队完成任务，也可以在 API 中用 \"managed\": true 或 false 按任务决定。"
+      },
+      "prices": {
+        "title": "完成一个任务的费用",
+        "lead": "您账户的价格（以点数计）。使用 Auto-Managed 时，任务中的每个方案类别只收一次费——同一类别的两个方案与一个方案价格相同。",
+        "creditValue": "1 点 = {price}",
+        "managedTitle": "使用 Auto-Managed（我们的团队）",
+        "category": "方案类别",
+        "noPrices": "您的账户尚未设置 Auto-Managed 价格——请通过支持联系我们。",
+        "dtcOnly": "仅移除 DTC 的任务使用 Auto-Managed 需 {credits}，另加下方的 DTC 服务费。",
+        "ownTitle": "不使用 Auto-Managed（您的团队）",
+        "ownBody": "每个任务 {credits}，无论包含什么——由您的团队用自己的脚本或从我们这里购买的方案完成。",
+        "servicesTitle": "附加服务（两种方式均适用）",
+        "dtcService": "使用我们的 DTC 服务移除 DTC：每个任务 {credits}",
+        "cvnService": "使用我们的 CVN 服务校正 CVN：每个任务 {credits}",
+        "servicesNote": "仅在任务使用该服务时收取。",
+        "dtcServiceName": "DTC 服务",
+        "cvnServiceName": "CVN 服务",
+        "bundlesTitle": "组合优惠",
+        "bundlesLead": "当任务包含某项优惠的全部项目时，这些项目按优惠价收费。",
+        "bundleItem": "{name}：{credits}"
+      },
+      "calc": {
+        "title": "价格计算器",
+        "lead": "选择任务包含的内容，比较两种方式。",
+        "vehicle": "车辆类型",
+        "jobType": "任务包含",
+        "jobSolutions": "调校方案",
+        "jobDtcOnly": "仅移除 DTC",
+        "categories": "方案类别",
+        "withDtc": "同时移除 DTC 码",
+        "withCvn": "CVN 校正",
+        "pickCategory": "请至少选择一个方案类别以查看价格。",
+        "resultManaged": "使用 Auto-Managed（我们的团队）",
+        "resultOwn": "不使用 Auto-Managed（您的团队）",
+        "workFee": "调校工作",
+        "workFeeOwn": "任务费",
+        "dealSaving": "组合优惠节省 {amount}",
+        "dtcFee": "DTC 服务",
+        "cvnFee": "CVN 服务",
+        "total": "每个任务合计",
+        "approx": "≈ {money}"
+      },
+      "categories": {
+        "TUNING": "调校",
+        "DEACTIVATION": "屏蔽",
+        "MISCLE": "其他",
+        "DTC": "仅移除 DTC"
+      },
+      "vehicles": {
+        "CAR": "汽车",
+        "MOTORCYCLE": "摩托车",
+        "TRUCK-BUS": "卡车和客车",
+        "AGRICULTURE": "农业机械",
+        "CONSTRUCTION": "工程机械"
+      },
+      "card": {
+        "title": "Auto-Managed",
+        "on": "已开启",
+        "off": "已关闭",
+        "bodyOn": "新任务会交给我们的调校团队，由他们为您完成。查看价格和运作方式。",
+        "bodyOff": "新任务由您的团队完成。开启 Auto-Managed，由我们的调校团队为您完成工作。",
+        "action": "价格和运作方式"
+      }
+    },
+    "devices": {
+      "title": "Slave 工具、DTC 和 CVN 账户",
+      "lead": "连接您自己的工具账户。用 Slave 工具（KESS3、AutoTuner、AutoFlasher、Flex、bFlash）读取的文件将使用您的账户解码和编码。您自己的 DTC / CVN 账户会优先于我们的账户使用，且不收服务费。已保存的值不会再次显示——输入新值即可替换。",
+      "notConnected": "未连接",
+      "active": "已连接 · 已开启",
+      "inactive": "已连接 · 已关闭",
+      "activeLabel": "使用此账户",
+      "savedPlaceholder": "已保存——输入新值以替换",
+      "save": "保存",
+      "update": "保存新值",
+      "saved": "已保存。",
+      "autoDecode": "自动解码",
+      "autoDecodeOn": "开启：此工具的文件会自动解码，以便运行方案、DTC 和我们的自动系统。需要上方账户已连接并开启。",
+      "autoDecodeOff": "关闭：文件按原样接收，不解码。没有自动方案和 DTC——任务需手动完成。",
+      "blocked": "在账户连接并开启之前，含此工具文件的任务会被拒绝——或关闭自动解码。",
+      "vendors": {
+        "alienTech": {
+          "title": "Alientech (KESS3)",
+          "description": "您 Alientech 账户的客户端 ID、客户端密钥和客户 ID。"
+        },
+        "autoTuner": {
+          "title": "AutoTuner",
+          "description": "AutoTuner 的 API 密钥和调校商 ID。"
+        },
+        "autoFlasher": {
+          "title": "AutoFlasher",
+          "description": "AutoFlasher 的 API 密钥。"
+        },
+        "flexSlave": {
+          "title": "Magic Motorsport Flex",
+          "description": "您 Flex slave 账户的 API 密钥。"
+        },
+        "bFlash": {
+          "title": "bFlash",
+          "description": "bFlash 的 API 密钥和令牌。"
+        },
+        "dtc": {
+          "title": "您的 DTC 账户",
+          "description": "可选。没有时我们使用自己的 DTC 服务并收取服务费。"
+        },
+        "cvn": {
+          "title": "您的 CVN 账户",
+          "description": "可选。没有时我们使用自己的 CVN 服务并收取服务费。"
+        }
+      },
+      "fields": {
+        "clientId": "客户端 ID",
+        "clientSecret": "客户端密钥",
+        "customerId": "客户 ID",
+        "apiKey": "API 密钥",
+        "tunerId": "调校商 ID",
+        "apiToken": "API 令牌"
+      }
+    }
+  },
+  "HomeServices": {
+    "eyebrow": "可选服务",
+    "title": "让我们的团队调校您的文件——或接入您自己的软件",
+    "lead": "两种可选方式使用我们的自动方案系统和调校团队——您也随时可以全部自行处理。",
+    "managed": {
+      "title": "由我们的调校团队完成工作",
+      "body": "开启 Auto-Managed 后，客户上传的每个文件都会交给我们的调校团队。大多数文件由我们的自动方案系统在几秒内完成，其余由经验丰富的技术人员处理。",
+      "p1": "以您的品牌交付——客户只会看到您的公司",
+      "p2": "价格由您自定；我们按每个完成的文件从您的点数中收费",
+      "p4": "随时开启或关闭——也可以只转交个别文件",
+      "cta": "查看价格和运作方式"
+    },
+    "api": {
+      "title": "将您的软件接入我们的自动方案系统",
+      "body": "通过我们的 REST API，从您自己的商店、应用或工作流程发送 ECU 文件，并自动取回调校结果——无需门户或域名。",
+      "p1": "ECU 识别、调校方案、DTC 移除——与我们门户相同的引擎",
+      "p2": "通过 Webhook 和下载链接获取结果，并可通过聊天沟通问题",
+      "p3": "免费测试密钥，上线前即可搭建集成",
+      "cta": "获取 API 访问"
     }
   }
 }

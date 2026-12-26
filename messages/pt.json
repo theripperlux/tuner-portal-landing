@@ -1267,7 +1267,7 @@
     "stepCompany": "A sua empresa",
     "stepDomains": "Os seus domínios",
     "stepCounter": "Passo {current} de {total}",
-    "domainIntro": "O seu portal funciona nos seus próprios endereços. Introduza o domínio do seu site e sugerimos dois — ou escreva o domínio ou subdomínio que preferir.",
+    "domainIntro": "Quer o seu portal nos seus próprios endereços? Introduza o domínio do seu site e sugerimos dois — ou escreva qualquer domínio ou subdomínio que prefira.",
     "domainOptional": "Ainda não tem domínio? Deixe os dois campos vazios — assim que aprovarmos a sua conta, começa em tunerportal.com e pode adicionar os seus próprios domínios mais tarde nas Definições.",
     "domainLabel": "Domínio do seu site",
     "domainPlaceholder": "suaempresa.com",
@@ -1290,6 +1290,11 @@
     "aside2": "Recebe os seus dados de acesso — e os registos DNS se escolheu os seus próprios domínios.",
     "aside3": "Ajudamos a arrancar e respondemos a todas as perguntas.",
     "asideContact": "Prefere falar primeiro?",
+    "servicesTitle": "Duas formas de fazermos o trabalho por si",
+    "servicesManagedTitle": "Auto-Managed:",
+    "servicesManagedBody": "a nossa equipa de tuning conclui os ficheiros dos seus clientes com a sua marca. Pode ativá-lo a qualquer momento após a aprovação.",
+    "servicesApiTitle": "API:",
+    "servicesApiBody": "sem portal — deixe os domínios vazios e ligue o seu próprio software ao nosso sistema de soluções automático.",
     "suggestionNote": "São apenas sugestões — altere-as como quiser.",
     "domainGuideLink": "Guia DNS passo a passo"
   },
@@ -1413,6 +1418,7 @@
     "metaForgotTitle": "Redefinir a palavra-passe",
     "metaDashboardTitle": "Portal API",
     "metaFileServicesTitle": "Serviços de ficheiros",
+    "metaAutoManagedTitle": "Auto-Managed",
     "metaApiKeysTitle": "Chaves API",
     "metaBillingTitle": "Créditos",
     "metaBillingProfileTitle": "Perfil de faturação",
@@ -1454,6 +1460,7 @@
       "nav": {
         "dashboard": "Painel",
         "fileServices": "Serviços de ficheiros",
+        "autoManaged": "Auto-Managed",
         "apiKeys": "Chaves API",
         "billing": "Créditos",
         "settings": "Definições",
@@ -1485,7 +1492,8 @@
           "title": "Escolha os seus emails",
           "body": "Receba um email quando a nossa equipa escrever ou alterar um trabalho."
         }
-      }
+      },
+      "balance": "Saldo"
     },
     "fileServices": {
       "title": "Serviços de ficheiros",
@@ -1649,6 +1657,7 @@
     "billing": {
       "title": "Créditos",
       "lead": "Cada trabalho real concluído é cobrado em créditos. Compre créditos aqui; os trabalhos de teste nunca são cobrados.",
+      "calculatorLink": "Quantos créditos precisa um trabalho? Abrir a calculadora de preços →",
       "loadError": "Não foi possível carregar. Tente novamente dentro de momentos.",
       "balance": "O seu saldo",
       "creditsAmount": "{amount} créditos",
@@ -1957,6 +1966,161 @@
       "hours": "{count} h",
       "days": "{count} dias",
       "note": "Os trabalhos com chave de teste não são contados. Meses em UTC; os trabalhos contam no mês em que foram enviados."
+    },
+    "autoManaged": {
+      "title": "Auto-Managed — a nossa equipa de tuning faz o trabalho",
+      "lead": "Envie-nos os seus trabalhos e a nossa equipa de tuning conclui-os: automaticamente com o nosso sistema de soluções sempre que possível, caso contrário por um dos nossos técnicos. Só paga trabalhos concluídos, com os seus créditos.",
+      "loadError": "Não foi possível carregar os preços. Tente novamente daqui a pouco.",
+      "credits": "{amount} créditos",
+      "chargedNote": "Os créditos só são descontados quando um trabalho é concluído. Trabalhos enviados com uma chave de teste nunca são cobrados.",
+      "how": {
+        "title": "Como funciona",
+        "sendTitle": "A sua aplicação envia o trabalho",
+        "sendBody": "Pela API, como de costume. Com o Auto-Managed ativo, cada novo trabalho vai diretamente para a nossa equipa de tuning. Também pode reencaminhar um trabalho mais tarde.",
+        "tuneTitle": "A nossa equipa conclui-o",
+        "tuneBody": "A maioria dos ficheiros é concluída em segundos pelo nosso sistema de soluções automático; o resto é feito por um técnico. As dúvidas passam pelo chat do trabalho.",
+        "resultTitle": "Recebe o resultado",
+        "resultBody": "Um webhook avisa a sua aplicação quando o trabalho está pronto e onde descarregar o ficheiro. Só então os créditos são descontados.",
+        "controlTitle": "O controlo é seu",
+        "controlBody": "Desative o Auto-Managed para concluir os trabalhos com a sua própria equipa, ou decida por trabalho com \"managed\": true ou false na API."
+      },
+      "prices": {
+        "title": "Quanto custa um trabalho concluído",
+        "lead": "Os preços da sua conta em créditos. Com o Auto-Managed, cada categoria de solução de um trabalho é cobrada uma vez — duas soluções da mesma categoria custam o mesmo que uma.",
+        "creditValue": "1 crédito = {price}",
+        "managedTitle": "Com Auto-Managed (a nossa equipa)",
+        "category": "Categoria de solução",
+        "noPrices": "Ainda não há preços Auto-Managed definidos para a sua conta — pergunte-nos no Suporte.",
+        "dtcOnly": "Um trabalho só com remoção de DTC custa {credits} com Auto-Managed, mais o serviço DTC abaixo.",
+        "ownTitle": "Sem Auto-Managed (a sua equipa)",
+        "ownBody": "{credits} por trabalho, seja qual for o conteúdo — a sua equipa conclui-o com os seus próprios scripts ou com soluções compradas a nós.",
+        "servicesTitle": "Serviços adicionais (em ambos os casos)",
+        "dtcService": "Remoção de DTC com o nosso serviço DTC: {credits} por trabalho",
+        "cvnService": "Correção de CVN com o nosso serviço CVN: {credits} por trabalho",
+        "servicesNote": "Só é adicionado quando um trabalho usa o serviço.",
+        "dtcServiceName": "Serviço DTC",
+        "cvnServiceName": "Serviço CVN",
+        "bundlesTitle": "Ofertas de pacote",
+        "bundlesLead": "Quando um trabalho contém todos os itens de uma oferta, esses itens são cobrados ao preço da oferta.",
+        "bundleItem": "{name}: {credits}"
+      },
+      "calc": {
+        "title": "Calculadora de preços",
+        "lead": "Escolha o que um trabalho contém e compare as duas opções.",
+        "vehicle": "Tipo de veículo",
+        "jobType": "O trabalho contém",
+        "jobSolutions": "Soluções de tuning",
+        "jobDtcOnly": "Só remoção de DTC",
+        "categories": "Categorias de solução",
+        "withDtc": "Remover também códigos DTC",
+        "withCvn": "Correção de CVN",
+        "pickCategory": "Escolha pelo menos uma categoria de solução para ver um preço.",
+        "resultManaged": "Com Auto-Managed (a nossa equipa)",
+        "resultOwn": "Sem Auto-Managed (a sua equipa)",
+        "workFee": "Trabalho de tuning",
+        "workFeeOwn": "Taxa por trabalho",
+        "dealSaving": "A oferta de pacote poupa {amount}",
+        "dtcFee": "Serviço DTC",
+        "cvnFee": "Serviço CVN",
+        "total": "Total por trabalho",
+        "approx": "≈ {money}"
+      },
+      "categories": {
+        "TUNING": "Tuning",
+        "DEACTIVATION": "Desativação",
+        "MISCLE": "Diversos",
+        "DTC": "Só remoção de DTC"
+      },
+      "vehicles": {
+        "CAR": "Automóvel",
+        "MOTORCYCLE": "Mota",
+        "TRUCK-BUS": "Camião e autocarro",
+        "AGRICULTURE": "Agrícola",
+        "CONSTRUCTION": "Construção"
+      },
+      "card": {
+        "title": "Auto-Managed",
+        "on": "Ativo",
+        "off": "Inativo",
+        "bodyOn": "Os novos trabalhos vão para a nossa equipa de tuning, que os conclui por si. Veja os preços e como funciona.",
+        "bodyOff": "A sua equipa conclui os novos trabalhos. Ative o Auto-Managed e a nossa equipa de tuning faz o trabalho por si.",
+        "action": "Preços e como funciona"
+      }
+    },
+    "devices": {
+      "title": "Ferramentas slave, contas DTC e CVN",
+      "lead": "Ligue as suas próprias contas de ferramentas. Os ficheiros lidos com uma ferramenta slave (KESS3, AutoTuner, AutoFlasher, Flex, bFlash) são descodificados e codificados com a sua conta. A sua própria conta DTC / CVN é usada antes da nossa, sem taxa de serviço. Os valores guardados nunca mais são mostrados — introduza um novo valor para o substituir.",
+      "notConnected": "Não ligada",
+      "active": "Ligada · ativa",
+      "inactive": "Ligada · inativa",
+      "activeLabel": "Usar esta conta",
+      "savedPlaceholder": "Guardado — introduza um novo valor para substituir",
+      "save": "Guardar",
+      "update": "Guardar novos valores",
+      "saved": "Guardado.",
+      "autoDecode": "Descodificação automática",
+      "autoDecodeOn": "Ativa: os ficheiros desta ferramenta são descodificados automaticamente, para que as soluções, o DTC e o nosso sistema automático funcionem. A conta acima tem de estar ligada e ativa.",
+      "autoDecodeOff": "Inativa: os ficheiros são aceites tal como estão, sem descodificação. Sem soluções automáticas nem DTC — o trabalho é concluído à mão.",
+      "blocked": "Os trabalhos com ficheiros desta ferramenta são recusados até a conta estar ligada e ativa — ou desative a descodificação automática.",
+      "vendors": {
+        "alienTech": {
+          "title": "Alientech (KESS3)",
+          "description": "ID de cliente, segredo de cliente e ID de conta da sua conta Alientech."
+        },
+        "autoTuner": {
+          "title": "AutoTuner",
+          "description": "Chave API e ID de tuner da AutoTuner."
+        },
+        "autoFlasher": {
+          "title": "AutoFlasher",
+          "description": "Chave API da AutoFlasher."
+        },
+        "flexSlave": {
+          "title": "Magic Motorsport Flex",
+          "description": "Chave API da sua conta Flex slave."
+        },
+        "bFlash": {
+          "title": "bFlash",
+          "description": "Chave API e token da bFlash."
+        },
+        "dtc": {
+          "title": "A sua conta DTC",
+          "description": "Opcional. Sem ela, usamos o nosso serviço DTC e acrescentamos a respetiva taxa."
+        },
+        "cvn": {
+          "title": "A sua conta CVN",
+          "description": "Opcional. Sem ela, usamos o nosso serviço CVN e acrescentamos a respetiva taxa."
+        }
+      },
+      "fields": {
+        "clientId": "ID de cliente",
+        "clientSecret": "Segredo de cliente",
+        "customerId": "ID de conta",
+        "apiKey": "Chave API",
+        "tunerId": "ID de tuner",
+        "apiToken": "Token API"
+      }
+    }
+  },
+  "HomeServices": {
+    "eyebrow": "Extras opcionais",
+    "title": "Deixe a nossa equipa tratar dos seus ficheiros — ou ligue o seu próprio software",
+    "lead": "Duas formas opcionais de usar o nosso sistema de soluções automático e a nossa equipa de tuning — pode sempre fazer tudo sozinho.",
+    "managed": {
+      "title": "A nossa equipa de tuning faz o trabalho",
+      "body": "Ative o Auto-Managed e cada ficheiro que os seus clientes enviam vai para a nossa equipa de tuning. A maioria é concluída em segundos pelo nosso sistema de soluções automático; o resto por um técnico experiente.",
+      "p1": "Entregue com a sua marca — os seus clientes só veem a sua empresa",
+      "p2": "Define os seus próprios preços; cobramos-lhe por ficheiro concluído, com os seus créditos",
+      "p4": "Ligue ou desligue quando quiser — ou entregue apenas ficheiros isolados",
+      "cta": "Ver preços e como funciona"
+    },
+    "api": {
+      "title": "Ligue o seu software ao nosso sistema de soluções automático",
+      "body": "Envie ficheiros ECU a partir da sua loja, app ou fluxo de trabalho através da nossa API REST e receba o resultado automaticamente — sem portal nem domínio.",
+      "p1": "Identificação de ECU, soluções de tuning, remoção de DTC — o mesmo motor dos nossos portais",
+      "p2": "Resultados por webhook e link de download, com chat para dúvidas",
+      "p3": "Chaves de teste gratuitas para criar a integração antes de arrancar",
+      "cta": "Obter acesso à API"
     }
   }
 }

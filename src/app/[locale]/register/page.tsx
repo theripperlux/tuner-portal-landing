@@ -43,6 +43,17 @@ export default async function RegisterPage() {
           </div>
 
           <aside className="lg:pt-40">
+            <div className="mb-6 rounded-3xl border border-brand-line bg-brand-soft p-6">
+              <h2 className="font-display font-bold text-fg">{t('servicesTitle')}</h2>
+              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-fg-muted">
+                <li>
+                  <strong className="text-fg">{t('servicesManagedTitle')}</strong> {t('servicesManagedBody')}
+                </li>
+                <li>
+                  <strong className="text-fg">{t('servicesApiTitle')}</strong> {t('servicesApiBody')}
+                </li>
+              </ul>
+            </div>
             <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111114] p-6 shadow-sm">
               <h2 className="font-display font-bold text-zinc-950 dark:text-white">{t('asideTitle')}</h2>
               <ol className="mt-5 space-y-4">

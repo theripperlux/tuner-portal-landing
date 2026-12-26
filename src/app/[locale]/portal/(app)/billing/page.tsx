@@ -35,6 +35,11 @@ export default async function PortalBillingPage({ params }: PageProps<"/[locale]
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-fg-muted">{t("lead")}</p>
+        <p className="mt-2 text-sm">
+          <Link href={PORTAL_PATHS.autoManaged} className="font-medium text-brand hover:underline">
+            {t("calculatorLink")}
+          </Link>
+        </p>
       </div>
       <BillingTabs />
 

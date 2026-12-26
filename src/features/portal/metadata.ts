@@ -6,6 +6,7 @@ type TitleKey =
   | "metaForgotTitle"
   | "metaDashboardTitle"
   | "metaFileServicesTitle"
+  | "metaAutoManagedTitle"
   | "metaApiKeysTitle"
   | "metaBillingTitle"
   | "metaBillingProfileTitle"

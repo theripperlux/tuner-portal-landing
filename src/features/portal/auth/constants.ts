@@ -19,6 +19,7 @@ export const PORTAL_PATHS = {
   root: "/portal",
   dashboard: "/portal/dashboard",
   fileServices: "/portal/file-service",
+  autoManaged: "/portal/auto-managed",
   apiKeys: "/portal/api-keys",
   billing: "/portal/billing",
   billingProfile: "/portal/billing/profile",
