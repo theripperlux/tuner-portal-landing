@@ -1472,7 +1472,8 @@
     "sizeRange_500_999": "500–999 utilisateurs",
     "sizeRange_1000_2499": "1 000–2 499 utilisateurs",
     "sizeRange_2500_4999": "2 500–4 999 utilisateurs",
-    "sizeRange_5000_plus": "5 000+ utilisateurs"
+    "sizeRange_5000_plus": "5 000+ utilisateurs",
+    "activeUsersLabel": "Utilisateurs Actifs"
   },
   "Apply": {
     "eyebrow": "Candidature",

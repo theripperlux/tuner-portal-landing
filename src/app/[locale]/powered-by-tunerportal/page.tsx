@@ -23,6 +23,7 @@ import {
   Sparkles,
   UploadCloud,
   UserCog,
+  Users,
   Webhook,
 } from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
@@ -580,135 +581,54 @@ export default async function PoweredByTunerPortalPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Verified Company-Owned Live Platform: ECUFile.eu (Explicitly disclosed ownership by DEEPXCLUSIVE SARLS) */}
-              <article className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] overflow-hidden flex flex-col justify-between">
-                <div>
-                  <div className="relative aspect-[16/9] bg-zinc-900 border-b border-zinc-200 dark:border-white/10 overflow-hidden">
-                    <Image
-                      src="/screenshots/customer-dashboard.png"
-                      alt="ECUFile.eu company-owned technology showcase built with TunerPortal"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover object-top"
-                    />
-                    <div className="absolute top-3 start-3 flex flex-wrap gap-1.5">
-                      <span className="px-2.5 py-1 rounded-full bg-amber-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                        {t('ownBadgeCompanyProject')}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full bg-black/75 text-emerald-300 font-mono text-[10px] font-bold uppercase tracking-wider border border-white/15">
-                        {t('ownBadgeLivePlatform')}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-6 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
-                        {SITE_CONFIG.referenceProject.name}
-                      </h3>
-                      <span className="font-mono text-xs text-zinc-500">
-                        {SITE_CONFIG.referenceProject.displayDomain}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      {t('ecufileOwnProjectDesc')}
-                    </p>
-                    <p className="text-[11px] font-mono text-zinc-500">
-                      {t('ownProjectOwnershipNote')}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-6 py-4 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center gap-4 bg-white dark:bg-white/[0.02]">
-                  <a
-                    href={SITE_CONFIG.referenceProject.customerPortalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
-                  >
-                    {t('visitDemoPlatform')}
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <Link
-                    href="/case-studies/ecufile"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
-                  >
-                    {t('readCaseStudy')}
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </article>
-
-              {/* Additional Admin-Verified OWN_PROJECT entries OR Official Interactive Demo Card */}
-              {showcaseData.ownProjects.length > 0 ? (
-                showcaseData.ownProjects.map((proj) => (
-                  <article
-                    key={proj.slug}
-                    className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] overflow-hidden flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="relative aspect-[16/9] bg-zinc-900 border-b border-zinc-200 dark:border-white/10 overflow-hidden">
-                        <Image
-                          src={proj.previewImage || '/screenshots/admin-file-services.png'}
-                          alt={`${proj.projectName} — Technology Showcase`}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover object-top"
-                        />
-                        <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-amber-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                          {t('ownBadgeTechShowcase')}
-                        </span>
-                      </div>
-                      <div className="p-6 space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
-                            {proj.projectName}
-                          </h3>
-                          <span className="font-mono text-xs text-zinc-500">
-                            {proj.displayDomain}
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                          {proj.localizedDescriptions[locale] || proj.description}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="px-6 py-4 border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
-                      <a
-                        href={proj.publicCustomerUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
-                      >
-                        {t('visitDemoPlatform')}
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </article>
-                ))
-              ) : (
-                <article className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] overflow-hidden flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {showcaseData.ownProjects.map((proj) => (
+                <article
+                  key={proj.slug}
+                  className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] overflow-hidden flex flex-col justify-between shadow-sm hover:border-amber-500/40 transition-colors"
+                >
                   <div>
                     <div className="relative aspect-[16/9] bg-zinc-900 border-b border-zinc-200 dark:border-white/10 overflow-hidden">
                       <Image
-                        src="/screenshots/admin-file-services.png"
-                        alt="TunerPortal official interactive demonstration environment"
+                        src={proj.previewImage || '/screenshots/customer-dashboard.png'}
+                        alt={`${proj.projectName} — ${t('ownBadgeCompanyProject')}`}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover object-top"
                       />
-                      <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-red-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                        {t('ownBadgeOfficialDemo')}
-                      </span>
+                      <div className="absolute top-3 start-3 flex flex-wrap gap-1.5">
+                        <span className="px-2.5 py-1 rounded-full bg-amber-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                          {t('ownBadgeCompanyProject')}
+                        </span>
+                        <span className="px-2.5 py-1 rounded-full bg-black/75 text-emerald-300 font-mono text-[10px] font-bold uppercase tracking-wider border border-white/15">
+                          {t('ownBadgeLivePlatform')}
+                        </span>
+                      </div>
                     </div>
                     <div className="p-6 space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
-                          {t('officialDemoTitle')}
+                          {proj.projectName}
                         </h3>
-                        <span className="font-mono text-xs text-zinc-500">tunerportal.com</span>
+                        <span className="font-mono text-xs text-zinc-500">
+                          {proj.displayDomain}
+                        </span>
                       </div>
+
+                      {proj.officialActiveUsers && (
+                        <div className="rounded-xl bg-white dark:bg-black/40 border border-zinc-200 dark:border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+                          <span className="inline-flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                            <Users className="w-4 h-4 text-red-500 shrink-0" />
+                            {t('activeUsersLabel')}
+                          </span>
+                          <span className="font-mono text-base font-bold text-zinc-950 dark:text-white tabular-nums">
+                            {proj.officialActiveUsers.toLocaleString(locale)}
+                          </span>
+                        </div>
+                      )}
+
                       <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                        {t('officialDemoDesc')}
+                        {proj.localizedDescriptions[locale] || proj.description}
                       </p>
                       <p className="text-[11px] font-mono text-zinc-500">
                         {t('ownProjectOwnershipNote')}
@@ -716,23 +636,77 @@ export default async function PoweredByTunerPortalPage() {
                     </div>
                   </div>
                   <div className="px-6 py-4 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center gap-4 bg-white dark:bg-white/[0.02]">
-                    <Link
-                      href="/demo"
+                    <a
+                      href={proj.publicCustomerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
                     >
-                      {t('ctaWatchDemo')}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                    <Link
-                      href="/dyno-configurator"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
-                    >
-                      {t('featDynoConfigurator')}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                      {t('visitDemoPlatform')}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    {proj.caseStudySlug === 'ecufile' && (
+                      <Link
+                        href="/case-studies/ecufile"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+                      >
+                        {t('readCaseStudy')}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
                   </div>
                 </article>
-              )}
+              ))}
+
+              {/* Official Interactive TunerPortal Demo Environment */}
+              <article className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111116] overflow-hidden flex flex-col justify-between shadow-sm">
+                <div>
+                  <div className="relative aspect-[16/9] bg-zinc-900 border-b border-zinc-200 dark:border-white/10 overflow-hidden">
+                    <Image
+                      src="/screenshots/admin-file-services.png"
+                      alt="TunerPortal official interactive demonstration environment"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-top"
+                    />
+                    <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-red-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                      {t('ownBadgeOfficialDemo')}
+                    </span>
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
+                        {t('officialDemoTitle')}
+                      </h3>
+                      <span className="font-mono text-xs text-zinc-500">
+                        {SITE_CONFIG.domain}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {t('officialDemoDesc')}
+                    </p>
+                    <p className="text-[11px] font-mono text-zinc-500">
+                      {t('ownProjectOwnershipNote')}
+                    </p>
+                  </div>
+                </div>
+                <div className="px-6 py-4 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center gap-4 bg-white dark:bg-white/[0.02]">
+                  <Link
+                    href="/demo"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
+                  >
+                    {t('ctaWatchDemo')}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/dyno-configurator"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+                  >
+                    {t('featDynoConfigurator')}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </article>
             </div>
           </div>
         </section>

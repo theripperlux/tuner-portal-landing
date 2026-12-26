@@ -123,6 +123,7 @@ export function buildCandidateRecord(
     namedPublicationApprovedAt: null,
     companyOwnershipVerified: false,
     ownProjectBadge: 'TECHNOLOGY_SHOWCASE',
+    officialActiveUsers: null,
     approvalReviewStatus: 'PENDING_REVIEW',
     lastPrivacyReview: null,
     publicationRevokedAt: null,

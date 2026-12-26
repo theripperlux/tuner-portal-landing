@@ -190,6 +190,8 @@ export interface ShowcaseReferenceRecord {
   namedPublicationApprovedAt: string | null;
   companyOwnershipVerified: boolean;
   ownProjectBadge: OwnProjectBadge;
+  /** Official verified active user count ONLY for verified company-owned projects (OWN_PROJECT). */
+  officialActiveUsers: number | null;
   approvalReviewStatus: ApprovalReviewStatus;
   lastPrivacyReview: string | null;
   publicationRevokedAt: string | null;
@@ -274,6 +276,7 @@ export interface PublicOwnProject {
   description: string;
   localizedDescriptions: LocalizedStringMap;
   approvedFeatures: VerifiedPublicFeature[];
+  officialActiveUsers: number | null;
   displayOrder: number;
   caseStudySlug: string | null;
 }

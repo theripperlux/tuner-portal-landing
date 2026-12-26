@@ -475,6 +475,10 @@ export function toPublicOwnProject(record: ShowcaseReferenceRecord): PublicOwnPr
     description: record.publicDescription.trim(),
     localizedDescriptions: { ...record.localizedDescriptions },
     approvedFeatures: [...record.enabledPublicFeatures],
+    officialActiveUsers:
+      typeof record.officialActiveUsers === 'number' && record.officialActiveUsers > 0
+        ? Math.floor(record.officialActiveUsers)
+        : null,
     displayOrder: record.displayOrder,
     caseStudySlug: record.caseStudySlug || null,
   };
@@ -729,6 +733,10 @@ export function normalizeLegacyRecord(raw: Partial<ShowcaseReferenceRecord>): Sh
     namedPublicationApprovedAt: raw.namedPublicationApprovedAt ?? null,
     companyOwnershipVerified: Boolean(raw.companyOwnershipVerified),
     ownProjectBadge: raw.ownProjectBadge || 'TECHNOLOGY_SHOWCASE',
+    officialActiveUsers:
+      typeof raw.officialActiveUsers === 'number' && raw.officialActiveUsers > 0
+        ? Math.floor(raw.officialActiveUsers)
+        : null,
     approvalReviewStatus: raw.approvalReviewStatus || 'PENDING_REVIEW',
     lastPrivacyReview: raw.lastPrivacyReview ?? null,
     publicationRevokedAt: raw.publicationRevokedAt ?? null,
@@ -820,6 +828,7 @@ export const adminCreateReferenceSchema = z.object({
   namedPublicationApproved: z.boolean().default(false),
   companyOwnershipVerified: z.boolean().default(false),
   ownProjectBadge: z.enum(OWN_PROJECT_BADGES).default('TECHNOLOGY_SHOWCASE'),
+  officialActiveUsers: z.number().int().min(1).max(10_000_000).nullable().optional(),
   approvalReviewStatus: z.enum(APPROVAL_REVIEW_STATUSES).default('PENDING_REVIEW'),
 
   businessRelationshipConfirmed: z.boolean().default(false),

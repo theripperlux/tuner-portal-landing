@@ -550,6 +550,14 @@ export function ShowcaseGalleryClient({
                     <h4 className="font-display text-lg font-bold text-zinc-950 dark:text-white">
                       {proj.projectName}
                     </h4>
+                    {proj.officialActiveUsers && (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 font-mono text-[11px] font-bold text-zinc-900 dark:text-white">
+                        <Users className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                        <span>
+                          {proj.officialActiveUsers.toLocaleString(locale)} {t('activeUsersLabel')}
+                        </span>
+                      </div>
+                    )}
                     <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {desc}
                     </p>

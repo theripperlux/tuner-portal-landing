@@ -413,6 +413,7 @@ export async function submitCustomerOptIn(input: {
     namedPublicationApproved: false,
     companyOwnershipVerified: false,
     ownProjectBadge: 'TECHNOLOGY_SHOWCASE',
+    officialActiveUsers: null,
     approvalReviewStatus: 'PENDING_REVIEW',
     businessRelationshipConfirmed: false,
     publicInfoApproved: false,

@@ -1,10 +1,21 @@
 import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { ArrowRight, Building2, Cpu, Layers, Lock, Sparkles, Webhook } from 'lucide-react';
+import { ArrowRight, Building2, Cpu, Layers, Lock, Sparkles, Users, Webhook } from 'lucide-react';
 import { getPublicShowcaseData } from '@/lib/showcase/store';
 import { ILLUSTRATIVE_IMPLEMENTATION_TEMPLATES } from '@/lib/showcase/illustrativeTemplates';
-import type { PublicIntegrationType } from '@/lib/showcase/types';
+import type { AnonymousUserSizeRange, PublicIntegrationType } from '@/lib/showcase/types';
+
+const SIZE_RANGE_KEY: Record<AnonymousUserSizeRange, string> = {
+  '1_49': 'sizeRange_1_49',
+  '50_99': 'sizeRange_50_99',
+  '100_249': 'sizeRange_100_249',
+  '250_499': 'sizeRange_250_499',
+  '500_999': 'sizeRange_500_999',
+  '1000_2499': 'sizeRange_1000_2499',
+  '2500_4999': 'sizeRange_2500_4999',
+  '5000_plus': 'sizeRange_5000_plus',
+};
 
 /**
  * PHASE 20 — Homepage Privacy-First Showcase Section.
@@ -105,6 +116,12 @@ export async function HomepagePoweredBySection() {
                         {badgeIcon(item.integrationType)}
                         {badgeText(item.integrationType)}
                       </span>
+                      {item.userSizeRange && (
+                        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white dark:bg-black/40 border border-zinc-200 dark:border-white/10 font-mono text-[10px] font-semibold text-zinc-800 dark:text-zinc-200">
+                          <Users className="w-3 h-3 text-red-500 shrink-0" />
+                          <span>{t(SIZE_RANGE_KEY[item.userSizeRange])}</span>
+                        </div>
+                      )}
                       <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
                         {item.localizedDescriptions[locale] ||
                           item.description ||

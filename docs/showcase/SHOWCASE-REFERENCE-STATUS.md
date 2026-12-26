@@ -7,10 +7,10 @@
 | Governance Dimension | Aggregate Count |
 | --- | ---: |
 | Total Internal Governance Records | 34 |
-| Records in `PRIVATE` Mode (Default) | 34 |
-| Live `ANONYMOUS` Implementations Published | 0 (pending individual privacy review) |
+| Records in `PRIVATE` Mode (Default) | 25 |
+| Live `ANONYMOUS` Implementations Published | 7 (anonymized size brackets only, zero customer names/domains) |
 | Live `PUBLIC_PARTNER` References Published | 0 (explicit written authorization required) |
-| Live `OWN_PROJECT` Admin Records Published | 0 (company-owned platform shown in dedicated Technology Showcase) |
+| Live `OWN_PROJECT` Company Platforms Published | 2 (verified company-owned platforms with official active user counts) |
 | Records Flagged as Test Environment | 1 (permanently excluded from public display & stats) |
 | Minimum Aggregation Threshold (`settings.json`) | 5 independent businesses per segment |
 

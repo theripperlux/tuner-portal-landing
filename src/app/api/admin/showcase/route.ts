@@ -76,6 +76,7 @@ export async function POST(req: NextRequest) {
       namedPublicationApproved: data.namedPublicationApproved,
       companyOwnershipVerified: data.companyOwnershipVerified,
       ownProjectBadge: data.ownProjectBadge,
+      officialActiveUsers: data.officialActiveUsers ?? null,
       approvalReviewStatus: data.approvalReviewStatus,
       businessRelationshipConfirmed: data.businessRelationshipConfirmed,
       publicInfoApproved: data.publicInfoApproved,
