@@ -1,5 +1,8 @@
 export const SITE_URL = 'https://tunerportal.com';
 
+/** TunerPortal's own customer portal: end customers register and sign in there. */
+export const CUSTOMER_PORTAL_URL = 'https://customer.tunerportal.com';
+
 export const ACTIVE_LOCALES = [
   'en',
   'de',

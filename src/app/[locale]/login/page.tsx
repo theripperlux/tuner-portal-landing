@@ -1,9 +1,8 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { KeyRound, Mail, MessageCircle, SearchX } from 'lucide-react';
+import { Globe, KeyRound, Mail, MessageCircle, SearchX, UserRound } from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
-import { SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
+import { CUSTOMER_PORTAL_URL, SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
 import { buildPageMetadata } from '@/lib/seo';
-import { PortalFinder } from '@/features/sign-in/portal-finder';
 import { Link as PortalLink, redirect, type Locale } from '@/features/portal/navigation';
 import { PORTAL_PATHS } from '@/features/portal/auth/constants';
 import { getPortalSession } from '@/features/portal/auth/session';
@@ -73,15 +72,34 @@ export default async function LoginPage() {
           <LoginForm />
         </AuthCard>
 
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="text-center">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-white">
-              {t('title')}
-            </h2>
-            <p className="mt-3 leading-relaxed text-zinc-600 dark:text-zinc-400">{t('lead')}</p>
+        <div className="mx-auto grid max-w-3xl gap-4 px-4 sm:px-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface p-5">
+            <p className="flex items-center gap-2 font-semibold text-fg">
+              <UserRound className="size-4 text-brand" aria-hidden />
+              {t('customerTitle')}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{t('customerBody')}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a
+                href={`${CUSTOMER_PORTAL_URL}/register`}
+                className="inline-flex items-center rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-hover"
+              >
+                {t('customerRegister')}
+              </a>
+              <a
+                href={`${CUSTOMER_PORTAL_URL}/login`}
+                className="inline-flex items-center rounded-xl border border-line-strong px-4 py-2 text-sm font-semibold text-fg hover:border-brand"
+              >
+                {t('customerLogin')}
+              </a>
+            </div>
           </div>
-          <div className="mt-8">
-            <PortalFinder />
+          <div className="rounded-2xl border border-line bg-surface p-5">
+            <p className="flex items-center gap-2 font-semibold text-fg">
+              <Globe className="size-4 text-brand" aria-hidden />
+              {t('ownPortalTitle')}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{t('ownPortalBody')}</p>
           </div>
         </div>
 

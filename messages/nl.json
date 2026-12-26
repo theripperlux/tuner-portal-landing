@@ -1263,6 +1263,9 @@
     "eyebrow": "Aanmelden",
     "title": "Vraag je portaal aan",
     "lead": "Twee minuten, drie korte stappen. We bekijken elke aanvraag persoonlijk en reageren binnen één werkdag.",
+    "customerNoteTitle": "Wil je alleen getunede bestanden als klant?",
+    "customerNoteBody": "Daarvoor heb je geen eigen portaal nodig — maak een klantaccount aan bij onze bestandsservice en bestel direct.",
+    "customerNoteAction": "Registreren als klant",
     "stepYou": "Jij",
     "stepCompany": "Je bedrijf",
     "stepDomains": "Je domeinen",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "Heb je een eigen portaaladres?",
-    "lead": "Elk portaal heeft een eigen adres. Vertel ons wie je bent en waar je portaal staat — we brengen je direct naar de inlogpagina.",
-    "roleQuestion": "Wie ben je?",
-    "roleTeam": "Mijn tuningbedrijf",
-    "roleTeamDesc": "Ik beheer een portaal of werk erin.",
-    "roleCustomer": "Ik ben klant",
-    "roleCustomerDesc": "Ik bestel bestanden bij een tuner.",
-    "addressLabelTeam": "Adres van je beheerpaneel",
-    "addressLabelCustomer": "Portaaladres van je tuner",
-    "addressHintTeam": "Het adres dat je voor je team hebt gekozen — plak de hele link als dat makkelijker is.",
-    "addressHintCustomer": "Het adres waar je bestanden uploadt — de links in de e-mails van je tuner leiden daarheen.",
-    "submit": "Naar inloggen",
-    "opening": "{host} openen…",
-    "privacyNote": "Je logt in op je portaal zelf — deze website ziet je wachtwoord nooit.",
-    "errorEmpty": "Vul het adres van je portaal in.",
-    "errorInvalid": "Dat lijkt geen webadres. Voorbeeld: portal.jouwbedrijf.nl",
-    "errorThisSite": "Dat is het adres van deze website. Vul het adres van je eigen portaal in.",
-    "recentTitle": "Recent gebruikt op dit apparaat",
-    "recentForget": "{host} vergeten",
-    "recentOr": "of vul een ander adres in",
+    "customerTitle": "Bestel je bestanden als klant?",
+    "customerBody": "Maak je klantaccount aan of log in op ons klantenportaal.",
+    "customerRegister": "Account aanmaken",
+    "customerLogin": "Inloggen",
+    "ownPortalTitle": "Heb je een eigen portaal?",
+    "ownPortalBody": "Log in op je eigen beheeradres — dat staat in je goedkeuringsmail. Je klanten loggen in op jouw klantenportaal.",
     "helpTitle": "Hulp nodig bij inloggen?",
     "helpTeamTitle": "Beheeradres vergeten?",
     "helpTeamBody": "Het staat in de goedkeuringsmail die we stuurden toen je account werd goedgekeurd. Kun je die niet vinden? Stuur ons een bericht en we helpen je meteen.",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "Weet je het adres van je tuner niet?",
     "helpCustomerBody": "Vraag het aan het tuningbedrijf waarmee je werkt, of open een link in een van hun e-mails — die leidt naar hun portaal. Elk portaal is van het eigen bedrijf, dus we kunnen het niet voor je opzoeken.",
     "helpPasswordTitle": "Wachtwoord vergeten?",
-    "helpPasswordBody": "Open je portaal en kies „Wachtwoord vergeten” op de inlogpagina. Je krijgt een code per e-mail om een nieuw wachtwoord in te stellen.",
-    "notYet": "Nog geen portaal?",
-    "notYetAction": "Nu aanvragen"
+    "helpPasswordBody": "Open je portaal en kies „Wachtwoord vergeten” op de inlogpagina. Je krijgt een code per e-mail om een nieuw wachtwoord in te stellen."
   },
   "LiveChat": {
     "open": "Livechat openen",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "Schrijf ons team onder Support, of in de chat van een opdracht.",
       "openSupport": "Support openen",
       "startTitle": "Aan de slag",
-      "startLead": "Vier stappen van aanmelding tot je eerste live opdracht.",
+      "startLead": "Van aanmelden tot live opdrachten — elke stap vinkt zichzelf af.",
+      "startProgress": "{done} van {total} klaar",
+      "startDone": "Klaar",
       "start": {
         "guide": {
           "title": "Lees de API-handleiding",
@@ -1488,12 +1477,27 @@
           "title": "Koop credits",
           "body": "Vul je factuurprofiel in en waardeer op. Live opdrachten worden per afgeronde opdracht gefactureerd."
         },
-        "emails": {
-          "title": "Kies je e-mails",
-          "body": "Ontvang een e-mail als ons team schrijft of een opdracht wijzigt."
+        "firstCall": {
+          "title": "Doe je eerste API-aanroep",
+          "body": "Voer het voorbeeld op de pagina API-sleutels uit met je testsleutel — het geeft je saldo terug."
+        },
+        "liveKey": {
+          "title": "Maak een live sleutel",
+          "body": "Als je integratie werkt, zet je applicatie over op een live sleutel."
+        },
+        "webhook": {
+          "title": "Stel een webhook in",
+          "body": "Krijg opdracht-updates direct in plaats van te pollen — voeg een https-URL toe aan een sleutel."
         }
       },
-      "balance": "Saldo"
+      "balance": "Saldo",
+      "adminPanel": {
+        "title": "Kant-en-klaar beheerpaneel",
+        "body": "Geen zin om een beheeromgeving te bouwen? We richten ons complete beheerpaneel voor je in op jouwbedrijf.tunerportal.com — klanten, bestandsservices, prijzen en facturen. Jij bouwt alleen je klantensite.",
+        "action": "Aanvragen",
+        "ticketSubject": "Gehost beheerpaneel",
+        "ticketText": "Hallo, we willen graag het gehoste beheerpaneel op <bedrijf>.tunerportal.com voor ons account. Gewenst adres: "
+      }
     },
     "fileServices": {
       "title": "Bestandsservices",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "Zoeken op aanvraag-ID",
       "loadError": "Je bestandsservices konden niet worden geladen. Probeer het zo meteen opnieuw.",
       "emptyTitle": "Nog geen bestandsservices",
-      "emptyBody": "Bestanden die je via de API indient, verschijnen hier.",
+      "emptyBody": "Opdrachten die je applicatie via de API stuurt, verschijnen hier. Begin met een testsleutel — de hele flow draait met een voorbeeldresultaat en er wordt niets gerekend.",
+      "emptyKeys": "Testsleutel maken",
+      "emptyGuide": "API-handleiding downloaden",
+      "noMatchTitle": "Geen passende opdrachten",
+      "noMatchBody": "Probeer een andere status of zoekterm.",
       "colRequest": "Aanvraag",
       "colVehicle": "Voertuig",
       "colSolutions": "Oplossingen",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "Niet ingesteld",
       "rotateWebhook": "Nieuw ondertekeningsgeheim",
+      "testWebhook": "Testgebeurtenis versturen",
+      "testWebhookSending": "Bezig met versturen…",
+      "testWebhookOk": "Afgeleverd — je endpoint antwoordde {status} in {ms} ms.",
+      "testWebhookFailed": "Niet afgeleverd: {reason}",
       "label": "Naam",
       "labelHint": "Alleen voor jou, bijv. „Shop productie”.",
       "optional": "Optioneel",
@@ -1652,7 +1664,9 @@
       "guidePdf": "API-handleiding downloaden (pdf)",
       "guideLead": "De volledige integratiehandleiding met voorbeelden.",
       "openApi": "OpenAPI (Postman)",
-      "openApiHint": "Importeer dit adres in Postman of Insomnia (Import → Link), of genereer een client met OpenAPI Generator."
+      "openApiHint": "Importeer dit adres in Postman of Insomnia (Import → Link), of genereer een client met OpenAPI Generator.",
+      "firstCallTitle": "Je eerste verzoek",
+      "firstCallBody": "Controleer of je sleutel werkt: voer dit uit met je sleutel en secret — het geeft je creditsaldo terug. Volg daarna de API-handleiding voor je eerste opdracht."
     },
     "billing": {
       "title": "Credits",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "Opdracht gesloten, heropend of terugbetaald",
             "hint": "Ons team heeft de status van een van je opdrachten gewijzigd."
+          },
+          "fileService:managedReturned": {
+            "label": "Opdracht aan jou teruggegeven",
+            "hint": "Ons team heeft een opdracht teruggegeven — jouw team rondt hem nu af."
           },
           "platform:insufficientCredits": {
             "label": "Niet genoeg credits",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "Optionele extra's",
-    "title": "Laat ons team je bestanden tunen — of koppel je eigen software",
-    "lead": "Twee optionele manieren om ons automatische oplossingssysteem en ons tuningteam te gebruiken — je kunt altijd alles zelf doen.",
+    "title": "Meer manieren waarop we helpen",
+    "lead": "Optionele extra's — gebruik wat je nodig hebt, of doe alles zelf.",
     "managed": {
       "title": "Ons tuningteam doet het werk",
       "body": "Zet Auto-Managed aan en elk bestand dat je klanten uploaden gaat naar ons tuningteam. De meeste zijn in seconden klaar dankzij ons automatische oplossingssysteem; de rest doet een ervaren technicus.",
@@ -2121,6 +2139,14 @@
       "p2": "Resultaten via webhook en downloadlink, met een chat voor vragen",
       "p3": "Gratis testsleutels om je integratie te bouwen voordat je live gaat",
       "cta": "API-toegang krijgen"
+    },
+    "panel": {
+      "title": "Kant-en-klaar beheerpaneel",
+      "body": "Krijg ons complete beheerpaneel op jouwbedrijf.tunerportal.com — door ons ingericht, niets te bouwen of te hosten. Jij bouwt alleen je eigen klantensite.",
+      "p1": "Klanten, bestandsservices, prijzen, credits en facturen op één plek",
+      "p2": "Hetzelfde beheerpaneel dat onze eigen tuners dagelijks gebruiken",
+      "p3": "Werkt met de API: je site stuurt de opdrachten, jij beheert alles hier",
+      "cta": "Vraag ernaar"
     }
   }
 }

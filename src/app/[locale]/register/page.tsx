@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, UserRound } from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
-import { getWhatsAppUrl } from '@/config/site';
+import { CUSTOMER_PORTAL_URL, getWhatsAppUrl } from '@/config/site';
 import { buildPageMetadata } from '@/lib/seo';
 import { Link } from '@/i18n/routing';
 import { ApplyForm } from '@/features/apply/apply-form';
@@ -37,13 +37,27 @@ export default async function RegisterPage() {
               {t('title')}
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">{t('lead')}</p>
-            <div className="mt-10 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111114] p-6 sm:p-8 shadow-sm">
+            {/* Not every visitor wants a portal: end customers go to our own customer portal. */}
+            <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center">
+              <UserRound className="size-5 shrink-0 text-brand" aria-hidden />
+              <p className="flex-1 text-sm leading-relaxed text-fg-muted">
+                <strong className="text-fg">{t('customerNoteTitle')}</strong> {t('customerNoteBody')}
+              </p>
+              <a
+                href={`${CUSTOMER_PORTAL_URL}/register`}
+                className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-line-strong px-4 py-2 text-sm font-semibold text-fg hover:border-brand sm:self-auto"
+              >
+                {t('customerNoteAction')}
+                <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+              </a>
+            </div>
+            <div className="mt-6 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111114] p-6 sm:p-8 shadow-sm">
               <ApplyForm />
             </div>
           </div>
 
           <aside className="lg:pt-40">
-            <div className="mb-6 rounded-3xl border border-brand-line bg-brand-soft p-6">
+            <div className="mb-6 rounded-3xl border border-line bg-surface p-6 shadow-sm">
               <h2 className="font-display font-bold text-fg">{t('servicesTitle')}</h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-fg-muted">
                 <li>

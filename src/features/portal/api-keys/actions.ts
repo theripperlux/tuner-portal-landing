@@ -125,3 +125,23 @@ export async function resolveWebhookAction(id: string): Promise<ActionResult<tru
     return true as const;
   });
 }
+
+export interface WebhookTestOutcome {
+  ok: boolean;
+  status: number | null;
+  durationMs: number;
+  error: string | null;
+}
+
+/** Sends one signed `webhook.test` event to the key's webhook URL right away. */
+export async function testWebhookAction(id: string): Promise<ActionResult<WebhookTestOutcome>> {
+  return run(id, async () => {
+    const res = await portalFetch<Record<string, unknown>>(`/admin/webhook-test/${id}`, { method: "POST" });
+    return {
+      ok: res.ok === true,
+      status: typeof res.status === "number" ? res.status : null,
+      durationMs: typeof res.durationMs === "number" ? res.durationMs : 0,
+      error: typeof res.error === "string" ? res.error : null,
+    };
+  });
+}

@@ -1263,6 +1263,9 @@
     "eyebrow": "申请",
     "title": "申请您的门户",
     "lead": "两分钟，三个简短步骤。我们会亲自审核每份申请，并在一个工作日内回复您。",
+    "customerNoteTitle": "只想以客户身份获取调校文件？",
+    "customerNoteBody": "无需自己的门户——在我们的文件服务创建客户账户，直接下单即可。",
+    "customerNoteAction": "注册为客户",
     "stepYou": "您",
     "stepCompany": "您的公司",
     "stepDomains": "您的域名",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "您有自己的门户地址吗？",
-    "lead": "每个门户都有自己的地址。告诉我们您是谁、门户在哪里——我们会直接带您到登录页面。",
-    "roleQuestion": "您是？",
-    "roleTeam": "我的调校公司",
-    "roleTeamDesc": "我运营或就职于某个门户。",
-    "roleCustomer": "我是客户",
-    "roleCustomerDesc": "我向调校商订购文件。",
-    "addressLabelTeam": "您的管理面板地址",
-    "addressLabelCustomer": "您调校商的门户地址",
-    "addressHintTeam": "您为团队选择的地址——直接粘贴完整链接也可以。",
-    "addressHintCustomer": "您上传文件的地址——调校商邮件中的链接会指向那里。",
-    "submit": "前往登录",
-    "opening": "正在打开 {host}…",
-    "privacyNote": "您在门户本身登录——本网站永远看不到您的密码。",
-    "errorEmpty": "请输入您的门户地址。",
-    "errorInvalid": "这看起来不像网址。示例：portal.yourcompany.com",
-    "errorThisSite": "这是本网站的地址。请输入您自己门户的地址。",
-    "recentTitle": "此设备上最近使用",
-    "recentForget": "忘记 {host}",
-    "recentOr": "或输入其他地址",
+    "customerTitle": "您是以客户身份订购文件吗？",
+    "customerBody": "在我们的客户门户创建客户账户或登录。",
+    "customerRegister": "创建账户",
+    "customerLogin": "登录",
+    "ownPortalTitle": "您有自己的门户吗？",
+    "ownPortalBody": "请在您自己的管理后台地址登录——见您的审核通过邮件。您的客户在您的客户门户登录。",
     "helpTitle": "登录需要帮助？",
     "helpTeamTitle": "忘记管理地址了？",
     "helpTeamBody": "它在您的账户获批时我们发送的批准邮件中。找不到？给我们留言，我们会立即帮您。",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "不知道调校商的地址？",
     "helpCustomerBody": "请询问与您合作的调校公司，或打开其邮件中的链接——它会指向他们的门户。每个门户归其公司所有，因此我们无法替您查找。",
     "helpPasswordTitle": "忘记密码？",
-    "helpPasswordBody": "打开您的门户，在登录页面选择“忘记密码”。您会通过邮件收到验证码来设置新密码。",
-    "notYet": "还没有门户？",
-    "notYetAction": "立即申请"
+    "helpPasswordBody": "打开您的门户，在登录页面选择“忘记密码”。您会通过邮件收到验证码来设置新密码。"
   },
   "LiveChat": {
     "open": "打开在线聊天",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "在“支持”中或任务的聊天里给我们的团队留言。",
       "openSupport": "打开支持",
       "startTitle": "快速上手",
-      "startLead": "从注册到第一个正式任务，只需四步。",
+      "startLead": "从注册到正式任务——每一步完成后会自动打勾。",
+      "startProgress": "已完成 {done}/{total}",
+      "startDone": "已完成",
       "start": {
         "guide": {
           "title": "阅读 API 指南",
@@ -1488,12 +1477,27 @@
           "title": "购买积分",
           "body": "填写账单资料后充值。正式任务按每个完成的任务计费。"
         },
-        "emails": {
-          "title": "选择您的邮件",
-          "body": "当我们的团队留言或更改任务时收到邮件。"
+        "firstCall": {
+          "title": "发起第一个 API 请求",
+          "body": "在 API 密钥页面用测试密钥运行示例——它会返回您的余额。"
+        },
+        "liveKey": {
+          "title": "创建正式密钥",
+          "body": "集成可用后，将您的应用切换为正式密钥。"
+        },
+        "webhook": {
+          "title": "设置 Webhook",
+          "body": "即时获取任务更新，无需轮询——为密钥添加一个 https 地址。"
         }
       },
-      "balance": "余额"
+      "balance": "余额",
+      "adminPanel": {
+        "title": "现成的管理后台",
+        "body": "不想自己开发管理后台？我们为您在 yourcompany.tunerportal.com 搭建完整的管理后台——客户、文件服务、价格和发票。您只需建设客户网站。",
+        "action": "申请开通",
+        "ticketSubject": "托管管理后台",
+        "ticketText": "您好，我们希望为我们的账户开通托管管理后台 <company>.tunerportal.com。我们希望使用的地址："
+      }
     },
     "fileServices": {
       "title": "文件服务",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "按请求 ID 搜索",
       "loadError": "无法加载您的文件服务，请稍后重试。",
       "emptyTitle": "暂无文件服务",
-      "emptyBody": "通过 API 提交的文件会显示在这里。",
+      "emptyBody": "您的应用通过 API 发送的任务会显示在这里。先用测试密钥开始——整个流程使用示例结果运行，不收取任何费用。",
+      "emptyKeys": "创建测试密钥",
+      "emptyGuide": "下载 API 指南",
+      "noMatchTitle": "没有匹配的任务",
+      "noMatchBody": "请尝试其他状态或搜索词。",
       "colRequest": "请求",
       "colVehicle": "车辆",
       "colSolutions": "方案",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "未设置",
       "rotateWebhook": "新签名密钥",
+      "testWebhook": "发送测试事件",
+      "testWebhookSending": "发送中…",
+      "testWebhookOk": "已送达——您的端点在 {ms} 毫秒内返回 {status}。",
+      "testWebhookFailed": "未送达：{reason}",
       "label": "名称",
       "labelHint": "仅供您自己识别，例如“商店正式环境”。",
       "optional": "选填",
@@ -1652,7 +1664,9 @@
       "guidePdf": "下载 API 指南（PDF）",
       "guideLead": "带示例的完整集成指南。",
       "openApi": "OpenAPI（Postman）",
-      "openApiHint": "在 Postman 或 Insomnia 中导入此地址（Import → Link），或使用 OpenAPI Generator 生成客户端。"
+      "openApiHint": "在 Postman 或 Insomnia 中导入此地址（Import → Link），或使用 OpenAPI Generator 生成客户端。",
+      "firstCallTitle": "您的第一个请求",
+      "firstCallBody": "检查密钥是否可用：用您的密钥和密钥口令运行以下命令——它会返回您的点数余额。然后按 API 指南提交第一个任务。"
     },
     "billing": {
       "title": "积分",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "任务被关闭、重新打开或退款",
             "hint": "我们的团队更改了您某个任务的状态。"
+          },
+          "fileService:managedReturned": {
+            "label": "任务已退回给您",
+            "hint": "我们的团队已将任务退回——现在由您的团队完成。"
           },
           "platform:insufficientCredits": {
             "label": "积分不足",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "可选服务",
-    "title": "让我们的团队调校您的文件——或接入您自己的软件",
-    "lead": "两种可选方式使用我们的自动方案系统和调校团队——您也随时可以全部自行处理。",
+    "title": "更多帮助方式",
+    "lead": "可选服务——按需选用，或全部自行处理。",
     "managed": {
       "title": "由我们的调校团队完成工作",
       "body": "开启 Auto-Managed 后，客户上传的每个文件都会交给我们的调校团队。大多数文件由我们的自动方案系统在几秒内完成，其余由经验丰富的技术人员处理。",
@@ -2121,6 +2139,14 @@
       "p2": "通过 Webhook 和下载链接获取结果，并可通过聊天沟通问题",
       "p3": "免费测试密钥，上线前即可搭建集成",
       "cta": "获取 API 访问"
+    },
+    "panel": {
+      "title": "现成的管理后台",
+      "body": "在 yourcompany.tunerportal.com 获得我们完整的管理后台——由我们为您搭建，无需开发或托管。您只需建设自己的客户网站。",
+      "p1": "客户、文件服务、价格、点数和发票集中管理",
+      "p2": "与我们自己的调校商每天使用的管理后台相同",
+      "p3": "与 API 配合：您的网站发送任务，您在这里管理一切",
+      "cta": "咨询我们"
     }
   }
 }

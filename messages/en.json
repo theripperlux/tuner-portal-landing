@@ -1263,6 +1263,9 @@
     "eyebrow": "Apply",
     "title": "Apply for your portal",
     "lead": "Two minutes, three short steps. We review every application personally and get back to you within one business day.",
+    "customerNoteTitle": "Just want tuned files as a customer?",
+    "customerNoteBody": "You don't need your own portal — create a customer account on our file service and order directly.",
+    "customerNoteAction": "Register as a customer",
     "stepYou": "You",
     "stepCompany": "Your company",
     "stepDomains": "Your domains",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "Have your own portal address?",
-    "lead": "Every portal runs on its own address. Tell us who you are and where your portal lives — we'll take you straight to its sign-in.",
-    "roleQuestion": "Who are you?",
-    "roleTeam": "My tuning business",
-    "roleTeamDesc": "I run a portal or work in one.",
-    "roleCustomer": "I'm a customer",
-    "roleCustomerDesc": "I order files from a tuner.",
-    "addressLabelTeam": "Your admin panel address",
-    "addressLabelCustomer": "Your tuner's portal address",
-    "addressHintTeam": "The address you chose for your team — paste the whole link if that's easier.",
-    "addressHintCustomer": "The address where you upload files — the links in your tuner's emails lead there.",
-    "submit": "Go to sign-in",
-    "opening": "Opening {host}…",
-    "privacyNote": "You sign in on your portal itself — this website never sees your password.",
-    "errorEmpty": "Please enter your portal address.",
-    "errorInvalid": "That doesn't look like a web address. Example: portal.yourcompany.com",
-    "errorThisSite": "That's this website. Please enter your own portal's address.",
-    "recentTitle": "Recently used on this device",
-    "recentForget": "Forget {host}",
-    "recentOr": "or enter another address",
+    "customerTitle": "Ordering files as a customer?",
+    "customerBody": "Create your customer account or sign in on our customer portal.",
+    "customerRegister": "Create account",
+    "customerLogin": "Sign in",
+    "ownPortalTitle": "Have your own portal?",
+    "ownPortalBody": "Sign in on your own admin address — the one in your approval email. Your customers sign in on your customer portal.",
     "helpTitle": "Need help signing in?",
     "helpTeamTitle": "Forgot your admin address?",
     "helpTeamBody": "It's in the approval email we sent when your account was approved. Can't find it? Message us and we'll help you right away.",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "Don't know your tuner's address?",
     "helpCustomerBody": "Ask the tuning company you work with, or open a link in one of their emails — it leads to their portal. Each portal belongs to its company, so we can't look it up for you.",
     "helpPasswordTitle": "Forgot your password?",
-    "helpPasswordBody": "Open your portal and choose “Forgot password” on its sign-in page. You'll get a code by email to set a new one.",
-    "notYet": "Don't have a portal yet?",
-    "notYetAction": "Apply now"
+    "helpPasswordBody": "Open your portal and choose “Forgot password” on its sign-in page. You'll get a code by email to set a new one."
   },
   "LiveChat": {
     "open": "Open live chat",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "Write to our team under Support, or in the chat of a job.",
       "openSupport": "Open Support",
       "startTitle": "Getting started",
-      "startLead": "Four steps from sign-up to your first live job.",
+      "startLead": "From sign-up to live jobs — each step ticks itself off.",
+      "startProgress": "{done} of {total} done",
+      "startDone": "Done",
       "start": {
         "guide": {
           "title": "Read the API guide",
@@ -1488,12 +1477,27 @@
           "title": "Buy credits",
           "body": "Fill in your billing profile, then top up. Live jobs are charged per finished job."
         },
-        "emails": {
-          "title": "Choose your emails",
-          "body": "Get an email when our team writes or changes a job."
+        "firstCall": {
+          "title": "Make your first API call",
+          "body": "Run the example on the API keys page with your test key — it returns your balance."
+        },
+        "liveKey": {
+          "title": "Create a live key",
+          "body": "When your integration works, switch your application to a live key."
+        },
+        "webhook": {
+          "title": "Set a webhook",
+          "body": "Get job updates instantly instead of polling — add an https URL to a key."
         }
       },
-      "balance": "Balance"
+      "balance": "Balance",
+      "adminPanel": {
+        "title": "Ready-made admin panel",
+        "body": "Don't want to build an admin area? We set up our complete admin panel for you at yourcompany.tunerportal.com — customers, file services, pricing and invoices. You only build your customer site.",
+        "action": "Ask for it",
+        "ticketSubject": "Hosted admin panel",
+        "ticketText": "Hello, we'd like the hosted admin panel at <company>.tunerportal.com for our account. Our preferred address: "
+      }
     },
     "fileServices": {
       "title": "File services",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "Search by request ID",
       "loadError": "Your file services couldn't be loaded. Please try again in a moment.",
       "emptyTitle": "No file services yet",
-      "emptyBody": "Files you submit through the API appear here.",
+      "emptyBody": "Jobs your application sends through the API appear here. Start with a test key — the whole flow runs with a sample result and nothing is charged.",
+      "emptyKeys": "Create a test key",
+      "emptyGuide": "Download the API guide",
+      "noMatchTitle": "No matching jobs",
+      "noMatchBody": "Try another status or search term.",
       "colRequest": "Request",
       "colVehicle": "Vehicle",
       "colSolutions": "Solutions",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "Not set",
       "rotateWebhook": "New signing secret",
+      "testWebhook": "Send test event",
+      "testWebhookSending": "Sending…",
+      "testWebhookOk": "Delivered — your endpoint answered {status} in {ms} ms.",
+      "testWebhookFailed": "Not delivered: {reason}",
       "label": "Name",
       "labelHint": "For you only, e.g. \"Shop production\".",
       "optional": "Optional",
@@ -1652,7 +1664,9 @@
       "guidePdf": "Download API guide (PDF)",
       "guideLead": "The complete integration guide with examples.",
       "openApi": "OpenAPI (Postman)",
-      "openApiHint": "Import this address in Postman or Insomnia (Import → Link), or generate a client with OpenAPI Generator."
+      "openApiHint": "Import this address in Postman or Insomnia (Import → Link), or generate a client with OpenAPI Generator.",
+      "firstCallTitle": "Your first request",
+      "firstCallBody": "Check that your key works: run this with your key and secret — it returns your credit balance. Then follow the API guide for your first job."
     },
     "billing": {
       "title": "Credits",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "Job closed, reopened or refunded",
             "hint": "Our team changed the status of one of your jobs."
+          },
+          "fileService:managedReturned": {
+            "label": "Job returned to you",
+            "hint": "Our team handed a job back — your team now completes it."
           },
           "platform:insufficientCredits": {
             "label": "Not enough credits",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "Optional extras",
-    "title": "Let our team tune your files — or connect your own software",
-    "lead": "Two optional ways to use our automatic solution system and our tuning team — you can always run everything yourself.",
+    "title": "More ways we can help",
+    "lead": "Optional extras — use any of them, or run everything yourself.",
     "managed": {
       "title": "Our tuning team does the work",
       "body": "Turn on Auto-Managed and every file your customers upload goes to our tuning team. Most are finished in seconds by our automatic solution system; the rest by an experienced technician.",
@@ -2121,6 +2139,14 @@
       "p2": "Results by webhook and download link, with a chat for questions",
       "p3": "Free test keys to build your integration before you go live",
       "cta": "Get API access"
+    },
+    "panel": {
+      "title": "Ready-made admin panel",
+      "body": "Get our complete admin panel at yourcompany.tunerportal.com — set up by us, nothing to build or host. You only build your own customer site.",
+      "p1": "Customers, file services, pricing, credits and invoices in one place",
+      "p2": "The same admin panel our own tuners use every day",
+      "p3": "Works with the API: your site sends the jobs, you manage everything here",
+      "cta": "Ask us about it"
     }
   }
 }

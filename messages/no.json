@@ -1263,6 +1263,9 @@
     "eyebrow": "Søknad",
     "title": "Søk om din portal",
     "lead": "To minutter, tre korte steg. Vi går gjennom hver søknad personlig og svarer innen én virkedag.",
+    "customerNoteTitle": "Vil du bare ha tunede filer som kunde?",
+    "customerNoteBody": "Da trenger du ikke egen portal — opprett en kundekonto i filtjenesten vår og bestill direkte.",
+    "customerNoteAction": "Registrer deg som kunde",
     "stepYou": "Deg",
     "stepCompany": "Bedriften din",
     "stepDomains": "Domenene dine",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "Har du din egen portaladresse?",
-    "lead": "Hver portal har sin egen adresse. Fortell oss hvem du er og hvor portalen din ligger — så tar vi deg rett til innloggingen.",
-    "roleQuestion": "Hvem er du?",
-    "roleTeam": "Tuningbedriften min",
-    "roleTeamDesc": "Jeg driver en portal eller jobber i en.",
-    "roleCustomer": "Jeg er kunde",
-    "roleCustomerDesc": "Jeg bestiller filer fra en tuner.",
-    "addressLabelTeam": "Adressen til adminpanelet ditt",
-    "addressLabelCustomer": "Portaladressen til tuneren din",
-    "addressHintTeam": "Adressen du valgte for teamet ditt — lim inn hele lenken hvis det er enklere.",
-    "addressHintCustomer": "Adressen der du laster opp filer — lenkene i e-postene fra tuneren din leder dit.",
-    "submit": "Gå til innlogging",
-    "opening": "Åpner {host}…",
-    "privacyNote": "Du logger inn på selve portalen — dette nettstedet ser aldri passordet ditt.",
-    "errorEmpty": "Skriv inn adressen til portalen din.",
-    "errorInvalid": "Det ser ikke ut som en nettadresse. Eksempel: portal.dittfirma.no",
-    "errorThisSite": "Det er adressen til dette nettstedet. Skriv inn adressen til din egen portal.",
-    "recentTitle": "Nylig brukt på denne enheten",
-    "recentForget": "Glem {host}",
-    "recentOr": "eller skriv inn en annen adresse",
+    "customerTitle": "Bestiller du filer som kunde?",
+    "customerBody": "Opprett kundekontoen din eller logg inn på kundeportalen vår.",
+    "customerRegister": "Opprett konto",
+    "customerLogin": "Logg inn",
+    "ownPortalTitle": "Har du din egen portal?",
+    "ownPortalBody": "Logg inn på din egen adminadresse — den står i godkjenningse-posten. Kundene dine logger inn på din kundeportal.",
     "helpTitle": "Trenger du hjelp med å logge inn?",
     "helpTeamTitle": "Glemt adminadressen?",
     "helpTeamBody": "Den står i godkjenningsmeldingen vi sendte da kontoen din ble godkjent. Finner du den ikke? Skriv til oss, så hjelper vi deg med en gang.",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "Vet du ikke adressen til tuneren din?",
     "helpCustomerBody": "Spør tuningbedriften du jobber med, eller åpne en lenke i en av e-postene deres — den leder til portalen deres. Hver portal tilhører sin bedrift, så vi kan ikke slå den opp for deg.",
     "helpPasswordTitle": "Glemt passordet?",
-    "helpPasswordBody": "Åpne portalen din og velg «Glemt passord» på innloggingssiden. Du får en kode på e-post for å lage et nytt.",
-    "notYet": "Har du ikke portal ennå?",
-    "notYetAction": "Søk nå"
+    "helpPasswordBody": "Åpne portalen din og velg «Glemt passord» på innloggingssiden. Du får en kode på e-post for å lage et nytt."
   },
   "LiveChat": {
     "open": "Åpne livechat",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "Skriv til teamet vårt under Support, eller i chatten til en jobb.",
       "openSupport": "Åpne Support",
       "startTitle": "Kom i gang",
-      "startLead": "Fire steg fra registrering til din første ekte jobb.",
+      "startLead": "Fra registrering til ekte jobber — hvert steg huker seg av selv.",
+      "startProgress": "{done} av {total} fullført",
+      "startDone": "Fullført",
       "start": {
         "guide": {
           "title": "Les API-veiledningen",
@@ -1488,12 +1477,27 @@
           "title": "Kjøp kreditter",
           "body": "Fyll ut faktureringsprofilen og fyll på. Ekte jobber belastes per ferdig jobb."
         },
-        "emails": {
-          "title": "Velg e-postene dine",
-          "body": "Få en e-post når teamet vårt skriver eller endrer en jobb."
+        "firstCall": {
+          "title": "Gjør ditt første API-kall",
+          "body": "Kjør eksemplet på siden API-nøkler med testnøkkelen din — det returnerer saldoen din."
+        },
+        "liveKey": {
+          "title": "Opprett en live-nøkkel",
+          "body": "Når integrasjonen virker, bytter du applikasjonen til en live-nøkkel."
+        },
+        "webhook": {
+          "title": "Sett opp en webhook",
+          "body": "Få jobboppdateringer med en gang i stedet for å spørre — legg til en https-URL på en nøkkel."
         }
       },
-      "balance": "Saldo"
+      "balance": "Saldo",
+      "adminPanel": {
+        "title": "Ferdig adminpanel",
+        "body": "Vil du ikke bygge et adminområde? Vi setter opp vårt komplette adminpanel for deg på dittfirma.tunerportal.com — kunder, filtjenester, priser og fakturaer. Du bygger bare kundesiden.",
+        "action": "Be om det",
+        "ticketSubject": "Hostet adminpanel",
+        "ticketText": "Hei, vi ønsker det hostede adminpanelet på <firma>.tunerportal.com for kontoen vår. Ønsket adresse: "
+      }
     },
     "fileServices": {
       "title": "Filtjenester",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "Søk etter forespørsels-ID",
       "loadError": "Filtjenestene dine kunne ikke lastes. Prøv igjen om et øyeblikk.",
       "emptyTitle": "Ingen filtjenester ennå",
-      "emptyBody": "Filer du sender via API-et, vises her.",
+      "emptyBody": "Jobber applikasjonen din sender via API-et, vises her. Start med en testnøkkel — hele flyten kjører med et eksempelresultat, og ingenting belastes.",
+      "emptyKeys": "Opprett en testnøkkel",
+      "emptyGuide": "Last ned API-veiledningen",
+      "noMatchTitle": "Ingen jobber passer",
+      "noMatchBody": "Prøv en annen status eller et annet søkeord.",
       "colRequest": "Forespørsel",
       "colVehicle": "Kjøretøy",
       "colSolutions": "Løsninger",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "Ikke angitt",
       "rotateWebhook": "Ny signeringshemmelighet",
+      "testWebhook": "Send testhendelse",
+      "testWebhookSending": "Sender…",
+      "testWebhookOk": "Levert — endepunktet ditt svarte {status} på {ms} ms.",
+      "testWebhookFailed": "Ikke levert: {reason}",
       "label": "Navn",
       "labelHint": "Bare for deg, f.eks. «Nettbutikk produksjon».",
       "optional": "Valgfritt",
@@ -1652,7 +1664,9 @@
       "guidePdf": "Last ned API-veiledningen (PDF)",
       "guideLead": "Den komplette integrasjonsveiledningen med eksempler.",
       "openApi": "OpenAPI (Postman)",
-      "openApiHint": "Importer denne adressen i Postman eller Insomnia (Import → Link), eller generer en klient med OpenAPI Generator."
+      "openApiHint": "Importer denne adressen i Postman eller Insomnia (Import → Link), eller generer en klient med OpenAPI Generator.",
+      "firstCallTitle": "Din første forespørsel",
+      "firstCallBody": "Sjekk at nøkkelen virker: kjør dette med nøkkel og hemmelighet — det returnerer kredittsaldoen din. Følg deretter API-veiledningen for din første jobb."
     },
     "billing": {
       "title": "Kreditter",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "Jobb lukket, gjenåpnet eller refundert",
             "hint": "Teamet vårt endret statusen til en av jobbene dine."
+          },
+          "fileService:managedReturned": {
+            "label": "Jobb returnert til deg",
+            "hint": "Teamet vårt har gitt tilbake en jobb — teamet ditt fullfører den nå."
           },
           "platform:insufficientCredits": {
             "label": "For lite kreditter",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "Valgfrie tillegg",
-    "title": "La teamet vårt tune filene dine — eller koble til din egen programvare",
-    "lead": "To valgfrie måter å bruke det automatiske løsningssystemet og tuningteamet vårt på — du kan alltid gjøre alt selv.",
+    "title": "Flere måter vi kan hjelpe på",
+    "lead": "Valgfrie tillegg — bruk det du trenger, eller gjør alt selv.",
     "managed": {
       "title": "Tuningteamet vårt gjør jobben",
       "body": "Slå på Auto-Managed, så går hver fil kundene dine laster opp til tuningteamet vårt. De fleste blir ferdige på sekunder takket være det automatiske løsningssystemet; resten tar en erfaren tekniker.",
@@ -2121,6 +2139,14 @@
       "p2": "Resultater via webhook og nedlastingslenke, med chat for spørsmål",
       "p3": "Gratis testnøkler for å bygge integrasjonen før du går live",
       "cta": "Få API-tilgang"
+    },
+    "panel": {
+      "title": "Ferdig adminpanel",
+      "body": "Få vårt komplette adminpanel på dittfirma.tunerportal.com — satt opp av oss, ingenting å bygge eller drifte. Du bygger bare din egen kundeside.",
+      "p1": "Kunder, filtjenester, priser, kreditter og fakturaer på ett sted",
+      "p2": "Det samme adminpanelet som våre egne tunere bruker hver dag",
+      "p3": "Fungerer med API-et: siden din sender jobbene, du styrer alt her",
+      "cta": "Spør oss om det"
     }
   }
 }

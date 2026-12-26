@@ -14,12 +14,19 @@ import { createTicketAction } from "./actions";
 import { AttachmentPicker } from "./attachment-picker";
 import { MAX_SUBJECT_LENGTH, MAX_TICKET_ATTACHMENT_BYTES, MAX_TICKET_TEXT_LENGTH } from "./types";
 
-export function NewTicketForm() {
+export function NewTicketForm({
+  initialSubject = "",
+  initialText = "",
+}: {
+  /** Pre-filled request (e.g. asking for the hosted admin panel); editable. */
+  initialSubject?: string;
+  initialText?: string;
+}) {
   const t = useTranslations("Portal.support");
   const router = useRouter();
   const errorText = useErrorText();
-  const [subject, setSubject] = useState("");
-  const [text, setText] = useState("");
+  const [subject, setSubject] = useState(initialSubject);
+  const [text, setText] = useState(initialText);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

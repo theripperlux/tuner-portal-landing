@@ -1263,6 +1263,9 @@
     "eyebrow": "Candidatura",
     "title": "Richiedi il tuo portale",
     "lead": "Due minuti, tre brevi passaggi. Esaminiamo personalmente ogni candidatura e ti rispondiamo entro un giorno lavorativo.",
+    "customerNoteTitle": "Vuoi solo file elaborati come cliente?",
+    "customerNoteBody": "Non ti serve un portale tuo: crea un account cliente sul nostro servizio file e ordina direttamente.",
+    "customerNoteAction": "Registrati come cliente",
     "stepYou": "Tu",
     "stepCompany": "La tua azienda",
     "stepDomains": "I tuoi domini",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "Hai un indirizzo del portale tutto tuo?",
-    "lead": "Ogni portale ha il proprio indirizzo. Dicci chi sei e dove si trova il tuo portale: ti portiamo direttamente al suo accesso.",
-    "roleQuestion": "Chi sei?",
-    "roleTeam": "La mia azienda di tuning",
-    "roleTeamDesc": "Gestisco un portale o ci lavoro.",
-    "roleCustomer": "Sono un cliente",
-    "roleCustomerDesc": "Ordino file da un preparatore.",
-    "addressLabelTeam": "Indirizzo del tuo pannello di amministrazione",
-    "addressLabelCustomer": "Indirizzo del portale del tuo preparatore",
-    "addressHintTeam": "L’indirizzo scelto per il tuo team: incolla il link completo se è più semplice.",
-    "addressHintCustomer": "L’indirizzo dove carichi i file: i link nelle email del tuo preparatore portano lì.",
-    "submit": "Vai all’accesso",
-    "opening": "Apertura di {host}…",
-    "privacyNote": "Accedi direttamente sul tuo portale: questo sito non vede mai la tua password.",
-    "errorEmpty": "Inserisci l’indirizzo del tuo portale.",
-    "errorInvalid": "Non sembra un indirizzo web. Esempio: portal.tuaazienda.com",
-    "errorThisSite": "Questo è l’indirizzo di questo sito. Inserisci quello del tuo portale.",
-    "recentTitle": "Usati di recente su questo dispositivo",
-    "recentForget": "Dimentica {host}",
-    "recentOr": "oppure inserisci un altro indirizzo",
+    "customerTitle": "Ordini file come cliente?",
+    "customerBody": "Crea il tuo account cliente o accedi al nostro portale clienti.",
+    "customerRegister": "Crea account",
+    "customerLogin": "Accedi",
+    "ownPortalTitle": "Hai un portale tutto tuo?",
+    "ownPortalBody": "Accedi al tuo indirizzo di amministrazione, quello indicato nell'e-mail di approvazione. I tuoi clienti accedono al tuo portale clienti.",
     "helpTitle": "Serve aiuto per accedere?",
     "helpTeamTitle": "Hai dimenticato l’indirizzo di amministrazione?",
     "helpTeamBody": "Si trova nell’email inviata quando il tuo account è stato approvato. Non la trovi? Scrivici e ti aiutiamo subito.",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "Non conosci l’indirizzo del tuo preparatore?",
     "helpCustomerBody": "Chiedi all’azienda di tuning con cui lavori, oppure apri un link in una delle sue email: porta al suo portale. Ogni portale appartiene alla sua azienda, quindi non possiamo cercarlo per te.",
     "helpPasswordTitle": "Password dimenticata?",
-    "helpPasswordBody": "Apri il tuo portale e scegli «Password dimenticata» nella pagina di accesso. Riceverai un codice via email per impostarne una nuova.",
-    "notYet": "Non hai ancora un portale?",
-    "notYetAction": "Candidati ora"
+    "helpPasswordBody": "Apri il tuo portale e scegli «Password dimenticata» nella pagina di accesso. Riceverai un codice via email per impostarne una nuova."
   },
   "LiveChat": {
     "open": "Apri la chat dal vivo",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "Scrivi al nostro team in Supporto o nella chat di un lavoro.",
       "openSupport": "Apri Supporto",
       "startTitle": "Per iniziare",
-      "startLead": "Quattro passaggi dalla registrazione al tuo primo lavoro reale.",
+      "startLead": "Dalla registrazione ai lavori reali: ogni passo si spunta da solo.",
+      "startProgress": "{done} di {total} completati",
+      "startDone": "Fatto",
       "start": {
         "guide": {
           "title": "Leggi la guida API",
@@ -1488,12 +1477,27 @@
           "title": "Acquista crediti",
           "body": "Compila il profilo di fatturazione, poi ricarica. I lavori reali sono addebitati per lavoro completato."
         },
-        "emails": {
-          "title": "Scegli le tue email",
-          "body": "Ricevi un’email quando il nostro team scrive o modifica un lavoro."
+        "firstCall": {
+          "title": "Fai la tua prima chiamata API",
+          "body": "Esegui l'esempio della pagina Chiavi API con la tua chiave di test: restituisce il tuo saldo."
+        },
+        "liveKey": {
+          "title": "Crea una chiave live",
+          "body": "Quando l'integrazione funziona, passa la tua applicazione a una chiave live."
+        },
+        "webhook": {
+          "title": "Imposta un webhook",
+          "body": "Ricevi gli aggiornamenti dei lavori subito invece di interrogare: aggiungi un URL https a una chiave."
         }
       },
-      "balance": "Saldo"
+      "balance": "Saldo",
+      "adminPanel": {
+        "title": "Pannello di amministrazione pronto",
+        "body": "Non vuoi creare un'area di amministrazione? Configuriamo per te il nostro pannello completo su tuaazienda.tunerportal.com: clienti, servizi file, prezzi e fatture. Tu crei solo il tuo sito clienti.",
+        "action": "Richiedilo",
+        "ticketSubject": "Pannello di amministrazione ospitato",
+        "ticketText": "Buongiorno, vorremmo il pannello di amministrazione ospitato su <azienda>.tunerportal.com per il nostro account. Indirizzo preferito: "
+      }
     },
     "fileServices": {
       "title": "Servizi file",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "Cerca per ID richiesta",
       "loadError": "Impossibile caricare i tuoi servizi file. Riprova tra un momento.",
       "emptyTitle": "Ancora nessun servizio file",
-      "emptyBody": "I file inviati tramite API compaiono qui.",
+      "emptyBody": "Qui compaiono i lavori che la tua applicazione invia tramite API. Inizia con una chiave di test: tutto il flusso funziona con un risultato di esempio e non viene addebitato nulla.",
+      "emptyKeys": "Crea una chiave di test",
+      "emptyGuide": "Scarica la guida API",
+      "noMatchTitle": "Nessun lavoro corrispondente",
+      "noMatchBody": "Prova un altro stato o un altro termine di ricerca.",
       "colRequest": "Richiesta",
       "colVehicle": "Veicolo",
       "colSolutions": "Soluzioni",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "Non impostato",
       "rotateWebhook": "Nuovo segreto di firma",
+      "testWebhook": "Invia evento di test",
+      "testWebhookSending": "Invio…",
+      "testWebhookOk": "Consegnato: il tuo endpoint ha risposto {status} in {ms} ms.",
+      "testWebhookFailed": "Non consegnato: {reason}",
       "label": "Nome",
       "labelHint": "Solo per te, ad es. «Shop produzione».",
       "optional": "Facoltativo",
@@ -1652,7 +1664,9 @@
       "guidePdf": "Scarica la guida API (PDF)",
       "guideLead": "La guida completa all’integrazione con esempi.",
       "openApi": "OpenAPI (Postman)",
-      "openApiHint": "Importa questo indirizzo in Postman o Insomnia (Import → Link), oppure genera un client con OpenAPI Generator."
+      "openApiHint": "Importa questo indirizzo in Postman o Insomnia (Import → Link), oppure genera un client con OpenAPI Generator.",
+      "firstCallTitle": "La tua prima richiesta",
+      "firstCallBody": "Verifica che la chiave funzioni: esegui questo con chiave e secret, restituisce il tuo saldo crediti. Poi segui la guida API per il tuo primo lavoro."
     },
     "billing": {
       "title": "Crediti",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "Lavoro chiuso, riaperto o rimborsato",
             "hint": "Il nostro team ha cambiato lo stato di uno dei tuoi lavori."
+          },
+          "fileService:managedReturned": {
+            "label": "Lavoro restituito",
+            "hint": "Il nostro team ti ha restituito un lavoro: ora lo completa il tuo team."
           },
           "platform:insufficientCredits": {
             "label": "Crediti insufficienti",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "Extra facoltativi",
-    "title": "Lascia che il nostro team prepari i tuoi file, oppure collega il tuo software",
-    "lead": "Due modi facoltativi per usare il nostro sistema di soluzioni automatico e il nostro team di tuning: puoi sempre gestire tutto da solo.",
+    "title": "Altri modi per aiutarti",
+    "lead": "Extra facoltativi: usa quelli che ti servono, oppure gestisci tutto da solo.",
     "managed": {
       "title": "Il nostro team di tuning fa il lavoro",
       "body": "Attiva Auto-Managed e ogni file caricato dai tuoi clienti va al nostro team di tuning. La maggior parte viene completata in pochi secondi dal nostro sistema di soluzioni automatico; il resto da un tecnico esperto.",
@@ -2121,6 +2139,14 @@
       "p2": "Risultati via webhook e link di download, con chat per le domande",
       "p3": "Chiavi di test gratuite per costruire l'integrazione prima di partire",
       "cta": "Ottieni l'accesso API"
+    },
+    "panel": {
+      "title": "Pannello di amministrazione pronto",
+      "body": "Ottieni il nostro pannello di amministrazione completo su tuaazienda.tunerportal.com: lo configuriamo noi, niente da sviluppare o ospitare. Tu crei solo il tuo sito clienti.",
+      "p1": "Clienti, servizi file, prezzi, crediti e fatture in un unico posto",
+      "p2": "Lo stesso pannello che i nostri tuner usano ogni giorno",
+      "p3": "Funziona con l'API: il tuo sito invia i lavori, tu gestisci tutto qui",
+      "cta": "Chiedici informazioni"
     }
   }
 }

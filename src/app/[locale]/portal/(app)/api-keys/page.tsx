@@ -51,6 +51,8 @@ export default async function PortalApiKeysPage({ params, searchParams }: PagePr
   ]);
 
   const t = await getTranslations("Portal.apiKeys");
+  // A request that only needs a key: proves the key pair works.
+  const firstCall = `curl ${PUBLIC_API_URL}/api/v1/tenant/balance \\\n  -H "x-api-key: YOUR_KEY" -H "x-api-secret: YOUR_SECRET"`;
   const format = await getFormatter();
   const keyLabels: Record<string, string> = {};
   for (const key of keys ?? []) keyLabels[key.id] = key.label || key.key.slice(0, 12);
@@ -111,6 +113,21 @@ export default async function PortalApiKeysPage({ params, searchParams }: PagePr
           )}
         </div>
       </Card>
+
+      {PUBLIC_API_URL && (
+        <Card className="p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="font-semibold">{t("firstCallTitle")}</h2>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-fg-muted">{t("firstCallBody")}</p>
+            </div>
+            <CopyButton value={firstCall} label={t("copy")} />
+          </div>
+          <pre className="mt-3 overflow-x-auto rounded-xl bg-surface-2 p-4 font-mono text-xs leading-relaxed text-fg" dir="ltr">
+            {firstCall}
+          </pre>
+        </Card>
+      )}
 
       {keys ? (
         <ApiKeysManager keys={keys} />

@@ -1263,6 +1263,9 @@
     "eyebrow": "Ansökan",
     "title": "Ansök om din portal",
     "lead": "Två minuter, tre korta steg. Vi går igenom varje ansökan personligen och återkommer inom en arbetsdag.",
+    "customerNoteTitle": "Vill du bara ha tunade filer som kund?",
+    "customerNoteBody": "Då behöver du ingen egen portal — skapa ett kundkonto i vår filtjänst och beställ direkt.",
+    "customerNoteAction": "Registrera dig som kund",
     "stepYou": "Du",
     "stepCompany": "Ditt företag",
     "stepDomains": "Dina domäner",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "Har du en egen portaladress?",
-    "lead": "Varje portal har sin egen adress. Berätta vem du är och var din portal finns — så tar vi dig direkt till inloggningen.",
-    "roleQuestion": "Vem är du?",
-    "roleTeam": "Mitt tuningföretag",
-    "roleTeamDesc": "Jag driver en portal eller arbetar i en.",
-    "roleCustomer": "Jag är kund",
-    "roleCustomerDesc": "Jag beställer filer från en tuner.",
-    "addressLabelTeam": "Adressen till din adminpanel",
-    "addressLabelCustomer": "Din tuners portaladress",
-    "addressHintTeam": "Adressen du valde för ditt team — klistra in hela länken om det är enklare.",
-    "addressHintCustomer": "Adressen där du laddar upp filer — länkarna i din tuners mejl leder dit.",
-    "submit": "Gå till inloggning",
-    "opening": "Öppnar {host}…",
-    "privacyNote": "Du loggar in på själva portalen — den här webbplatsen ser aldrig ditt lösenord.",
-    "errorEmpty": "Ange din portals adress.",
-    "errorInvalid": "Det ser inte ut som en webbadress. Exempel: portal.dittforetag.se",
-    "errorThisSite": "Det är den här webbplatsens adress. Ange din egen portals adress.",
-    "recentTitle": "Nyligen använda på den här enheten",
-    "recentForget": "Glöm {host}",
-    "recentOr": "eller ange en annan adress",
+    "customerTitle": "Beställer du filer som kund?",
+    "customerBody": "Skapa ditt kundkonto eller logga in på vår kundportal.",
+    "customerRegister": "Skapa konto",
+    "customerLogin": "Logga in",
+    "ownPortalTitle": "Har du en egen portal?",
+    "ownPortalBody": "Logga in på din egen adminadress — den finns i ditt godkännandemejl. Dina kunder loggar in på din kundportal.",
     "helpTitle": "Behöver du hjälp att logga in?",
     "helpTeamTitle": "Glömt din adminadress?",
     "helpTeamBody": "Den finns i godkännandemejlet vi skickade när ditt konto godkändes. Hittar du det inte? Skriv till oss så hjälper vi dig direkt.",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "Vet du inte din tuners adress?",
     "helpCustomerBody": "Fråga tuningföretaget du arbetar med, eller öppna en länk i något av deras mejl — den leder till deras portal. Varje portal tillhör sitt företag, så vi kan inte slå upp den åt dig.",
     "helpPasswordTitle": "Glömt lösenordet?",
-    "helpPasswordBody": "Öppna din portal och välj ”Glömt lösenord” på inloggningssidan. Du får en kod via e-post för att välja ett nytt.",
-    "notYet": "Har du ingen portal ännu?",
-    "notYetAction": "Ansök nu"
+    "helpPasswordBody": "Öppna din portal och välj ”Glömt lösenord” på inloggningssidan. Du får en kod via e-post för att välja ett nytt."
   },
   "LiveChat": {
     "open": "Öppna livechatt",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "Skriv till vårt team under Support, eller i chatten för ett jobb.",
       "openSupport": "Öppna Support",
       "startTitle": "Kom igång",
-      "startLead": "Fyra steg från registrering till ditt första skarpa jobb.",
+      "startLead": "Från registrering till riktiga jobb — varje steg bockas av av sig självt.",
+      "startProgress": "{done} av {total} klara",
+      "startDone": "Klart",
       "start": {
         "guide": {
           "title": "Läs API-guiden",
@@ -1488,12 +1477,27 @@
           "title": "Köp krediter",
           "body": "Fyll i din faktureringsprofil och fyll på. Skarpa jobb debiteras per färdigt jobb."
         },
-        "emails": {
-          "title": "Välj dina mejl",
-          "body": "Få ett mejl när vårt team skriver eller ändrar ett jobb."
+        "firstCall": {
+          "title": "Gör ditt första API-anrop",
+          "body": "Kör exemplet på sidan API-nycklar med din testnyckel — det returnerar ditt saldo."
+        },
+        "liveKey": {
+          "title": "Skapa en live-nyckel",
+          "body": "När integrationen fungerar byter du applikationen till en live-nyckel."
+        },
+        "webhook": {
+          "title": "Ställ in en webhook",
+          "body": "Få jobbuppdateringar direkt i stället för att fråga — lägg till en https-URL på en nyckel."
         }
       },
-      "balance": "Saldo"
+      "balance": "Saldo",
+      "adminPanel": {
+        "title": "Färdig adminpanel",
+        "body": "Vill du inte bygga ett adminområde? Vi sätter upp vår kompletta adminpanel åt dig på dittforetag.tunerportal.com — kunder, filtjänster, priser och fakturor. Du bygger bara kundsidan.",
+        "action": "Begär den",
+        "ticketSubject": "Hostad adminpanel",
+        "ticketText": "Hej, vi vill ha den hostade adminpanelen på <foretag>.tunerportal.com för vårt konto. Önskad adress: "
+      }
     },
     "fileServices": {
       "title": "Filtjänster",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "Sök på ärende-ID",
       "loadError": "Dina filtjänster kunde inte laddas. Försök igen om en stund.",
       "emptyTitle": "Inga filtjänster ännu",
-      "emptyBody": "Filer du skickar via API:et visas här.",
+      "emptyBody": "Jobb som din applikation skickar via API:t visas här. Börja med en testnyckel — hela flödet körs med ett exempelresultat och inget debiteras.",
+      "emptyKeys": "Skapa en testnyckel",
+      "emptyGuide": "Ladda ner API-guiden",
+      "noMatchTitle": "Inga matchande jobb",
+      "noMatchBody": "Prova en annan status eller ett annat sökord.",
       "colRequest": "Ärende",
       "colVehicle": "Fordon",
       "colSolutions": "Lösningar",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "Inte inställd",
       "rotateWebhook": "Ny signeringshemlighet",
+      "testWebhook": "Skicka testhändelse",
+      "testWebhookSending": "Skickar…",
+      "testWebhookOk": "Levererat — din endpoint svarade {status} på {ms} ms.",
+      "testWebhookFailed": "Inte levererat: {reason}",
       "label": "Namn",
       "labelHint": "Bara för dig, t.ex. ”Butik produktion”.",
       "optional": "Valfritt",
@@ -1652,7 +1664,9 @@
       "guidePdf": "Ladda ner API-guiden (PDF)",
       "guideLead": "Den kompletta integrationsguiden med exempel.",
       "openApi": "OpenAPI (Postman)",
-      "openApiHint": "Importera den här adressen i Postman eller Insomnia (Import → Link), eller generera en klient med OpenAPI Generator."
+      "openApiHint": "Importera den här adressen i Postman eller Insomnia (Import → Link), eller generera en klient med OpenAPI Generator.",
+      "firstCallTitle": "Din första begäran",
+      "firstCallBody": "Kontrollera att nyckeln fungerar: kör detta med din nyckel och hemlighet — det returnerar ditt kreditsaldo. Följ sedan API-guiden för ditt första jobb."
     },
     "billing": {
       "title": "Krediter",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "Jobb stängt, återöppnat eller återbetalt",
             "hint": "Vårt team ändrade status på ett av dina jobb."
+          },
+          "fileService:managedReturned": {
+            "label": "Jobb tillbakalämnat till dig",
+            "hint": "Vårt team har lämnat tillbaka ett jobb — ditt team slutför det nu."
           },
           "platform:insufficientCredits": {
             "label": "För lite krediter",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "Valfria tillägg",
-    "title": "Låt vårt team tunea dina filer — eller koppla in din egen programvara",
-    "lead": "Två valfria sätt att använda vårt automatiska lösningssystem och vårt tuningteam — du kan alltid sköta allt själv.",
+    "title": "Fler sätt vi kan hjälpa till",
+    "lead": "Valfria tillägg — använd det du behöver, eller sköt allt själv.",
     "managed": {
       "title": "Vårt tuningteam gör jobbet",
       "body": "Slå på Auto-Managed så går varje fil dina kunder laddar upp till vårt tuningteam. De flesta blir klara på sekunder tack vare vårt automatiska lösningssystem; resten tar en erfaren tekniker.",
@@ -2121,6 +2139,14 @@
       "p2": "Resultat via webhook och nedladdningslänk, med chatt för frågor",
       "p3": "Gratis testnycklar för att bygga integrationen innan du går live",
       "cta": "Få API-åtkomst"
+    },
+    "panel": {
+      "title": "Färdig adminpanel",
+      "body": "Få vår kompletta adminpanel på dittforetag.tunerportal.com — uppsatt av oss, inget att bygga eller drifta. Du bygger bara din egen kundsida.",
+      "p1": "Kunder, filtjänster, priser, krediter och fakturor på ett ställe",
+      "p2": "Samma adminpanel som våra egna tunare använder varje dag",
+      "p3": "Fungerar med API:t: din sida skickar jobben, du sköter allt här",
+      "cta": "Fråga oss"
     }
   }
 }

@@ -100,8 +100,21 @@ export default async function PortalFileServicesPage({
 
       {result && result.rows.length === 0 && (
         <Card className="p-10 text-center">
-          <p className="font-semibold">{t("emptyTitle")}</p>
-          <p className="mt-1 text-sm text-fg-muted">{t("emptyBody")}</p>
+          <p className="font-semibold">{status || search ? t("noMatchTitle") : t("emptyTitle")}</p>
+          <p className="mx-auto mt-1 max-w-lg text-sm leading-relaxed text-fg-muted">
+            {status || search ? t("noMatchBody") : t("emptyBody")}
+          </p>
+          {!status && !search && (
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              <Link href={PORTAL_PATHS.apiKeys} className={buttonClass("primary", "md")}>
+                {t("emptyKeys")}
+              </Link>
+              {/* A file download from a route handler, not a page. */}
+              <a href="/api/portal/api-guide" download className={buttonClass("secondary", "md")}>
+                {t("emptyGuide")}
+              </a>
+            </div>
+          )}
         </Card>
       )}
 

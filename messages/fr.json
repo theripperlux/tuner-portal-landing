@@ -1263,6 +1263,9 @@
     "eyebrow": "Candidature",
     "title": "Demandez votre portail",
     "lead": "Deux minutes, trois étapes courtes. Nous examinons chaque candidature personnellement et vous répondons sous un jour ouvré.",
+    "customerNoteTitle": "Vous voulez simplement des fichiers en tant que client ?",
+    "customerNoteBody": "Pas besoin de votre propre portail — créez un compte client sur notre service de fichiers et commandez directement.",
+    "customerNoteAction": "S'inscrire comme client",
     "stepYou": "Vous",
     "stepCompany": "Votre entreprise",
     "stepDomains": "Vos domaines",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "Vous avez votre propre adresse de portail ?",
-    "lead": "Chaque portail a sa propre adresse. Dites-nous qui vous êtes et où se trouve votre portail — nous vous menons directement à sa page de connexion.",
-    "roleQuestion": "Qui êtes-vous ?",
-    "roleTeam": "Mon entreprise de tuning",
-    "roleTeamDesc": "Je gère un portail ou j’y travaille.",
-    "roleCustomer": "Je suis client",
-    "roleCustomerDesc": "Je commande des fichiers auprès d’un préparateur.",
-    "addressLabelTeam": "Adresse de votre panneau d’administration",
-    "addressLabelCustomer": "Adresse du portail de votre préparateur",
-    "addressHintTeam": "L’adresse choisie pour votre équipe — collez le lien complet si c’est plus simple.",
-    "addressHintCustomer": "L’adresse où vous envoyez vos fichiers — les liens des e-mails de votre préparateur y mènent.",
-    "submit": "Aller à la connexion",
-    "opening": "Ouverture de {host}…",
-    "privacyNote": "Vous vous connectez sur votre portail lui-même — ce site ne voit jamais votre mot de passe.",
-    "errorEmpty": "Veuillez saisir l’adresse de votre portail.",
-    "errorInvalid": "Cela ne ressemble pas à une adresse web. Exemple : portal.votreentreprise.com",
-    "errorThisSite": "C’est l’adresse de ce site. Veuillez saisir celle de votre propre portail.",
-    "recentTitle": "Utilisés récemment sur cet appareil",
-    "recentForget": "Oublier {host}",
-    "recentOr": "ou saisissez une autre adresse",
+    "customerTitle": "Vous commandez des fichiers en tant que client ?",
+    "customerBody": "Créez votre compte client ou connectez-vous sur notre portail client.",
+    "customerRegister": "Créer un compte",
+    "customerLogin": "Se connecter",
+    "ownPortalTitle": "Vous avez votre propre portail ?",
+    "ownPortalBody": "Connectez-vous sur votre propre adresse d'administration — celle de votre e-mail d'approbation. Vos clients se connectent sur votre portail client.",
     "helpTitle": "Besoin d’aide pour vous connecter ?",
     "helpTeamTitle": "Adresse d’administration oubliée ?",
     "helpTeamBody": "Elle figure dans l’e-mail envoyé lors de l’approbation de votre compte. Introuvable ? Écrivez-nous et nous vous aidons tout de suite.",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "Vous ne connaissez pas l’adresse de votre préparateur ?",
     "helpCustomerBody": "Demandez à l’entreprise de tuning avec laquelle vous travaillez, ou ouvrez un lien dans l’un de ses e-mails — il mène à son portail. Chaque portail appartient à son entreprise, nous ne pouvons donc pas le rechercher pour vous.",
     "helpPasswordTitle": "Mot de passe oublié ?",
-    "helpPasswordBody": "Ouvrez votre portail et choisissez « Mot de passe oublié » sur sa page de connexion. Vous recevrez un code par e-mail pour en définir un nouveau.",
-    "notYet": "Pas encore de portail ?",
-    "notYetAction": "Postuler maintenant"
+    "helpPasswordBody": "Ouvrez votre portail et choisissez « Mot de passe oublié » sur sa page de connexion. Vous recevrez un code par e-mail pour en définir un nouveau."
   },
   "LiveChat": {
     "open": "Ouvrir le chat en direct",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "Écrivez à notre équipe dans Support, ou dans le chat d’un travail.",
       "openSupport": "Ouvrir le support",
       "startTitle": "Bien démarrer",
-      "startLead": "Quatre étapes de l’inscription à votre premier travail réel.",
+      "startLead": "De l'inscription aux travaux réels — chaque étape se coche toute seule.",
+      "startProgress": "{done} sur {total} terminées",
+      "startDone": "Terminé",
       "start": {
         "guide": {
           "title": "Lire le guide de l’API",
@@ -1488,12 +1477,27 @@
           "title": "Acheter des crédits",
           "body": "Complétez votre profil de facturation, puis rechargez. Les travaux réels sont facturés par travail terminé."
         },
-        "emails": {
-          "title": "Choisir vos e-mails",
-          "body": "Recevez un e-mail quand notre équipe écrit ou modifie un travail."
+        "firstCall": {
+          "title": "Faire votre premier appel API",
+          "body": "Lancez l'exemple de la page Clés API avec votre clé de test — il renvoie votre solde."
+        },
+        "liveKey": {
+          "title": "Créer une clé réelle",
+          "body": "Quand votre intégration fonctionne, passez votre application sur une clé réelle."
+        },
+        "webhook": {
+          "title": "Configurer un webhook",
+          "body": "Recevez les mises à jour des travaux immédiatement au lieu d'interroger — ajoutez une URL https à une clé."
         }
       },
-      "balance": "Solde"
+      "balance": "Solde",
+      "adminPanel": {
+        "title": "Panneau d'administration prêt à l'emploi",
+        "body": "Vous ne voulez pas créer d'espace d'administration ? Nous installons pour vous notre panneau complet sur votreentreprise.tunerportal.com — clients, services de fichiers, prix et factures. Vous ne créez que votre site client.",
+        "action": "Le demander",
+        "ticketSubject": "Panneau d'administration hébergé",
+        "ticketText": "Bonjour, nous souhaitons le panneau d'administration hébergé sur <entreprise>.tunerportal.com pour notre compte. Adresse souhaitée : "
+      }
     },
     "fileServices": {
       "title": "Services de fichiers",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "Rechercher par ID de demande",
       "loadError": "Vos services de fichiers n’ont pas pu être chargés. Veuillez réessayer dans un instant.",
       "emptyTitle": "Aucun service de fichiers pour l’instant",
-      "emptyBody": "Les fichiers envoyés via l’API apparaissent ici.",
+      "emptyBody": "Les travaux envoyés par votre application via l'API apparaissent ici. Commencez avec une clé de test — tout le parcours fonctionne avec un résultat d'exemple et rien n'est facturé.",
+      "emptyKeys": "Créer une clé de test",
+      "emptyGuide": "Télécharger le guide API",
+      "noMatchTitle": "Aucun travail correspondant",
+      "noMatchBody": "Essayez un autre statut ou un autre terme de recherche.",
       "colRequest": "Demande",
       "colVehicle": "Véhicule",
       "colSolutions": "Solutions",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "Non défini",
       "rotateWebhook": "Nouveau secret de signature",
+      "testWebhook": "Envoyer un événement de test",
+      "testWebhookSending": "Envoi…",
+      "testWebhookOk": "Livré — votre point de terminaison a répondu {status} en {ms} ms.",
+      "testWebhookFailed": "Non livré : {reason}",
       "label": "Nom",
       "labelHint": "Pour vous uniquement, par ex. « Boutique production ».",
       "optional": "Facultatif",
@@ -1652,7 +1664,9 @@
       "guidePdf": "Télécharger le guide de l’API (PDF)",
       "guideLead": "Le guide d’intégration complet avec des exemples.",
       "openApi": "OpenAPI (Postman)",
-      "openApiHint": "Importez cette adresse dans Postman ou Insomnia (Import → Link), ou générez un client avec OpenAPI Generator."
+      "openApiHint": "Importez cette adresse dans Postman ou Insomnia (Import → Link), ou générez un client avec OpenAPI Generator.",
+      "firstCallTitle": "Votre première requête",
+      "firstCallBody": "Vérifiez que votre clé fonctionne : lancez ceci avec votre clé et votre secret — cela renvoie votre solde de crédits. Suivez ensuite le guide API pour votre premier travail."
     },
     "billing": {
       "title": "Crédits",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "Travail fermé, rouvert ou remboursé",
             "hint": "Notre équipe a modifié le statut de l’un de vos travaux."
+          },
+          "fileService:managedReturned": {
+            "label": "Travail qui vous est rendu",
+            "hint": "Notre équipe vous a rendu un travail — votre équipe le termine désormais."
           },
           "platform:insufficientCredits": {
             "label": "Crédits insuffisants",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "Options supplémentaires",
-    "title": "Laissez notre équipe préparer vos fichiers — ou connectez votre propre logiciel",
-    "lead": "Deux façons facultatives d'utiliser notre système de solutions automatique et notre équipe de tuning — vous pouvez toujours tout gérer vous-même.",
+    "title": "D'autres façons de vous aider",
+    "lead": "Options facultatives — utilisez celles qui vous servent, ou gérez tout vous-même.",
     "managed": {
       "title": "Notre équipe de tuning fait le travail",
       "body": "Activez Auto-Managed et chaque fichier envoyé par vos clients part à notre équipe de tuning. La plupart sont terminés en quelques secondes par notre système de solutions automatique ; le reste par un technicien expérimenté.",
@@ -2121,6 +2139,14 @@
       "p2": "Résultats par webhook et lien de téléchargement, avec un chat pour les questions",
       "p3": "Clés de test gratuites pour construire votre intégration avant le lancement",
       "cta": "Obtenir un accès API"
+    },
+    "panel": {
+      "title": "Panneau d'administration prêt à l'emploi",
+      "body": "Obtenez notre panneau d'administration complet sur votreentreprise.tunerportal.com — installé par nous, rien à développer ni à héberger. Vous ne créez que votre site client.",
+      "p1": "Clients, services de fichiers, prix, crédits et factures au même endroit",
+      "p2": "Le même panneau d'administration que nos tuners utilisent chaque jour",
+      "p3": "Fonctionne avec l'API : votre site envoie les travaux, vous gérez tout ici",
+      "cta": "Nous contacter"
     }
   }
 }

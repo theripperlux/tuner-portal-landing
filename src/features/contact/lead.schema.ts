@@ -3,10 +3,6 @@ import { z } from "zod";
 export const LEAD_TOPICS = ["sales", "demo", "customer-support", "partnership"] as const;
 export type LeadTopic = (typeof LEAD_TOPICS)[number];
 
-export function isLeadTopic(value: string): value is LeadTopic {
-  return (LEAD_TOPICS as readonly string[]).includes(value);
-}
-
 /**
  * Mirrors the backend `CreateLeadDto`. Error messages are translation keys
  * under `Form.errors`, resolved by the form.

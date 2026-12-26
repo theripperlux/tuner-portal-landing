@@ -1263,6 +1263,9 @@
     "eyebrow": "Beantragen",
     "title": "Portal beantragen",
     "lead": "Zwei Minuten, drei kurze Schritte. Wir prüfen jede Anfrage persönlich und melden uns innerhalb eines Werktags.",
+    "customerNoteTitle": "Sie möchten nur getunte Dateien als Kunde?",
+    "customerNoteBody": "Dafür brauchen Sie kein eigenes Portal — erstellen Sie ein Kundenkonto bei unserem Datei-Service und bestellen Sie direkt.",
+    "customerNoteAction": "Als Kunde registrieren",
     "stepYou": "Sie",
     "stepCompany": "Ihr Unternehmen",
     "stepDomains": "Ihre Domains",
@@ -1361,26 +1364,12 @@
     }
   },
   "SignIn": {
-    "title": "Sie haben eine eigene Portal-Adresse?",
-    "lead": "Jedes Portal läuft unter seiner eigenen Adresse. Sagen Sie uns, wer Sie sind und wo Ihr Portal liegt — wir bringen Sie direkt zur Anmeldung.",
-    "roleQuestion": "Wer sind Sie?",
-    "roleTeam": "Mein Tuning-Unternehmen",
-    "roleTeamDesc": "Ich betreibe ein Portal oder arbeite darin.",
-    "roleCustomer": "Ich bin Kunde",
-    "roleCustomerDesc": "Ich bestelle Dateien bei einem Tuner.",
-    "addressLabelTeam": "Adresse Ihres Admin-Panels",
-    "addressLabelCustomer": "Portal-Adresse Ihres Tuners",
-    "addressHintTeam": "Die Adresse, die Sie für Ihr Team gewählt haben — Sie können auch den ganzen Link einfügen.",
-    "addressHintCustomer": "Die Adresse, unter der Sie Dateien hochladen — die Links in den E-Mails Ihres Tuners führen dorthin.",
-    "submit": "Zur Anmeldung",
-    "opening": "{host} wird geöffnet…",
-    "privacyNote": "Sie melden sich direkt in Ihrem Portal an — diese Website sieht Ihr Passwort nie.",
-    "errorEmpty": "Bitte geben Sie Ihre Portal-Adresse ein.",
-    "errorInvalid": "Das sieht nicht wie eine Web-Adresse aus. Beispiel: portal.ihrefirma.de",
-    "errorThisSite": "Das ist diese Website. Bitte geben Sie die Adresse Ihres eigenen Portals ein.",
-    "recentTitle": "Zuletzt auf diesem Gerät verwendet",
-    "recentForget": "{host} vergessen",
-    "recentOr": "oder andere Adresse eingeben",
+    "customerTitle": "Sie bestellen Dateien als Kunde?",
+    "customerBody": "Erstellen Sie Ihr Kundenkonto oder melden Sie sich in unserem Kundenportal an.",
+    "customerRegister": "Konto erstellen",
+    "customerLogin": "Anmelden",
+    "ownPortalTitle": "Sie haben ein eigenes Portal?",
+    "ownPortalBody": "Melden Sie sich unter Ihrer eigenen Admin-Adresse an — sie steht in Ihrer Freigabe-E-Mail. Ihre Kunden melden sich in Ihrem Kundenportal an.",
     "helpTitle": "Hilfe bei der Anmeldung?",
     "helpTeamTitle": "Admin-Adresse vergessen?",
     "helpTeamBody": "Sie steht in der Bestätigungs-E-Mail, die wir bei der Freischaltung Ihres Kontos geschickt haben. Nicht gefunden? Schreiben Sie uns — wir helfen sofort.",
@@ -1389,9 +1378,7 @@
     "helpCustomerTitle": "Adresse Ihres Tuners unbekannt?",
     "helpCustomerBody": "Fragen Sie das Tuning-Unternehmen, mit dem Sie arbeiten, oder öffnen Sie einen Link aus einer seiner E-Mails — er führt zu seinem Portal. Jedes Portal gehört seinem Unternehmen, deshalb können wir die Adresse nicht für Sie nachschlagen.",
     "helpPasswordTitle": "Passwort vergessen?",
-    "helpPasswordBody": "Öffnen Sie Ihr Portal und wählen Sie auf der Anmeldeseite „Passwort vergessen“. Sie erhalten einen Code per E-Mail, um ein neues festzulegen.",
-    "notYet": "Noch kein Portal?",
-    "notYetAction": "Jetzt bewerben"
+    "helpPasswordBody": "Öffnen Sie Ihr Portal und wählen Sie auf der Anmeldeseite „Passwort vergessen“. Sie erhalten einen Code per E-Mail, um ein neues festzulegen."
   },
   "LiveChat": {
     "open": "Live-Chat öffnen",
@@ -1474,7 +1461,9 @@
       "comingSoonBody": "Schreiben Sie unserem Team unter Support oder im Chat eines Auftrags.",
       "openSupport": "Support öffnen",
       "startTitle": "Erste Schritte",
-      "startLead": "Vier Schritte von der Registrierung zum ersten Live-Auftrag.",
+      "startLead": "Von der Registrierung bis zu Live-Aufträgen — jeder Schritt hakt sich selbst ab.",
+      "startProgress": "{done} von {total} erledigt",
+      "startDone": "Erledigt",
       "start": {
         "guide": {
           "title": "API-Leitfaden lesen",
@@ -1488,12 +1477,27 @@
           "title": "Credits kaufen",
           "body": "Rechnungsprofil ausfüllen, dann aufladen. Live-Aufträge werden pro fertigem Auftrag berechnet."
         },
-        "emails": {
-          "title": "E-Mails wählen",
-          "body": "Erhalten Sie eine E-Mail, wenn unser Team schreibt oder einen Auftrag ändert."
+        "firstCall": {
+          "title": "Ersten API-Aufruf machen",
+          "body": "Führen Sie das Beispiel auf der Seite API-Schlüssel mit Ihrem Test-Schlüssel aus — es liefert Ihr Guthaben."
+        },
+        "liveKey": {
+          "title": "Live-Schlüssel erstellen",
+          "body": "Wenn Ihre Integration funktioniert, stellen Sie Ihre Anwendung auf einen Live-Schlüssel um."
+        },
+        "webhook": {
+          "title": "Webhook einrichten",
+          "body": "Erhalten Sie Auftragsupdates sofort statt per Abfrage — hinterlegen Sie eine https-URL an einem Schlüssel."
         }
       },
-      "balance": "Guthaben"
+      "balance": "Guthaben",
+      "adminPanel": {
+        "title": "Fertiges Admin-Panel",
+        "body": "Sie möchten keinen eigenen Admin-Bereich bauen? Wir richten Ihnen unser komplettes Admin-Panel unter ihrefirma.tunerportal.com ein — Kunden, Datei-Services, Preise und Rechnungen. Sie bauen nur Ihre Kundenseite.",
+        "action": "Anfragen",
+        "ticketSubject": "Gehostetes Admin-Panel",
+        "ticketText": "Hallo, wir möchten das gehostete Admin-Panel unter <firma>.tunerportal.com für unser Konto. Unsere Wunschadresse: "
+      }
     },
     "fileServices": {
       "title": "File-Services",
@@ -1504,7 +1508,11 @@
       "searchPlaceholder": "Nach Auftrags-ID suchen",
       "loadError": "Ihre File-Services konnten nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.",
       "emptyTitle": "Noch keine File-Services",
-      "emptyBody": "Dateien, die Sie über die API einreichen, erscheinen hier.",
+      "emptyBody": "Aufträge, die Ihre Anwendung über die API sendet, erscheinen hier. Starten Sie mit einem Test-Schlüssel — der ganze Ablauf läuft mit einem Beispielergebnis, nichts wird berechnet.",
+      "emptyKeys": "Test-Schlüssel erstellen",
+      "emptyGuide": "API-Leitfaden herunterladen",
+      "noMatchTitle": "Keine passenden Aufträge",
+      "noMatchBody": "Versuchen Sie einen anderen Status oder Suchbegriff.",
       "colRequest": "Auftrag",
       "colVehicle": "Fahrzeug",
       "colSolutions": "Lösungen",
@@ -1590,6 +1598,10 @@
       "webhook": "Webhook",
       "noWebhook": "Nicht eingerichtet",
       "rotateWebhook": "Neues Signatur-Secret",
+      "testWebhook": "Testereignis senden",
+      "testWebhookSending": "Wird gesendet…",
+      "testWebhookOk": "Zugestellt — Ihr Endpunkt antwortete {status} in {ms} ms.",
+      "testWebhookFailed": "Nicht zugestellt: {reason}",
       "label": "Name",
       "labelHint": "Nur für Sie, z. B. „Shop Produktion“.",
       "optional": "Optional",
@@ -1652,7 +1664,9 @@
       "guidePdf": "API-Leitfaden herunterladen (PDF)",
       "guideLead": "Der vollständige Integrationsleitfaden mit Beispielen.",
       "openApi": "OpenAPI (Postman)",
-      "openApiHint": "Diese Adresse in Postman oder Insomnia importieren (Import → Link) oder damit einen Client mit OpenAPI Generator erzeugen."
+      "openApiHint": "Diese Adresse in Postman oder Insomnia importieren (Import → Link) oder damit einen Client mit OpenAPI Generator erzeugen.",
+      "firstCallTitle": "Ihre erste Anfrage",
+      "firstCallBody": "Prüfen Sie, ob Ihr Schlüssel funktioniert: Führen Sie dies mit Schlüssel und Secret aus — es liefert Ihr Guthaben. Folgen Sie dann dem API-Leitfaden für Ihren ersten Auftrag."
     },
     "billing": {
       "title": "Credits",
@@ -1831,6 +1845,10 @@
           "fileService:crossTenantStatusChanged": {
             "label": "Auftrag geschlossen, wieder geöffnet oder erstattet",
             "hint": "Unser Team hat den Status eines Ihrer Aufträge geändert."
+          },
+          "fileService:managedReturned": {
+            "label": "Auftrag an Sie zurückgegeben",
+            "hint": "Unser Team hat einen Auftrag zurückgegeben — Ihr Team stellt ihn jetzt fertig."
           },
           "platform:insufficientCredits": {
             "label": "Nicht genug Credits",
@@ -2104,8 +2122,8 @@
   },
   "HomeServices": {
     "eyebrow": "Optionale Extras",
-    "title": "Lassen Sie unser Team Ihre Dateien tunen — oder binden Sie Ihre eigene Software an",
-    "lead": "Zwei optionale Wege, unser automatisches Lösungssystem und unser Tuning-Team zu nutzen — Sie können jederzeit alles selbst erledigen.",
+    "title": "Weitere Möglichkeiten",
+    "lead": "Optionale Extras — nutzen Sie, was Sie brauchen, oder erledigen Sie alles selbst.",
     "managed": {
       "title": "Unser Tuning-Team erledigt die Arbeit",
       "body": "Schalten Sie Auto-Managed ein und jede Datei, die Ihre Kunden hochladen, geht an unser Tuning-Team. Die meisten erledigt unser automatisches Lösungssystem in Sekunden, den Rest ein erfahrener Techniker.",
@@ -2121,6 +2139,14 @@
       "p2": "Ergebnisse per Webhook und Download-Link, mit Chat für Rückfragen",
       "p3": "Kostenlose Test-Schlüssel, um Ihre Integration vor dem Start aufzubauen",
       "cta": "API-Zugang erhalten"
+    },
+    "panel": {
+      "title": "Fertiges Admin-Panel",
+      "body": "Erhalten Sie unser komplettes Admin-Panel unter ihrefirma.tunerportal.com — von uns eingerichtet, nichts zu entwickeln oder zu hosten. Sie bauen nur Ihre eigene Kundenseite.",
+      "p1": "Kunden, Datei-Services, Preise, Credits und Rechnungen an einem Ort",
+      "p2": "Dasselbe Admin-Panel, das unsere Tuner täglich nutzen",
+      "p3": "Arbeitet mit der API: Ihre Seite sendet die Aufträge, Sie verwalten alles hier",
+      "cta": "Sprechen Sie uns an"
     }
   }
 }

@@ -13,6 +13,7 @@ import { useRouter } from "@/features/portal/navigation";
 import type { ActionResult } from "@/lib/action-result";
 
 import { FormAlert, useErrorText } from "../components/form-bits";
+import { WebhookTestButton } from "./webhook-test-button";
 import { PortalDialog } from "../components/portal-dialog";
 import {
   createApiKeyAction,
@@ -204,7 +205,7 @@ export function ApiKeysManager({ keys }: { keys: PortalApiKey[] }) {
                 </div>
                 <div className="min-w-0">
                   <dt className="text-xs font-medium tracking-wide text-fg-subtle uppercase">{t("webhook")}</dt>
-                  <dd className="mt-1 flex items-center gap-2">
+                  <dd className="mt-1 flex flex-wrap items-center gap-2">
                     {key.webhookUrl ? (
                       <>
                         <Webhook className="size-4 shrink-0 text-info" aria-hidden />
@@ -221,6 +222,7 @@ export function ApiKeysManager({ keys }: { keys: PortalApiKey[] }) {
                         >
                           {t("rotateWebhook")}
                         </button>
+                        <WebhookTestButton keyId={key.id} />
                       </>
                     ) : (
                       <span className="text-fg-muted">{t("noWebhook")}</span>
