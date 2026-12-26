@@ -59,12 +59,12 @@ export default function FeaturesPage() {
   const currentFeatures = activeTab === 'customer' ? customerFeatures : adminFeatures;
 
   const screenshots = [
-    { src: '/admin_fileservice_v1.png', label: isDe ? 'Fileservice-Workflow' : 'File Services Workflow' },
-    { src: '/admin_customer_v1.png', label: isDe ? 'Kunden- & Händlerverwaltung' : 'Customer & Dealer CRM' },
-    { src: '/admin_invoices_v1.png', label: isDe ? 'Rechnungen & Zahlungen' : 'Invoicing & Billing' },
-    { src: '/admin_settings_v1.png', label: isDe ? 'Plattform- & Branding-Einstellungen' : 'Platform & Branding Settings' },
-    { src: '/ui_customer_dashboard_v3.png', label: isDe ? 'Kundenportal-Dashboard' : 'Customer Portal Dashboard' },
-    { src: '/ui_customer_upload.png', label: isDe ? 'ECU-Upload-Assistent' : 'ECU File Upload Wizard' },
+    { src: '/screenshots/admin-file-services.png', label: isDe ? 'Fileservice-Workflow' : 'File Services Workflow' },
+    { src: '/screenshots/admin-customers.png', label: isDe ? 'Kunden- & Händlerverwaltung' : 'Customer & Dealer CRM' },
+    { src: '/screenshots/admin-invoice.png', label: isDe ? 'Rechnungen & Zahlungen' : 'Invoicing & Billing' },
+    { src: '/screenshots/admin-branding.png', label: isDe ? 'Plattform- & Branding-Einstellungen' : 'Platform & Branding Settings' },
+    { src: '/screenshots/customer-dashboard.png', label: isDe ? 'Kundenportal-Dashboard' : 'Customer Portal Dashboard' },
+    { src: '/screenshots/customer-new-file.png', label: isDe ? 'ECU-Upload-Assistent' : 'ECU File Upload Wizard' },
   ];
 
   return (

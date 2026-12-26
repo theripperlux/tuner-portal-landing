@@ -9,8 +9,9 @@ import { buildGlobalOrganizationGraph, buildPageMetadata } from '@/lib/seo';
 import '@/app/globals.css';
 
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { AuthProvider } from '@/components/AuthProvider';
 import { GlobalConversionComponents } from '@/components/GlobalConversionComponents';
+import { LiveChatWidget } from '@/features/live-chat/live-chat-widget';
+import { ConsentGatedAnalytics } from '@/components/ConsentGatedAnalytics';
 import { Footer } from '@/components/Footer';
 
 const inter = Inter({
@@ -96,55 +97,15 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        {/* Google Analytics 4 (G-MVSPE7P5QD) with strict Google Consent Mode v2 */}
-        {gaId && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  window.gtag = function gtag(){window.dataLayer.push(arguments);};
-                  window.gtag('consent', 'default', {
-                    'ad_storage': 'denied',
-                    'analytics_storage': 'denied',
-                    'ad_user_data': 'denied',
-                    'ad_personalization': 'denied',
-                    'wait_for_update': 500
-                  });
-                  try {
-                    var stored = localStorage.getItem('tp_cookie_consent_v1');
-                    if (stored) {
-                      var parsed = JSON.parse(stored);
-                      window.gtag('consent', 'update', {
-                        'analytics_storage': parsed.analytics ? 'granted' : 'denied',
-                        'ad_storage': parsed.marketing ? 'granted' : 'denied',
-                        'ad_user_data': parsed.marketing ? 'granted' : 'denied',
-                        'ad_personalization': parsed.marketing ? 'granted' : 'denied'
-                      });
-                    }
-                  } catch (e) {}
-                  window.gtag('js', new Date());
-                  window.gtag('config', '${gaId}', { 'anonymize_ip': true });
-                `,
-              }}
-            />
-          </>
-        )}
-      </head>
       <body className="antialiased font-sans bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100" suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
-          <AuthProvider>
-            <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-              {children}
-              <Footer />
-              <GlobalConversionComponents />
-            </ThemeProvider>
-          </AuthProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            {children}
+            <Footer />
+            <GlobalConversionComponents />
+            <LiveChatWidget />
+            {gaId && <ConsentGatedAnalytics gaId={gaId} />}
+          </ThemeProvider>
         </NextIntlClientProvider>
 
         {/* Global Organization + WebSite + SoftwareApplication JSON-LD */}

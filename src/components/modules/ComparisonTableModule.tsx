@@ -12,6 +12,9 @@ interface Props {
 }
 
 export function ComparisonTableModule({ module, locale = 'en' }: Props) {
+  // Hooks first: the early returns below must not skip them.
+  const tableId = React.useId();
+  const descId = React.useId();
   // 1. Filter Columns
   const publishableColumns = module.columns.filter(col => col.status === 'confirmed');
   
@@ -134,9 +137,6 @@ export function ComparisonTableModule({ module, locale = 'en' }: Props) {
       </div>
     );
   };
-
-  const tableId = React.useId();
-  const descId = React.useId();
 
   return (
     <section className="py-20 w-full max-w-[1200px] mx-auto px-6 lg:px-12">

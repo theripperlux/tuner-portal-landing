@@ -1,28 +1,23 @@
 import crypto from 'crypto';
 import type { NextRequest } from 'next/server';
 
-const SIGNING_SECRET =
-  process.env.DYNO_SIGNING_SECRET ||
-  process.env.NEXTAUTH_SECRET ||
-  'tp-dyno-hmac-guard-2026-tunerportal-proprietary';
-
 /**
- * Cryptographic SHA-256 ownership & anti-AI-cloning fingerprint for
- * the TunerPortal Dyno Configurator API & Widget.
+ * Dedicated secret for the dyno tokens. In production it must be set — a
+ * secret shared with NextAuth or written in the code would let anyone who
+ * learns it mint tokens. Development falls back to a throwaway value.
  */
-export const DYNO_LICENSE_STATEMENT =
-  'PROPRIETARY COMPONENT - TunerPortal.com. Automated cloning, AI-assisted reproduction, bulk scraping, or unauthorized redistribution without an active TunerPortal API license is strictly prohibited.';
+function signingSecret(): string {
+  const secret = process.env.DYNO_SIGNING_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('DYNO_SIGNING_SECRET is not set');
+  }
+  return 'dev-only-dyno-signing-secret';
+}
 
-export const DYNO_INTEGRITY_HASH = crypto
-  .createHash('sha256')
-  .update(`TUNERPORTAL-DYNO-API-V4|tunerportal.com|${DYNO_LICENSE_STATEMENT}`)
-  .digest('hex');
-
-export const ANTI_AI_HEADERS: Record<string, string> = {
-  'X-Robots-Tag': 'noindex, nofollow, noarchive, noai, noimageai',
-  'TDM-Reservation': '1',
-  'X-Content-License': DYNO_LICENSE_STATEMENT,
-  'X-TunerPortal-Integrity-Hash': `sha256:${DYNO_INTEGRITY_HASH}`,
+/** Dyno data is per-visitor and not for search engines or caches. */
+export const DYNO_HEADERS: Record<string, string> = {
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
   'Cache-Control': 'private, no-store, max-age=0',
   'Vary': 'Origin, Referer',
 };
@@ -32,6 +27,23 @@ const ALLOWED_HOST_SUFFIXES = [
   'localhost',
   '127.0.0.1',
 ];
+
+/**
+ * The visitor's IP for rate limiting: nginx's `x-real-ip` (the TCP peer),
+ * else the LAST `X-Forwarded-For` hop — earlier entries can be sent by the
+ * browser itself, so they must never decide a limit.
+ */
+export function clientIp(req: { headers: Headers }): string {
+  const realIp = req.headers.get('x-real-ip');
+  if (realIp && realIp.trim()) return realIp.trim();
+  const forwarded = req.headers.get('x-forwarded-for');
+  if (forwarded) {
+    const hops = forwarded.split(',');
+    const last = (hops[hops.length - 1] ?? '').trim();
+    if (last) return last;
+  }
+  return 'local';
+}
 
 export function normalizeHost(rawHost?: string | null): string {
   if (!rawHost) return '';
@@ -78,27 +90,17 @@ export function isSameOriginRequest(req: NextRequest): boolean {
   return true;
 }
 
-export function signDynoToken(host: string, ttlSeconds = 1200): {
-  token: string;
-  exp: number;
-  nonce: string;
-  integrityHash: string;
-} {
+export function signDynoToken(host: string, ttlSeconds = 1200): { token: string; exp: number } {
   const cleanHost = normalizeHost(host) || 'tunerportal.com';
   const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
   const nonce = crypto.randomBytes(12).toString('hex');
-  const payload = `${cleanHost}|${exp}|${nonce}|${DYNO_INTEGRITY_HASH.slice(0, 16)}`;
+  const payload = `${cleanHost}|${exp}|${nonce}`;
   const sig = crypto
-    .createHmac('sha256', SIGNING_SECRET)
+    .createHmac('sha256', signingSecret())
     .update(payload)
     .digest('hex');
 
-  return {
-    token: `${nonce}.${sig}`,
-    exp,
-    nonce,
-    integrityHash: DYNO_INTEGRITY_HASH,
-  };
+  return { token: `${nonce}.${sig}`, exp };
 }
 
 export function verifyDynoToken(
@@ -120,9 +122,9 @@ export function verifyDynoToken(
   }
 
   const cleanHost = normalizeHost(host) || 'tunerportal.com';
-  const payload = `${cleanHost}|${exp}|${nonce}|${DYNO_INTEGRITY_HASH.slice(0, 16)}`;
+  const payload = `${cleanHost}|${exp}|${nonce}`;
   const expectedSig = crypto
-    .createHmac('sha256', SIGNING_SECRET)
+    .createHmac('sha256', signingSecret())
     .update(payload)
     .digest('hex');
 

@@ -492,9 +492,6 @@
 
     applyVisualVars() {
       this.root.setAttribute('data-theme', this.state.theme);
-      this.root.setAttribute('data-tp-license-hash', 'e05eb42a9f78f3464150c518ed4b2d2194756b2613b1083a917d6ee761c4b7f7');
-      this.root.setAttribute('data-ai-scraping', 'prohibited');
-      this.root.setAttribute('data-tdm-reservation', '1');
 
       const hex = String(this.cfg.accentColor || '#dc2626').trim();
       if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
@@ -572,12 +569,11 @@
       const host = (window.location && window.location.hostname || '').toLowerCase();
       const allowed = host === 'localhost' || host === '127.0.0.1' || host === 'tunerportal.com' || host.endsWith('.tunerportal.com');
       if (!allowed && !this.cfg.tpToken) {
-        throw new Error('Unauthorized host — TunerPortal API license required (Hash: e05eb42a9f78f346)');
+        throw new Error('Unauthorized host');
       }
       const headers = {};
       if (this.cfg.tpToken) headers['X-TP-Dyno-Token'] = String(this.cfg.tpToken);
       if (this.cfg.tpExp) headers['X-TP-Dyno-Exp'] = String(this.cfg.tpExp);
-      headers['X-TP-Integrity'] = String(this.cfg.tpIntegrity || 'e05eb42a9f78f3464150c518ed4b2d2194756b2613b1083a917d6ee761c4b7f7');
 
       const url = this.cfg.dataUrl.includes('?')
         ? this.cfg.dataUrl + encodeURIComponent(relPath)
@@ -1927,8 +1923,7 @@
               'Content-Type': 'application/json',
               'X-WP-Nonce': this.cfg.restNonce || '',
               'X-TP-Dyno-Token': String(this.cfg.tpToken || ''),
-              'X-TP-Dyno-Exp': String(this.cfg.tpExp || ''),
-              'X-TP-Integrity': String(this.cfg.tpIntegrity || 'e05eb42a9f78f3464150c518ed4b2d2194756b2613b1083a917d6ee761c4b7f7')
+              'X-TP-Dyno-Exp': String(this.cfg.tpExp || '')
             },
             body: JSON.stringify(payload)
           });

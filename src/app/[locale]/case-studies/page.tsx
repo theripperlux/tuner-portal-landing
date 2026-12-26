@@ -78,7 +78,7 @@ export default async function CaseStudiesHub() {
             </div>
             <div className="lg:col-span-6 relative aspect-[16/10] bg-zinc-900">
               <Image
-                src="/ui_customer_dashboard_v3.png"
+                src="/screenshots/customer-dashboard.png"
                 alt="ECUFile.eu customer portal powered by TunerPortal"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

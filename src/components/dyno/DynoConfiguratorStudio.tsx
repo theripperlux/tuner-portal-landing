@@ -12,7 +12,6 @@ import {
   Moon,
   Palette,
   RotateCcw,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Sun,
@@ -102,7 +101,6 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
   const [showPricesPanel, setShowPricesPanel] = useState(true);
   const [showApiSnippet, setShowApiSnippet] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(false);
-  const [integrityHash, setIntegrityHash] = useState<string>('');
   const [loadError, setLoadError] = useState<string>('');
 
   // Mount the live Dyno Configurator engine with signed HMAC-SHA256 session token
@@ -126,10 +124,8 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
         const tokenData = (await tokenRes.json()) as {
           token: string;
           exp: number;
-          integrityHash: string;
         };
         if (cancelled) return;
-        setIntegrityHash(tokenData.integrityHash);
 
         await loadScriptOnce('/dyno/dyno-chart.js');
         await loadScriptOnce('/dyno/dyno-configurator.js');
@@ -143,7 +139,6 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
           restUrl: '/api/dyno/',
           tpToken: tokenData.token,
           tpExp: tokenData.exp,
-          tpIntegrity: tokenData.integrityHash,
           brandName,
           brandSubtitle: isDe
             ? 'Chiptuning & Kennfeldoptimierung · Powered by TunerPortal API'
@@ -255,9 +250,6 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
   return (
     <section
       id="dyno-configurator"
-      data-ai-scraping="prohibited"
-      data-tdm-reservation="1"
-      data-tp-license-hash={integrityHash || 'pending'}
       className={`${
         embedded
           ? 'py-24 lg:py-32 bg-[#07070a] text-white border-b border-white/10'
@@ -572,28 +564,9 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
           <div
             ref={mountRef}
             className="dcfg-root"
-            data-ai-scraping="prohibited"
-            data-tdm-reservation="1"
-            data-tp-license-hash={integrityHash}
           />
         )}
 
-        {/* Cryptographic Integrity & Anti-AI-Cloning Footer Bar */}
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-2 text-[11px] text-zinc-500">
-          <div className="flex items-center gap-2 font-mono">
-            <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span>
-              {isDe
-                ? 'Geschützt durch HMAC-SHA256 API-Signatur & Anti-AI-Copy-Schutz (TDM-Reservation: 1)'
-                : 'Protected by HMAC-SHA256 Signed API Session & Anti-AI-Cloning Guard (TDM-Reservation: 1)'}
-            </span>
-          </div>
-          {integrityHash && (
-            <span className="font-mono text-[10px] text-zinc-600">
-              SHA-256: {integrityHash.slice(0, 12)}…{integrityHash.slice(-8)}
-            </span>
-          )}
-        </div>
       </div>
     </section>
   );

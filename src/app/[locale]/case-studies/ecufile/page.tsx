@@ -192,7 +192,7 @@ export default async function EcuFileCaseStudyPage() {
                     <span>portal.ecufile.eu</span>
                   </div>
                   <Image
-                    src="/ui_customer_upload.png"
+                    src="/screenshots/customer-new-file.png"
                     alt="Customer ECU file upload interface powered by TunerPortal"
                     width={1600}
                     height={950}
@@ -211,7 +211,7 @@ export default async function EcuFileCaseStudyPage() {
                     <span>admin.ecufile.eu</span>
                   </div>
                   <Image
-                    src="/admin_fileservice_v1.png"
+                    src="/screenshots/admin-file-services.png"
                     alt="Admin file service dashboard managing active tuning orders"
                     width={1600}
                     height={950}

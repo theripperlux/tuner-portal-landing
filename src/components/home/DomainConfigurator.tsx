@@ -267,7 +267,7 @@ export function DomainConfigurator() {
           <div className="relative bg-black">
             <Image
               key={previewMode}
-              src={previewMode === 'customer' ? '/ui_customer_dashboard_v3.png' : '/admin_fileservice_v1.png'}
+              src={previewMode === 'customer' ? '/screenshots/customer-dashboard.png' : '/screenshots/admin-file-services.png'}
               alt={`Live white-label preview for ${previewMode === 'customer' ? portalHost : adminHost}`}
               width={1920}
               height={1080}

@@ -1,14 +1,15 @@
 allowBuilds:
   '@parcel/watcher': true
-  '@prisma/client': true
-  '@prisma/engines': true
   '@swc/core': true
-  better-sqlite3: true
-  cpu-features: true
   esbuild: true
   msgpackr-extract: true
-  prisma: true
   sharp: true
-  ssh2: true
   unrs-resolver: true
   workerd: true
+
+# Patched versions of transitive packages (pnpm audit). nodemailer is only an
+# optional peer of next-auth (its email sign-in, which the portal doesn't use).
+overrides:
+  nodemailer: ^11.2.0
+  source-map-js: ^1.2.2
+  'semver@>=6.0.0 <6.3.2': ^6.3.2

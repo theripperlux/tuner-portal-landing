@@ -87,7 +87,7 @@ export function TestimonialsModule({ module }: Props) {
                     "flex-1 relative z-10 font-medium text-foreground",
                     isFeatured ? "text-xl md:text-2xl leading-relaxed mb-8" : "text-base md:text-lg leading-relaxed mb-6 italic opacity-90"
                   )}>
-                    "{item.quote}"
+                    &ldquo;{item.quote}&rdquo;
                   </blockquote>
                   
                   {item.translated && (

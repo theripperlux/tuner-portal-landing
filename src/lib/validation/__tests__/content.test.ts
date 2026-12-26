@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 vi.mock('next-intl/navigation', () => ({
   createNavigation: () => ({
     getPathname: ({ href, locale }: any) => {
-      let path = href.pathname || href;
+      const path = href.pathname || href;
       if (href.params?.slug) {
         if (locale === 'de' && path === '/features/[slug]') {
           return `/de/funktionen/${href.params.slug}`;

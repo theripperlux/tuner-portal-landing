@@ -26,32 +26,32 @@ export function PortalSetupSteps() {
       title: isDe ? 'Kostenloses Konto erstellen' : 'Create Your Free Account',
       short: isDe ? '0 € Setup · Keine Programmierung' : '€0 setup · No coding',
       desc: isDe
-        ? 'Registriere dich kostenlos auf TunerPortal.com, hinterlege deine Firmeninformationen und starte sofort den geführten Einrichtungsassistenten – ohne Einrichtungsgebühr.'
-        : 'Sign up free on TunerPortal.com, enter your business details, and launch the guided setup assistant — with zero setup fees and zero coding required.',
+        ? 'Bewirb dich kostenlos auf TunerPortal.com mit deinen Firmendaten und den zwei Adressen für dein Portal. Wir prüfen und schalten dein Portal frei – ohne Einrichtungsgebühr.'
+        : 'Apply free on TunerPortal.com with your business details and the two addresses for your portal. We review and activate your portal — with zero setup fees and zero coding required.',
     },
     {
       num: '02',
       title: isDe ? 'Eigene Domain vorbereiten' : 'Prepare Your Own Domain',
-      short: 'www.yourname.com',
+      short: isDe ? 'Subdomain oder Hauptdomain' : 'Subdomain or main domain',
       desc: isDe
-        ? 'Nutze deine bestehende Firmendomain (z. B. www.yourname.com) bei deinem Domainanbieter (Cloudflare, IONOS, Hetzner, GoDaddy, STRATO u. a.). Deine Hauptwebsite bleibt komplett unverändert.'
-        : 'Use your existing company domain (e.g. www.yourname.com) at any registrar (Cloudflare, GoDaddy, IONOS, Hetzner, Namecheap, OVHcloud). Your main site remains untouched.',
+        ? 'Nutze deine bestehende Firmendomain (z. B. yourname.com) oder eine eigene Domain nur für das Portal – bei jedem Anbieter (Cloudflare, IONOS, Hetzner, GoDaddy, STRATO u. a.). Mit Subdomains bleibt deine Hauptwebsite komplett unverändert.'
+        : 'Use your existing company domain (e.g. yourname.com) or a separate domain just for the portal — at any registrar (Cloudflare, GoDaddy, IONOS, Hetzner, Namecheap, OVHcloud). With subdomains, your main site remains untouched.',
     },
     {
       num: '03',
-      title: isDe ? 'Zwei Subdomains anlegen' : 'Create Your Two Subdomains',
+      title: isDe ? 'Zwei Adressen festlegen' : 'Choose Your Two Addresses',
       short: 'portal. & admin.',
       desc: isDe
-        ? 'Trenne Kundenbetrieb und interne Steuerung sauber über zwei Subdomains: portal.yourname.com für deine Kunden und admin.yourname.com für dein Team.'
-        : 'Separate client operations from internal controls with two clean subdomains: portal.yourname.com for customers and admin.yourname.com for your team.',
+        ? 'Trenne Kundenbetrieb und interne Steuerung über zwei Adressen – z. B. portal.yourname.com für deine Kunden und admin.yourname.com für dein Team. Jede Adresse darf auch eine Hauptdomain sein (z. B. yourname-files.com); sie müssen sich nur unterscheiden.'
+        : 'Separate client operations from internal controls with two addresses — e.g. portal.yourname.com for customers and admin.yourname.com for your team. Either one can also be a main domain (e.g. yourname-files.com); they just have to be different.',
     },
     {
       num: '04',
       title: isDe ? 'DNS verbinden, gestalten & live gehen' : 'Connect DNS, Brand & Launch',
-      short: isDe ? 'CNAME · Auto-SSL · Go Live' : 'CNAME · Auto-SSL · Go Live',
+      short: isDe ? 'CNAME / A-Record · Auto-SSL' : 'CNAME / A record · Auto-SSL',
       desc: isDe
-        ? 'Direkt nach der Anmeldung erhältst du in deinem geschützten Dashboard deine persönlichen DNS-Einträge (inkl. Schritt-für-Schritt-Anleitung für über 40 Hoster). Nach der Verifizierung wird HTTPS/SSL automatisch aktiviert.'
-        : 'Right after signing in, your private dashboard shows your personal DNS records (with step-by-step guides for 40+ registrars). Once verified, HTTPS/SSL activates automatically.',
+        ? 'Nach der Freigabe senden wir dir deine persönlichen DNS-Einträge per E-Mail: einen CNAME pro Subdomain bzw. einen A-Record auf „@“ für eine Hauptdomain. Sobald die Einträge aktiv sind, wird HTTPS/SSL automatisch eingerichtet.'
+        : 'After approval we email you your personal DNS records: one CNAME per subdomain, or an A record on "@" for a main domain. As soon as the records are live, HTTPS/SSL is set up automatically.',
     },
   ];
 
@@ -83,7 +83,7 @@ export function PortalSetupSteps() {
         'Händler & Reseller pflegen',
         'Aufträge & Files bearbeiten',
         'Eigene Preise festlegen',
-        'Credits & Rechnungen',
+        'Rechnungen & E-Rechnung',
         'Stripe / PayPal / Mollie',
         'WinOLS LUA & EVC',
         'Statistiken & Branding',
@@ -93,7 +93,7 @@ export function PortalSetupSteps() {
         'Manage reseller networks',
         'Process files & orders',
         'Configure custom prices',
-        'Manage credits & billing',
+        'Invoices & e-invoicing',
         'Stripe / PayPal / Mollie',
         'WinOLS LUA & EVC API',
         'Analytics & white label',
@@ -126,8 +126,8 @@ export function PortalSetupSteps() {
           <div className="lg:col-span-5 lg:text-end">
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-md lg:ms-auto">
               {isDe
-                ? 'Keine Programmierung, keine Setup-Gebühr. Wähle einen Schritt, um die Zwei-Subdomain-Architektur im Detail zu sehen.'
-                : 'No coding, no setup fees. Select any step to inspect how your two-subdomain portal architecture works.'}
+                ? 'Keine Programmierung, keine Setup-Gebühr. Wähle einen Schritt, um zu sehen, wie deine zwei Portal-Adressen zusammenspielen.'
+                : 'No coding, no setup fees. Select any step to see how your two portal addresses work together.'}
             </p>
           </div>
         </div>
@@ -311,14 +311,14 @@ export function PortalSetupSteps() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-zinc-200 font-semibold">
                     <Lock className="w-3.5 h-3.5 text-emerald-400" />
-                    {isDe ? 'Geführte DNS-Verbindung nach Login' : 'Guided DNS Connection After Sign-In'}
+                    {isDe ? 'Persönliche DNS-Einträge nach Freigabe' : 'Personal DNS Records After Approval'}
                   </span>
                   <span className="font-mono text-[10px] text-emerald-400">AUTO HTTPS / SSL</span>
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   {isDe
-                    ? 'Deine individuellen CNAME-Einträge für portal.yourname.com und admin.yourname.com (inkl. fertiger Anleitungen für über 40 Domain-Anbieter wie IONOS, Cloudflare, Hetzner, STRATO & GoDaddy) erhältst du direkt nach der kostenlosen Registrierung in deinem persönlichen Dashboard.'
-                    : 'Your personal CNAME records for portal.yourname.com and admin.yourname.com — along with step-by-step instructions for 40+ registrars (Cloudflare, GoDaddy, IONOS, Hetzner, Namecheap, OVHcloud) — are provided securely inside your dashboard right after free registration.'}
+                    ? 'Subdomain (z. B. portal.yourname.com) → CNAME-Eintrag. Hauptdomain (z. B. yourname-files.com) → A-Record auf „@“. Die genauen Werte für deine beiden Adressen senden wir dir nach der Freigabe per E-Mail – bei Fragen hilft unser Team persönlich per WhatsApp oder E-Mail.'
+                    : 'Subdomain (e.g. portal.yourname.com) → CNAME record. Main domain (e.g. yourname-files.com) → A record on "@". We email you the exact values for both of your addresses after approval — and our team helps personally via WhatsApp or email.'}
                 </p>
               </div>
 

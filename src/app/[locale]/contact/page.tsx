@@ -1,4 +1,5 @@
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { LeadForm } from '@/features/contact/lead-form';
 import { Link } from '@/i18n/routing';
 import { Mail, MessageCircle, MapPin, Phone, Building2, ChevronRight, ArrowRight } from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
@@ -22,6 +23,7 @@ export default async function ContactPage() {
   const locale = await getLocale();
   const isDe = locale === 'de';
   const whatsappUrl = getWhatsAppUrl(locale);
+  const tc = await getTranslations('Contact');
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', url: `/${locale}` },
@@ -108,6 +110,19 @@ export default async function ContactPage() {
               </span>
             </a>
           </div>
+
+          <section
+            id="message"
+            className="mb-12 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 scroll-mt-28"
+          >
+            <h2 className="font-display text-2xl font-bold text-zinc-950 dark:text-white mb-1">{tc('formTitle')}</h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+              {isDe
+                ? 'Wir antworten in der Regel innerhalb eines Werktags.'
+                : 'We usually reply within one business day.'}
+            </p>
+            <LeadForm />
+          </section>
 
           <div className="p-8 rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-3">

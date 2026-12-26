@@ -104,6 +104,8 @@ export function applyGtagConsent(
   sendPageViewNow = false
 ): void {
   if (typeof window === 'undefined') return;
+  // Lets ConsentGatedAnalytics load GA right after the visitor accepts.
+  window.dispatchEvent(new Event('tp-consent-changed'));
   callGtag('consent', 'update', {
     analytics_storage: prefs.analytics ? 'granted' : 'denied',
     ad_storage: prefs.marketing ? 'granted' : 'denied',

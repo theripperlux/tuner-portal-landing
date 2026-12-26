@@ -112,19 +112,19 @@ export function FeaturesBento() {
                 </div>
                 <h3 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white mb-2.5">
                   {isDe
-                    ? '100 % direkte Zahlungen & PDF-Rechnungen.'
-                    : '100% Direct Payouts & Branded PDF Invoices.'}
+                    ? '100 % direkte Zahlungen, PDF- & E-Rechnungen.'
+                    : '100% Direct Payouts, PDF & E-Invoices.'}
                 </h3>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {isDe
-                    ? 'Hinterlege deine eigenen Merchant-Keys. Kunden kaufen Credits direkt bei dir – inklusive EU-USt-IdNr.-Prüfung und automatischer Rechnung mit deinem Logo.'
-                    : 'Plug in your own Stripe, PayPal, or Mollie keys. Customers pay you directly with automated EU VAT validation and branded PDF invoicing.'}
+                    ? 'Hinterlege deine eigenen Merchant-Keys. Kunden kaufen Credits direkt bei dir – inklusive EU-USt-IdNr.-Prüfung, automatischer Rechnung mit deinem Logo und E-Rechnung nach EN 16931 (ZUGFeRD / XRechnung) auf Knopfdruck.'
+                    : 'Plug in your own Stripe, PayPal, or Mollie keys. Customers pay you directly with automated EU VAT validation, branded PDF invoicing, and one-switch EN 16931 e-invoicing (ZUGFeRD / XRechnung).'}
                 </p>
               </div>
               <div className="px-6 sm:px-7 pt-2">
                 <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                   <Image
-                    src="/admin_invoices_v1.png"
+                    src="/screenshots/admin-invoice.png"
                     alt="Automated invoicing and payment history in TunerPortal"
                     width={900}
                     height={540}
@@ -207,7 +207,7 @@ export function FeaturesBento() {
               <div className="px-6 sm:px-8 pt-2">
                 <div className="rounded-t-2xl overflow-hidden border-x border-t border-zinc-200 dark:border-white/10 bg-zinc-900 shadow-lg translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                   <Image
-                    src="/ui_customer_upload.png"
+                    src="/screenshots/customer-new-file.png"
                     alt="Guided ECU upload wizard in TunerPortal Customer Portal"
                     width={1200}
                     height={680}

@@ -23,6 +23,7 @@ describe('UI Foundation Components', () => {
     it('supports asChild pattern for links', () => {
       render(
         <Button asChild>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- asChild must render the given <a> */}
           <a href="/test">Link Button</a>
         </Button>
       );

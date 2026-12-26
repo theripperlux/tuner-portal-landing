@@ -10,7 +10,6 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
-import LiveChat from '@/components/LiveChat';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { HeroPortalShowcase } from '@/components/home/HeroPortalShowcase';
 import { PortalSetupSteps } from '@/components/home/PortalSetupSteps';
@@ -353,7 +352,7 @@ export default async function HomePage() {
                       </span>
                     </div>
                     <Image
-                      src="/ui_customer_dashboard_v3.png"
+                      src="/screenshots/customer-dashboard.png"
                       alt="portal.ecufile.eu live customer test portal powered by TunerPortal"
                       width={1600}
                       height={950}
@@ -374,7 +373,7 @@ export default async function HomePage() {
                       <ExternalLink className="w-2.5 h-2.5 text-zinc-400" />
                     </div>
                     <Image
-                      src="/admin_fileservice_v1.png"
+                      src="/screenshots/admin-file-services.png"
                       alt="Official Partner www.ecufile.eu powered by TunerPortal"
                       width={600}
                       height={360}
@@ -530,7 +529,6 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <LiveChat />
     </div>
   );
 }

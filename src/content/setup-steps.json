@@ -6,42 +6,38 @@
     "translations": {
       "de": {
         "title": "Allgemeine Einstellungen (General)",
-        "description": "Im Reiter 'General' definierst du die grundlegenden Plattform- und Rechnungseinstellungen. Gehe die folgenden Blöcke Schritt für Schritt durch:\n\n**1. Platform:**\n- **Default Language:** Wähle die Standardsprache (z.B. 'en' oder 'de'). Diese wird als Fallback-Sprache für System-E-Mails genutzt.\n- **Currency:** Lege deine Standardwährung (z.B. EUR) fest. Diese gilt für Kreditpakete, Produkte und Rechnungen.\n\n**2. Invoice Numbering:**\n- **Invoice Prefix:** Ein Textkürzel, das vor der eigentlichen Rechnungsnummer steht (z.B. 'INV-').\n- **Start Number:** Die Startnummer für deine Rechnungen. Die finale Nummer setzt sich aus Prefix und der hochzählenden Nummer zusammen.\n- **Invoice Footer Note:** Platz für Zahlungsinformationen, rechtliche Hinweise oder eine Danksagung auf der Rechnung.\n\n**3. Invoice Logo:**\n- Lade hier das Logo hoch, das oben auf deinen PDF-Rechnungen angezeigt werden soll. Erlaubt sind PNG, JPG, SVG oder WebP (max. 2MB).\n\nVergiss nicht, unten rechts auf **Save Changes** zu klicken, wenn du fertig bist!"
+        "description": "Im Reiter 'General' definierst du die grundlegenden Plattform-Einstellungen:\n\n**1. Platform:**\n- **Default Language:** Wähle die Standardsprache (z.B. 'en' oder 'de'). Diese wird als Fallback-Sprache für System-E-Mails genutzt.\n- **Currency:** Lege deine Standardwährung (z.B. EUR) fest. Diese gilt für Kreditpakete, Produkte und Rechnungen.\n\nRechnungsnummern, Fußzeile und Rechnungslogo findest du jetzt unter **Settings → Invoices** – siehe nächster Schritt.\n\nVergiss nicht, unten rechts auf **Save Changes** zu klicken, wenn du fertig bist!"
       },
       "en": {
         "title": "General Settings",
-        "description": "In the 'General' tab, you define the core platform and invoicing settings. Go through the following sections step by step:\n\n**1. Platform:**\n- **Default Language:** Select the default language (e.g., 'en' or 'de'). This acts as the fallback language for system emails.\n- **Currency:** Set your default currency (e.g., EUR). This is used for credit packages, products, and invoices.\n\n**2. Invoice Numbering:**\n- **Invoice Prefix:** Text placed before the invoice number (e.g., 'INV-').\n- **Start Number:** The starting point for your invoices. The final number is a combination of the prefix and the incrementing number.\n- **Invoice Footer Note:** Add payment terms, legal notes, or a thank-you message that will appear on invoices.\n\n**3. Invoice Logo:**\n- Upload the logo that should be displayed on your PDF invoices. Supported formats: PNG, JPG, SVG, or WebP (max 2MB).\n\nDon't forget to click **Save Changes** at the bottom right when you're done!"
+        "description": "In the 'General' tab, you define the core platform settings:\n\n**1. Platform:**\n- **Default Language:** Select the default language (e.g., 'en' or 'de'). This acts as the fallback language for system emails.\n- **Currency:** Set your default currency (e.g., EUR). This is used for credit packages, products, and invoices.\n\nInvoice numbering, the footer note and the invoice logo now live under **Settings → Invoices** — see the next step.\n\nDon't forget to click **Save Changes** at the bottom right when you're done!"
       },
       "fr": {
         "title": "Paramètres généraux (General)",
-        "description": "Dans l'onglet 'General', vous définissez les paramètres de base de la plateforme et de la facturation. Passez en revue les sections suivantes :\n\n**1. Platform :**\n- **Default Language :** Sélectionnez la langue par défaut. Celle-ci sert de langue de secours pour les e-mails du système.\n- **Currency :** Définissez votre devise par défaut (par ex. EUR). Utilisée pour les forfaits de crédits, les produits et les factures.\n\n**2. Invoice Numbering :**\n- **Invoice Prefix :** Texte placé avant le numéro de facture (par ex. 'INV-').\n- **Start Number :** Le point de départ de la numérotation de vos factures.\n- **Invoice Footer Note :** Ajoutez des conditions de paiement, des mentions légales ou un message de remerciement sur les factures.\n\n**3. Invoice Logo :**\n- Téléchargez le logo qui doit apparaître sur vos factures PDF. Formats pris en charge : PNG, JPG, SVG ou WebP (max. 2 Mo).\n\nN'oubliez pas de cliquer sur **Save Changes** en bas à droite lorsque vous avez terminé !"
+        "description": "Dans l'onglet 'General', vous définissez les paramètres de base de la plateforme :\n\n**1. Platform :**\n- **Default Language :** Sélectionnez la langue par défaut. Celle-ci sert de langue de secours pour les e-mails du système.\n- **Currency :** Définissez votre devise par défaut (par ex. EUR). Utilisée pour les forfaits de crédits, les produits et les factures.\n\nLa numérotation des factures, la note de bas de page et le logo de facture se trouvent désormais sous **Settings → Invoices** – voir l'étape suivante.\n\nN'oubliez pas de cliquer sur **Save Changes** en bas à droite lorsque vous avez terminé !"
       },
       "lu": {
         "title": "Allgemeng Astellungen (General)",
-        "description": "Am Reiter 'General' definéiers du déi wichtegst Plattform- an Rechnungsastellungen. Gëff dës Beräicher Schrëtt fir Schrëtt duerch:\n\n**1. Platform:**\n- **Default Language:** Wielt d'Standardsituatioun aus (z.B. 'en' oder 'de'). Dëst gëtt als Fallback fir System-E-Maile benotzt.\n- **Currency:** Setz deng Standardwährung (z.B. EUR). Dëst gëllt fir Kreditpaketer, Produkter a Rechnungen.\n\n**2. Invoice Numbering:**\n- **Invoice Prefix:** En Text, deen virun der Rechnungsnummer steet (z.B. 'INV-').\n- **Start Number:** D'Startnummer fir deng Rechnungen.\n- **Invoice Footer Note:** Plaz fir Bezuelbedéngungen, rechtlech Hiweiser oder e Merci op der Rechnung.\n\n**3. Invoice Logo:**\n- Luet hei däi Logo erop, deen op den PDF-Rechnungen ugewise gëtt. Erlaabt sinn PNG, JPG, SVG oder WebP (max 2MB).\n\nVergiess net ënnen riets op **Save Changes** ze klicken, wanns du fäerdeg bass!"
+        "description": "Am Reiter 'General' definéiers du déi wichtegst Plattform-Astellungen:\n\n**1. Platform:**\n- **Default Language:** Wielt d'Standardsituatioun aus (z.B. 'en' oder 'de'). Dëst gëtt als Fallback fir System-E-Maile benotzt.\n- **Currency:** Setz deng Standardwährung (z.B. EUR). Dëst gëllt fir Kreditpaketer, Produkter a Rechnungen.\n\nRechnungsnummeren, Foussnotiz a Rechnungslogo fënns du elo ënner **Settings → Invoices** – kuck den nächste Schrëtt.\n\nVergiess net ënnen riets op **Save Changes** ze klicken, wanns du fäerdeg bass!"
       }
     }
   },
   {
-    "id": "settings_appearance",
-    "path": "/settings/appearance",
-    "image": "settings_appearance.png",
+    "id": "settings_invoices",
+    "path": "/settings/invoices",
+    "image": "settings_invoices.png",
     "translations": {
-      "de": {
-        "title": "Erscheinungsbild (Appearance)",
-        "description": "Im Bereich 'Appearance' passt du das visuelle Design deines Admin-Panels an.\n\n**1. Color Mode:**\n- Wechsle hier zwischen dem hellen (Light) und dunklen (Dark) Modus.\n\n**2. Accent Color:**\n- Wähle eine primäre Akzentfarbe für dein Interface aus. Zur Verfügung stehen Blau, Lila, Grün, Gelb, Rot und Türkis. Klicke einfach auf den entsprechenden Farbkreis.\n\nSpeichere deine Änderungen unten rechts ab, um das neue Design sofort zu aktivieren."
-      },
       "en": {
-        "title": "Appearance Settings",
-        "description": "In the 'Appearance' section, you can customize the visual design of your admin panel.\n\n**1. Color Mode:**\n- Switch between light and dark mode.\n\n**2. Accent Color:**\n- Choose a primary accent color for your UI. Available options are Blue, Purple, Green, Yellow, Red, and Teal. Simply click on the respective color circle.\n\nSave your changes at the bottom right to apply the new design immediately."
+        "title": "Invoices & E-Invoicing",
+        "description": "Under **Settings → Invoices** you control how your invoices look and whether they are issued as e-invoices.\n\n**1. Invoice Numbering:**\n- **Invoice Prefix:** Text placed before the invoice number (e.g., 'INV-').\n- **Next Invoice Number:** The number your next invoice gets. A preview shows the full number.\n- **Invoice Footer Note:** Payment terms, legal notes, or a thank-you message printed on every invoice.\n\n**2. Invoice Logo:**\n- Upload the logo shown on your PDF invoices (PNG or JPG recommended, max 2MB).\n\n**3. E-Invoicing (ZUGFeRD / XRechnung):**\n- Switch it on and every invoice and credit note is issued as an **EN 16931 e-invoice**: the PDF carries the structured XML, and the XML can be downloaded on its own.\n- **Format:** EN 16931 suits any business customer. Choose **XRechnung** only if your customers (e.g. public authorities) require it.\n- Your **Billing Profile** must be complete first (company name, address, EU country, VAT number) — the card lists anything that is missing.\n- Applies to invoices issued after switching on; earlier invoices are not changed.\n\nDon't forget to click **Save Changes** when you're done!"
+      },
+      "de": {
+        "title": "Rechnungen & E-Rechnung (Invoices)",
+        "description": "Unter **Settings → Invoices** legst du fest, wie deine Rechnungen aussehen und ob sie als E-Rechnung ausgestellt werden.\n\n**1. Invoice Numbering:**\n- **Invoice Prefix:** Ein Kürzel vor der Rechnungsnummer (z. B. 'INV-').\n- **Next Invoice Number:** Die Nummer deiner nächsten Rechnung. Eine Vorschau zeigt die vollständige Nummer.\n- **Invoice Footer Note:** Zahlungsbedingungen, rechtliche Hinweise oder ein Dankeschön auf jeder Rechnung.\n\n**2. Invoice Logo:**\n- Lade das Logo für deine PDF-Rechnungen hoch (PNG oder JPG empfohlen, max. 2MB).\n\n**3. E-Rechnung (ZUGFeRD / XRechnung):**\n- Eingeschaltet wird jede Rechnung und Gutschrift als **E-Rechnung nach EN 16931** ausgestellt: Das PDF enthält das strukturierte XML, und das XML lässt sich auch einzeln herunterladen.\n- **Format:** EN 16931 passt für alle Geschäftskunden. Wähle **XRechnung** nur, wenn deine Kunden (z. B. Behörden) es verlangen.\n- Dein **Billing Profile** muss vorher vollständig sein (Firmenname, Adresse, EU-Land, USt-IdNr.) – die Karte zeigt, was noch fehlt.\n- Gilt für Rechnungen ab dem Einschalten; frühere Rechnungen bleiben unverändert.\n\nVergiss nicht, auf **Save Changes** zu klicken, wenn du fertig bist!"
       },
       "fr": {
-        "title": "Apparence (Appearance)",
-        "description": "Dans la section 'Appearance', vous pouvez personnaliser le design visuel de votre panneau d'administration.\n\n**1. Color Mode :**\n- Basculez entre le mode clair (Light) et le mode sombre (Dark).\n\n**2. Accent Color :**\n- Choisissez une couleur d'accentuation principale pour votre interface. Les options disponibles sont Bleu, Violet, Vert, Jaune, Rouge et Sarcelle. Cliquez simplement sur le cercle de couleur correspondant.\n\nEnregistrez vos modifications en bas à droite pour appliquer immédiatement le nouveau design."
-      },
-      "lu": {
-        "title": "Ausgesinn (Appearance)",
-        "description": "Am Beräich 'Appearance' pass du de visuellen Design vun dengem Admin-Panel un.\n\n**1. Color Mode:**\n- Wiessel hei tëscht dem hellen (Light) an däischteren (Dark) Modus.\n\n**2. Accent Color:**\n- Wielt eng primär Akzentfaarf fir däin Interface aus. Zur Verfügung stinn Blo, Mof, Gréng, Giel, Rout an Türkis. Klick einfach op de gewënschte Faarfkrees.\n\nSpäicher deng Ännerungen ënnen riets of, fir deen neien Design direkt z'aktivéieren."
+        "title": "Factures & facturation électronique (Invoices)",
+        "description": "Sous **Settings → Invoices**, vous définissez l'apparence de vos factures et leur émission en facture électronique.\n\n**1. Invoice Numbering :**\n- **Invoice Prefix :** Texte placé avant le numéro de facture (par ex. 'INV-').\n- **Next Invoice Number :** Le numéro de votre prochaine facture. Un aperçu affiche le numéro complet.\n- **Invoice Footer Note :** Conditions de paiement, mentions légales ou remerciements imprimés sur chaque facture.\n\n**2. Invoice Logo :**\n- Téléchargez le logo de vos factures PDF (PNG ou JPG recommandé, max. 2 Mo).\n\n**3. Facture électronique (ZUGFeRD / XRechnung) :**\n- Une fois activée, chaque facture et avoir est émis en **facture électronique EN 16931** : le PDF contient le XML structuré, également téléchargeable séparément.\n- **Format :** EN 16931 convient à tous les clients professionnels. Choisissez **XRechnung** uniquement si vos clients (par ex. des administrations) l'exigent.\n- Votre **Billing Profile** doit d'abord être complet (raison sociale, adresse, pays de l'UE, numéro de TVA).\n- S'applique aux factures émises après l'activation ; les factures antérieures ne changent pas.\n\nN'oubliez pas de cliquer sur **Save Changes** lorsque vous avez terminé !"
       }
     }
   },
@@ -55,11 +51,11 @@
         "description": "Unter 'Branding & Notice' lädst du deine Logos und Bilder hoch und passt die E-Mail-Farben an.\n\n**1. Site Identity:**\n- **Site Name:** Gib hier den Namen deines Portals ein (z.B. TUNERPORTAL). Dieser erscheint in Browsertabs und System-Mails.\n\n**2. Brand Assets:**\n- **Logo (Light/Dark Mode):** Lade deine Logos für den hellen und dunklen Modus hoch. Wenn kein dunkles Logo vorhanden ist, wird das helle als Fallback genutzt.\n- **Favicon:** Lade das kleine Icon hoch, das im Browser-Tab angezeigt wird (max. 512KB).\n- **Auth Background Image:** Dieses Bild erscheint im Hintergrund auf der Login- und Registrierungsseite.\n\n**3. Theme & Email:**\n- **Primary Color:** Wähle die Hauptfarbe für deine ausgehenden E-Mails.\n- **Email Footer:** Konfiguriere hier mit dem Text-Editor deinen E-Mail-Footer (z.B. Copyright-Hinweise)."
       },
       "en": {
-        "title": "Branding & Notice",
+        "title": "Branding",
         "description": "Under 'Branding & Notice', upload your logos, images, and customize email styling.\n\n**1. Site Identity:**\n- **Site Name:** Enter your portal name here (e.g., TUNERPORTAL). This appears in browser tabs and system emails.\n\n**2. Brand Assets:**\n- **Logo (Light/Dark Mode):** Upload your logos for light and dark modes. If no dark logo is set, the light logo is used as a fallback.\n- **Favicon:** Upload the small icon shown in the browser tab (max 512KB).\n- **Auth Background Image:** This image appears in the background of your login and registration pages.\n\n**3. Theme & Email:**\n- **Primary Color:** Choose the primary color for your outgoing emails.\n- **Email Footer:** Use the text editor to configure your email footer (e.g., copyright notices)."
       },
       "fr": {
-        "title": "Marque et notifications (Branding & Notice)",
+        "title": "Marque et notifications (Branding)",
         "description": "Sous 'Branding & Notice', téléchargez vos logos, images, et personnalisez le style des e-mails.\n\n**1. Site Identity :**\n- **Site Name :** Saisissez ici le nom de votre portail. Il apparaît dans les onglets du navigateur et les e-mails du système.\n\n**2. Brand Assets :**\n- **Logo (Light/Dark Mode) :** Téléchargez vos logos pour les modes clair et sombre.\n- **Favicon :** Téléchargez la petite icône affichée dans l'onglet du navigateur (max 512 Ko).\n- **Auth Background Image :** Cette image apparaît en arrière-plan de vos pages de connexion et d'inscription.\n\n**3. Theme & Email :**\n- **Primary Color :** Choisissez la couleur principale de vos e-mails sortants.\n- **Email Footer :** Utilisez l'éditeur de texte pour configurer le pied de page de vos e-mails (ex: mentions de droits d'auteur)."
       },
       "lu": {
@@ -116,20 +112,20 @@
   },
   {
     "id": "settings_billing",
-    "path": "/settings/billing",
+    "path": "/settings/billing-profile",
     "image": "settings_billing.png",
     "translations": {
       "de": {
         "title": "Billing Profile",
-        "description": "Unter 'Billing Profile' hinterlegst du die rechtlichen Daten deines Unternehmens. Diese werden auf Rechnungen und Dokumenten angezeigt.\n\n**1. Company Details (Unternehmensdaten):**\n- **Company Name & VAT Number:** Trage deinen Firmennamen und deine Umsatzsteuer-ID ein (wichtig für B2B-Rechnungen).\n- **Kontakt & Adresse:** Ergänze deine primäre Rechnungs-E-Mail, Telefonnummer sowie die vollständige Anschrift (Straße, Stadt, Postleitzahl, Land).\n\n**2. Contact Person (Ansprechpartner):**\n- Hier definierst du die konkrete Kontaktperson, die auf den Rechnungen ausgewiesen wird (Vorname, Nachname, direkte E-Mail, Telefon und ggf. eine abweichende Adresse).\n\nKlicke unten rechts auf **Save Changes**, um deine Daten zu sichern."
+        "description": "Unter 'Billing Profile' hinterlegst du die rechtlichen Daten deines Unternehmens. Diese werden auf Rechnungen und Dokumenten angezeigt.\n\n**1. Company Details (Unternehmensdaten):**\n- **Company Name & VAT Number:** Trage deinen Firmennamen und deine Umsatzsteuer-ID ein (wichtig für B2B-Rechnungen).\n- **Kontakt & Adresse:** Ergänze deine primäre Rechnungs-E-Mail, Telefonnummer sowie die vollständige Anschrift (Straße, Stadt, Postleitzahl, Land).\n\n**2. Contact Person (Ansprechpartner):**\n- Hier definierst du die konkrete Kontaktperson, die auf den Rechnungen ausgewiesen wird (Vorname, Nachname, direkte E-Mail, Telefon und ggf. eine abweichende Adresse).\n\nKlicke unten rechts auf **Save Changes**, um deine Daten zu sichern.\n\n**Tipp:** Deine USt-IdNr. ist außerdem Voraussetzung, um die **E-Rechnung** einzuschalten (Settings → Invoices)."
       },
       "en": {
         "title": "Billing Profile",
-        "description": "Under 'Billing Profile', you define your company's legal details. These will be displayed on invoices and documents.\n\n**1. Company Details:**\n- **Company Name & VAT Number:** Enter your company name and your VAT ID (important for B2B invoices).\n- **Contact & Address:** Add your primary billing email, phone number, and complete address (Street, City, Postal Code, Country).\n\n**2. Contact Person:**\n- Here you define the specific contact person shown on invoices (First Name, Last Name, direct email, phone, and a different address if applicable).\n\nClick **Save Changes** at the bottom right to secure your data."
+        "description": "Under 'Billing Profile', you define your company's legal details. These will be displayed on invoices and documents.\n\n**1. Company Details:**\n- **Company Name & VAT Number:** Enter your company name and your VAT ID (important for B2B invoices).\n- **Contact & Address:** Add your primary billing email, phone number, and complete address (Street, City, Postal Code, Country).\n\n**2. Contact Person:**\n- Here you define the specific contact person shown on invoices (First Name, Last Name, direct email, phone, and a different address if applicable).\n\nClick **Save Changes** at the bottom right to secure your data.\n\n**Tip:** Your VAT number is also required before you can switch on **e-invoicing** (Settings → Invoices)."
       },
       "fr": {
         "title": "Profil de facturation",
-        "description": "Sous 'Billing Profile', vous définissez les détails légaux de votre entreprise. Ceux-ci apparaîtront sur vos factures.\n\n**1. Détails de l'entreprise :**\n- **Company Name & VAT Number :** Saisissez le nom de votre entreprise et votre numéro de TVA.\n- **Contact & Adresse :** Ajoutez votre e-mail de facturation, numéro de téléphone et adresse complète.\n\n**2. Personne de contact :**\n- Définissez ici le contact spécifique affiché sur les factures (Prénom, Nom, e-mail direct, téléphone et adresse).\n\nCliquez sur **Save Changes** en bas à droite pour enregistrer."
+        "description": "Sous 'Billing Profile', vous définissez les détails légaux de votre entreprise. Ceux-ci apparaîtront sur vos factures.\n\n**1. Détails de l'entreprise :**\n- **Company Name & VAT Number :** Saisissez le nom de votre entreprise et votre numéro de TVA.\n- **Contact & Adresse :** Ajoutez votre e-mail de facturation, numéro de téléphone et adresse complète.\n\n**2. Personne de contact :**\n- Définissez ici le contact spécifique affiché sur les factures (Prénom, Nom, e-mail direct, téléphone et adresse).\n\nCliquez sur **Save Changes** en bas à droite pour enregistrer.\n\n**Astuce :** Votre numéro de TVA est également requis pour activer la **facture électronique** (Settings → Invoices)."
       },
       "lu": {
         "title": "Billing Profile",
@@ -138,8 +134,27 @@
     }
   },
   {
+    "id": "settings_vat",
+    "path": "/settings/vat-settings",
+    "image": "settings_vat.png",
+    "translations": {
+      "en": {
+        "title": "VAT Settings",
+        "description": "Under **VAT Settings** you decide how VAT is charged on your invoices.\n\n**1. VAT charging:**\n- Leave **Charge VAT** on as a VAT-registered business. Rates follow the buyer's country automatically (EU reverse charge for verified business customers).\n- Switch it off only if you fall under a small-business scheme (e.g. §19 UStG). The **VAT-exemption statement** you enter is then printed on every invoice.\n\n**2. VAT Validation:**\n- Enter your **verifyvat.eu API key** so EU VAT numbers of your customers are verified automatically when they save their billing address.\n\n**3. Configured Rates:**\n- The VAT rates per country are maintained by the platform — you don't need to enter them.\n\nClick **Save** after each change."
+      },
+      "de": {
+        "title": "USt-Einstellungen (VAT Settings)",
+        "description": "Unter **VAT Settings** legst du fest, wie Umsatzsteuer auf deinen Rechnungen berechnet wird.\n\n**1. VAT charging:**\n- Als umsatzsteuerpflichtiges Unternehmen lässt du **Charge VAT** eingeschaltet. Die Sätze richten sich automatisch nach dem Land des Käufers (EU-Reverse-Charge für verifizierte Geschäftskunden).\n- Schalte es nur aus, wenn du unter die Kleinunternehmerregelung fällst (z. B. §19 UStG). Der eingetragene **Hinweis zur Steuerbefreiung** erscheint dann auf jeder Rechnung.\n\n**2. VAT Validation:**\n- Hinterlege deinen **verifyvat.eu API-Key**, damit die EU-USt-IdNr. deiner Kunden beim Speichern der Rechnungsadresse automatisch geprüft wird.\n\n**3. Configured Rates:**\n- Die Steuersätze pro Land pflegt die Plattform – du musst sie nicht eintragen.\n\nKlicke nach jeder Änderung auf **Save**."
+      },
+      "fr": {
+        "title": "Paramètres TVA (VAT Settings)",
+        "description": "Sous **VAT Settings**, vous définissez comment la TVA est appliquée sur vos factures.\n\n**1. VAT charging :**\n- Laissez **Charge VAT** activé si vous êtes assujetti à la TVA. Les taux suivent automatiquement le pays de l'acheteur (autoliquidation UE pour les clients professionnels vérifiés).\n- Désactivez-le uniquement si vous relevez d'un régime de franchise. La **mention d'exonération** saisie est alors imprimée sur chaque facture.\n\n**2. VAT Validation :**\n- Saisissez votre **clé API verifyvat.eu** afin que les numéros de TVA UE de vos clients soient vérifiés automatiquement.\n\n**3. Configured Rates :**\n- Les taux de TVA par pays sont gérés par la plateforme.\n\nCliquez sur **Save** après chaque modification."
+      }
+    }
+  },
+  {
     "id": "settings_shipping",
-    "path": "/settings/shipping",
+    "path": "/settings/shipping-rates",
     "image": "settings_shipping.png",
     "translations": {
       "de": {
@@ -162,7 +177,7 @@
   },
   {
     "id": "settings_platform",
-    "path": "/settings/platform",
+    "path": "/settings/platform-controls",
     "image": "settings_platform.png",
     "translations": {
       "de": {
@@ -208,20 +223,20 @@
   },
   {
     "id": "settings_device",
-    "path": "/settings/device",
+    "path": "/settings/device-credentials",
     "image": "settings_device.png",
     "translations": {
       "de": {
         "title": "Device Credentials (Master/Slave Tools)",
-        "description": "**(Hinweis: Dies ist kein Muss, nur wenn du eigene Slaves einbinden möchtest!)**\n\nHier hinterlegst du die API-Zugänge deiner Flasher-Tools (AlienTech, AutoTuner, Flex, bFlash), damit das System verschlüsselte Slave-Dateien verarbeiten kann.\n\n**1. Tool Zugangsdaten:**\n- Klicke auf das **Stift-Icon** bei einem Tool (z.B. AutoTuner), um das Popup zu öffnen.\n- Trage deinen jeweiligen **API Key** und z.B. deine **Tuner ID** ein und klicke auf **Save Credentials**.\n\n**2. Tool aktivieren:**\n- Schalte nun den Schalter in der Tool-Karte auf **On**.\n- Die Karte leuchtet auf und zeigt 'Credentials configured' sowie das grüne 'Active' Badge."
+        "description": "**(Hinweis: Dies ist kein Muss, nur wenn du eigene Slaves einbinden möchtest!)**\n\nHier hinterlegst du die API-Zugänge deiner Flasher-Tools (AlienTech, AutoTuner, Flex, bFlash), damit das System verschlüsselte Slave-Dateien verarbeiten kann.\n\n**1. Tool Zugangsdaten:**\n- Klicke auf das **Stift-Icon** bei einem Tool (z.B. AutoTuner), um das Popup zu öffnen.\n- Trage deinen jeweiligen **API Key** und z.B. deine **Tuner ID** ein und klicke auf **Save Credentials**.\n\n**2. Tool aktivieren:**\n- Schalte nun den Schalter in der Tool-Karte auf **On**.\n- Die Karte leuchtet auf und zeigt 'Credentials configured' sowie das grüne 'Active' Badge.\n\n**3. Auto decode:**\n- Jede Tool-Karte hat einen Schalter **Auto decode** (standardmäßig an). An: Uploads werden automatisch dekodiert und brauchen aktive Zugangsdaten. Aus: Uploads werden unverändert angenommen und dein Team bearbeitet sie manuell."
       },
       "en": {
         "title": "Device Credentials",
-        "description": "**(Note: This is optional, only needed if you want to integrate your own slaves!)**\n\nConfigure slave device credentials for ECU read/write operations (AlienTech, AutoTuner, Flex, bFlash).\n\n**1. Tool Credentials:**\n- Click the **pencil icon** on a tool card (e.g., AutoTuner) to open the modal.\n- Enter your **API Key** and your **Tuner ID**, then click **Save Credentials**.\n\n**2. Activate Tool:**\n- Toggle the switch on the tool card to **On**.\n- The card will display 'Credentials configured' and a green 'Active' badge."
+        "description": "**(Note: This is optional, only needed if you want to integrate your own slaves!)**\n\nConfigure slave device credentials for ECU read/write operations (AlienTech, AutoTuner, Flex, bFlash).\n\n**1. Tool Credentials:**\n- Click the **pencil icon** on a tool card (e.g., AutoTuner) to open the modal.\n- Enter your **API Key** and your **Tuner ID**, then click **Save Credentials**.\n\n**2. Activate Tool:**\n- Toggle the switch on the tool card to **On**.\n- The card will display 'Credentials configured' and a green 'Active' badge.\n\n**3. Auto decode:**\n- Each tool card has an **Auto decode** switch (on by default). On: uploads are decoded automatically and need active credentials. Off: uploads are accepted as they are and your team handles them by hand."
       },
       "fr": {
         "title": "Identifiants des appareils",
-        "description": "**(Remarque : Ceci est facultatif, uniquement si vous souhaitez intégrer vos propres esclaves !)**\n\nConfigurez les identifiants de vos outils esclaves (AlienTech, AutoTuner, Flex, bFlash).\n\n**1. Identifiants de l'outil :**\n- Cliquez sur l'icône de **crayon** sur une carte pour ouvrir le popup.\n- Saisissez votre **API Key** et votre **Tuner ID**, puis enregistrez.\n\n**2. Activer l'outil :**\n- Basculez le commutateur de la carte sur **On** pour activer l'outil."
+        "description": "**(Remarque : Ceci est facultatif, uniquement si vous souhaitez intégrer vos propres esclaves !)**\n\nConfigurez les identifiants de vos outils esclaves (AlienTech, AutoTuner, Flex, bFlash).\n\n**1. Identifiants de l'outil :**\n- Cliquez sur l'icône de **crayon** sur une carte pour ouvrir le popup.\n- Saisissez votre **API Key** et votre **Tuner ID**, puis enregistrez.\n\n**2. Activer l'outil :**\n- Basculez le commutateur de la carte sur **On** pour activer l'outil.\n\n**3. Auto decode :**\n- Chaque carte d'outil possède un interrupteur **Auto decode** (activé par défaut). Activé : les fichiers sont décodés automatiquement et nécessitent des identifiants actifs. Désactivé : les fichiers sont acceptés tels quels et votre équipe les traite manuellement."
       },
       "lu": {
         "title": "Device Credentials",
@@ -231,7 +246,7 @@
   },
   {
     "id": "settings_evc",
-    "path": "/settings/evc",
+    "path": "/settings/evc-credentials",
     "image": "settings_evc.png",
     "translations": {
       "de": {
@@ -254,7 +269,7 @@
   },
   {
     "id": "settings_payment",
-    "path": "/settings/payment",
+    "path": "/settings/payment-credentials",
     "image": "settings_payment.png",
     "translations": {
       "de": {
@@ -277,20 +292,20 @@
   },
   {
     "id": "customer_packages",
-    "path": "/customers/packages",
+    "path": "/customer-packages",
     "image": "customer-packages.png",
     "translations": {
       "de": {
         "title": "Customer Packages (Kunden-Pakete)",
-        "description": "In diesem Bereich bestimmst du deine Preise! Hier kannst du einzelne Credits oder ganze Credit-Pakete anlegen.\n\n**1. Pakete erstellen:**\n- Du kannst individuelle Pakete für **Master-User** oder **Slave-User** einzeln erstellen.\n- Definiere die Anzahl der Credits und den Preis (z.B. 100 Credits für 49,99€).\n\n**2. Flexibilität:**\n- Durch dieses System entscheidest du exakt, zu welchen Konditionen deine Kunden bei dir Tuning-Files einkaufen können. Deine Kunden sehen diese Pakete dann in ihrem Portal im Shop."
+        "description": "In diesem Bereich bestimmst du deine Preise! Hier kannst du einzelne Credits oder ganze Credit-Pakete anlegen.\n\n**1. Pakete erstellen:**\n- Du kannst individuelle Pakete für **Master-User** oder **Slave-User** einzeln erstellen.\n- Definiere die Anzahl der Credits und den Preis (z.B. 100 Credits für 49,99€).\n\n**2. Flexibilität:**\n- Durch dieses System entscheidest du exakt, zu welchen Konditionen deine Kunden bei dir Tuning-Files einkaufen können. Deine Kunden sehen diese Pakete dann in ihrem Portal im Shop.\n\n**3. Credit value:**\n- Oben legst du fest, was ein Master- und ein Slave-Credit in deiner Währung wert ist. Der Wert wird Kunden neben den Credit-Preisen angezeigt (nur Anzeige)."
       },
       "en": {
         "title": "Customer Packages",
-        "description": "In this section, you set your prices! Here you can create single credits or entire credit packages.\n\n**1. Create Packages:**\n- You can create individual packages for **Master Users** or **Slave Users**.\n- Define the number of credits and the price (e.g., 100 credits for €49.99).\n\n**2. Flexibility:**\n- Through this system, you decide exactly at what conditions your customers can purchase tuning files from you. Your customers will then see these packages in their portal shop."
+        "description": "In this section, you set your prices! Here you can create single credits or entire credit packages.\n\n**1. Create Packages:**\n- You can create individual packages for **Master Users** or **Slave Users**.\n- Define the number of credits and the price (e.g., 100 credits for €49.99).\n\n**2. Flexibility:**\n- Through this system, you decide exactly at what conditions your customers can purchase tuning files from you. Your customers will then see these packages in their portal shop.\n\n**3. Credit value:**\n- At the top you can enter what one Master and one Slave credit is worth in your currency. It is shown to customers next to credit prices (display only)."
       },
       "fr": {
         "title": "Forfaits clients (Customer Packages)",
-        "description": "Dans cette section, vous fixez vos prix ! Vous pouvez y créer des crédits individuels ou des forfaits de crédits entiers.\n\n**1. Créer des forfaits :**\n- Vous pouvez créer des forfaits individuels pour les **Utilisateurs Master** ou les **Utilisateurs Slave**.\n- Définissez le nombre de crédits et le prix (par ex. 100 crédits pour 49,99 €).\n\n**2. Flexibilité :**\n- Grâce à ce système, vous décidez exactement à quelles conditions vos clients peuvent acheter des fichiers de tuning chez vous."
+        "description": "Dans cette section, vous fixez vos prix ! Vous pouvez y créer des crédits individuels ou des forfaits de crédits entiers.\n\n**1. Créer des forfaits :**\n- Vous pouvez créer des forfaits individuels pour les **Utilisateurs Master** ou les **Utilisateurs Slave**.\n- Définissez le nombre de crédits et le prix (par ex. 100 crédits pour 49,99 €).\n\n**2. Flexibilité :**\n- Grâce à ce système, vous décidez exactement à quelles conditions vos clients peuvent acheter des fichiers de tuning chez vous.\n\n**3. Credit value :**\n- En haut, indiquez la valeur d'un crédit Master et d'un crédit Slave dans votre devise. Elle est affichée aux clients à côté des prix en crédits (affichage uniquement)."
       },
       "lu": {
         "title": "Customer Packages",
@@ -300,8 +315,8 @@
   },
   {
     "id": "pricing_category_based",
-    "path": "/customers/groups",
-    "image": "pricing_categorybased.png",
+    "path": "/pricing",
+    "image": "pricing.png",
     "translations": {
       "de": {
         "title": "Pricing: Category Based (14a)",
@@ -324,8 +339,8 @@
   },
   {
     "id": "pricing_solution_based",
-    "path": "/customers/groups",
-    "image": "pricing_solutionbased.png",
+    "path": "/pricing",
+    "image": "pricing.png",
     "translations": {
       "de": {
         "title": "Pricing: Solution Based (14b)",

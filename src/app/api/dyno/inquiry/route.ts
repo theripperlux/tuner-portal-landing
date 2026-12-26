@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  ANTI_AI_HEADERS,
+  DYNO_HEADERS,
   isSameOriginRequest,
   normalizeHost,
   verifyDynoToken,
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   if (!isSameOriginRequest(req) || !verifyDynoToken(token, exp, host)) {
     return NextResponse.json(
       { ok: false, message: 'Unauthorized request.' },
-      { status: 403, headers: ANTI_AI_HEADERS }
+      { status: 403, headers: DYNO_HEADERS }
     );
   }
 
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   if (!body || !body.name || !body.email) {
     return NextResponse.json(
       { ok: false, message: 'Please enter your name and a valid email address.' },
-      { status: 400, headers: ANTI_AI_HEADERS }
+      { status: 400, headers: DYNO_HEADERS }
     );
   }
 
@@ -34,6 +34,6 @@ export async function POST(req: NextRequest) {
       message:
         'Demo-Anfrage erfolgreich getestet! In deinem eigenen TunerPortal gehen Kundenanfragen direkt an dein Portal-Postfach & WhatsApp.',
     },
-    { status: 200, headers: ANTI_AI_HEADERS }
+    { status: 200, headers: DYNO_HEADERS }
   );
 }

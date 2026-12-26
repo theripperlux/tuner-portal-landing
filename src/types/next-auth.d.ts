@@ -1,29 +1,44 @@
 import "next-auth";
+import "next-auth/jwt";
+
+/** The portal admits only the admin of an API-only tenant. */
+type PortalSessionType = "admin";
 
 declare module "next-auth" {
   interface User {
-    id: string;
-    role: string;
-    tenantId?: string | null;
-    tenantStatus?: string;
-    tenantOnboardingStatus?: string;
-    // UI hint only — never trust this for authorization, always re-check
-    // via getPlatformAdminUser() (see src/lib/auth/platformAdmin.ts).
-    isPlatformAdmin?: boolean;
+    accessToken: string;
+    refreshToken: string;
+    accessTokenExpires: number;
+    tenantId: string;
+    companyName: string;
+    type: PortalSessionType;
+    origin: string;
   }
 
   interface Session {
-    user: User;
+    accessToken?: string;
+    tenantId: string;
+    companyName?: string;
+    type: PortalSessionType;
+    error?: string;
+    user: {
+      id: string;
+      name: string;
+      email: string;
+    };
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
-    id: string;
-    role: string;
-    tenantId?: string | null;
-    tenantStatus?: string;
-    tenantOnboardingStatus?: string;
-    isPlatformAdmin?: boolean;
+    accessToken?: string;
+    refreshToken?: string;
+    accessTokenExpires?: number;
+    tenantId?: string;
+    backendUserId?: string;
+    companyName?: string;
+    type?: PortalSessionType;
+    origin?: string;
+    error?: string;
   }
 }

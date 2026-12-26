@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
 import {
-  ANTI_AI_HEADERS,
-  DYNO_INTEGRITY_HASH,
+  DYNO_HEADERS,
   checkDynoRateLimit,
+  clientIp,
   isSameOriginRequest,
   normalizeHost,
   verifyDynoToken,
@@ -22,44 +22,28 @@ function isAllowedDataPath(relPath: string): boolean {
 
 export async function GET(req: NextRequest) {
   const host = normalizeHost(req.headers.get('x-forwarded-host') || req.headers.get('host'));
-  const ip =
-    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    req.headers.get('x-real-ip') ||
-    'local';
+  const ip = clientIp(req);
 
   // 1. Same-origin / Referer verification
   if (!isSameOriginRequest(req)) {
-    return NextResponse.json(
-      {
-        error: 'Direct scraping or cross-origin access denied. Obtain your free TunerPortal API key at tunerportal.com.',
-        integrityHash: DYNO_INTEGRITY_HASH,
-      },
-      { status: 403, headers: ANTI_AI_HEADERS }
-    );
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: DYNO_HEADERS });
   }
 
   // 2. HMAC-SHA256 session token verification
   const token = req.headers.get('x-tp-dyno-token');
   const exp = req.headers.get('x-tp-dyno-exp');
-  const integrity = req.headers.get('x-tp-integrity');
-  if (
-    integrity !== DYNO_INTEGRITY_HASH ||
-    !verifyDynoToken(token, exp, host)
-  ) {
+  if (!verifyDynoToken(token, exp, host)) {
     return NextResponse.json(
-      {
-        error: 'Invalid or expired cryptographic signature. Automated cloning and AI extraction are prohibited.',
-        integrityHash: DYNO_INTEGRITY_HASH,
-      },
-      { status: 403, headers: ANTI_AI_HEADERS }
+      { error: 'Session expired. Please reload the page.' },
+      { status: 403, headers: DYNO_HEADERS }
     );
   }
 
-  // 3. Anti-bulk-scraping rate limit
+  // 3. Rate limit against bulk scraping
   if (!checkDynoRateLimit(ip, 120, 5 * 60 * 1000)) {
     return NextResponse.json(
       { error: 'Rate limit exceeded. Please wait before requesting more vehicles.' },
-      { status: 429, headers: ANTI_AI_HEADERS }
+      { status: 429, headers: DYNO_HEADERS }
     );
   }
 
@@ -68,7 +52,7 @@ export async function GET(req: NextRequest) {
   if (!isAllowedDataPath(relPath)) {
     return NextResponse.json(
       { error: 'Invalid resource path.' },
-      { status: 400, headers: ANTI_AI_HEADERS }
+      { status: 400, headers: DYNO_HEADERS }
     );
   }
 
@@ -78,14 +62,14 @@ export async function GET(req: NextRequest) {
     return new NextResponse(raw, {
       status: 200,
       headers: {
-        ...ANTI_AI_HEADERS,
+        ...DYNO_HEADERS,
         'Content-Type': 'application/json; charset=utf-8',
       },
     });
   } catch {
     return NextResponse.json(
       { error: 'Vehicle dataset not found.' },
-      { status: 404, headers: ANTI_AI_HEADERS }
+      { status: 404, headers: DYNO_HEADERS }
     );
   }
 }

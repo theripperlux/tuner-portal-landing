@@ -1,4 +1,5 @@
 import React from 'react';
+import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/Card';
@@ -17,6 +18,9 @@ export const metadata = {
 };
 
 export default function ComponentPreviewPage() {
+  // Internal preview only — never served on the live site.
+  if (process.env.NODE_ENV === 'production') notFound();
+
   return (
     <div className="bg-background min-h-screen text-foreground p-12 space-y-16">
       <div className="mb-12">
@@ -81,7 +85,7 @@ export default function ComponentPreviewPage() {
         <div className="max-w-xl">
           <Accordion>
             <AccordionItem title="What is TunerPortal?">
-              TunerPortal is the world's leading White-Label ECU Tuning Platform.
+              TunerPortal is the world&apos;s leading White-Label ECU Tuning Platform.
             </AccordionItem>
             <AccordionItem title="Is it accessible?">
               Yes. It adheres to standard ARIA guidelines and can be navigated via keyboard.

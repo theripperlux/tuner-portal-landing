@@ -1,9 +1,9 @@
 import { getLocale } from 'next-intl/server';
-import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { PlayCircle, ArrowRight, MessageCircle, ExternalLink, Lock, ChevronRight } from 'lucide-react';
 import { SiteNav } from '@/components/SiteNav';
 import { HeroPortalShowcase } from '@/components/home/HeroPortalShowcase';
+import { ScreenshotGallery } from '@/components/ScreenshotGallery';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 
@@ -29,22 +29,22 @@ export default async function DemoPage() {
     {
       title: isDe ? 'Admin-Dashboard – Fileservice-Warteschlange' : 'Admin Dashboard – File Service Queue',
       desc: isDe ? 'Zentrale Bearbeitung neuer und abgeschlossener ECU-Aufträge.' : 'Central queue for new, active, and delivered ECU jobs.',
-      src: '/admin_fileservice_v1.png',
+      src: '/screenshots/admin-file-services.png',
     },
     {
       title: isDe ? 'Admin-Dashboard – Kunden & Händler' : 'Admin Dashboard – Customers & Dealers',
       desc: isDe ? 'Kundengruppen, Guthaben, Rabatte und Bestellhistorie.' : 'Customer groups, credit balances, discounts, and history.',
-      src: '/admin_customer_v1.png',
+      src: '/screenshots/admin-customers.png',
     },
     {
       title: isDe ? 'Admin-Dashboard – Rechnungen & Zahlungen' : 'Admin Dashboard – Billing & Invoices',
       desc: isDe ? 'Automatisierte PDF-Rechnungen und Umsatzübersicht.' : 'Automated branded PDF invoices and revenue tracking.',
-      src: '/admin_invoices_v1.png',
+      src: '/screenshots/admin-invoice.png',
     },
     {
       title: isDe ? 'Kundenportal – ECU-Dateiupload' : 'Customer Portal – ECU File Upload',
       desc: isDe ? 'Geführter Upload mit Fahrzeugerkennung und Live-Preis.' : 'Guided upload with automatic detection and live pricing.',
-      src: '/ui_customer_upload.png',
+      src: '/screenshots/customer-new-file.png',
     },
     {
       title: isDe ? 'WinOLS Interceptor – Live-Monitor' : 'WinOLS Interceptor – Live Monitor',
@@ -54,7 +54,7 @@ export default async function DemoPage() {
     {
       title: isDe ? 'EVC-Reseller & Plattform-Einstellungen' : 'EVC Reseller & Platform Settings',
       desc: isDe ? 'Zahlungsanbieter, EVC-API, SMTP und White-Label-Branding.' : 'Payment gateways, EVC API, SMTP, and white-label settings.',
-      src: '/admin_settings_v1.png',
+      src: '/screenshots/admin-branding.png',
     },
   ];
 
@@ -105,7 +105,7 @@ export default async function DemoPage() {
               <video
                 controls
                 preload="metadata"
-                poster="/admin_fileservice_v1.png"
+                poster="/screenshots/admin-file-services.png"
                 className="w-full h-auto max-h-[620px] bg-black"
               >
                 <source src="/features/Portal_video.mp4" type="video/mp4" />
@@ -190,30 +190,17 @@ export default async function DemoPage() {
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white mb-8">
               {isDe ? 'Weitere echte Einblicke in die Software' : 'More Real Views Inside the Platform'}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {gallery.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#111114] flex flex-col"
-                >
-                  <div className="relative aspect-[16/10] bg-zinc-900 border-b border-zinc-200 dark:border-white/10">
-                    <Image
-                      src={item.src}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-display font-bold text-base text-zinc-950 dark:text-white mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ScreenshotGallery
+              items={gallery}
+              labels={{
+                open: isDe ? 'Vergrößern' : 'Enlarge',
+                close: isDe ? 'Schließen' : 'Close',
+                previous: isDe ? 'Vorheriges Bild' : 'Previous image',
+                next: isDe ? 'Nächstes Bild' : 'Next image',
+                zoomIn: isDe ? 'Hineinzoomen' : 'Zoom in',
+                zoomOut: isDe ? 'Herauszoomen' : 'Zoom out',
+              }}
+            />
           </div>
         </section>
       </main>

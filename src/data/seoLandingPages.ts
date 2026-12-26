@@ -26,7 +26,7 @@ export interface SeoLandingPageSpec {
 export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
   'white-label-tuning-portal': {
     slug: 'white-label-tuning-portal',
-    screenshot: '/screenshots/withelabel_dark.png',
+    screenshot: '/screenshots/admin-branding.png',
     screenshotAltEn: 'White-label tuning portal branding settings in TunerPortal Admin Dashboard',
     screenshotAltDe: 'White-Label-Branding-Einstellungen im TunerPortal Admin-Dashboard',
     eyebrowEn: '100% White Label Platform',
@@ -79,7 +79,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'ecu-file-service': {
     slug: 'ecu-file-service',
-    screenshot: '/admin_fileservice_v1.png',
+    screenshot: '/screenshots/admin-file-services.png',
     screenshotAltEn: 'ECU File Service queue and order management in TunerPortal Admin Dashboard',
     screenshotAltDe: 'ECU-Fileservice-Auftragsübersicht im TunerPortal Admin-Dashboard',
     eyebrowEn: 'End-to-End ECU Workflow',
@@ -132,7 +132,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'tuning-portal-software': {
     slug: 'tuning-portal-software',
-    screenshot: '/screenshots/admin_platform_Dark.png',
+    screenshot: '/screenshots/admin-dashboard.png',
     screenshotAltEn: 'TunerPortal full platform architecture combining Admin Dashboard and Customer Portal',
     screenshotAltDe: 'TunerPortal Plattform-Architektur aus Admin-Dashboard und Kundenportal',
     eyebrowEn: 'Complete SaaS Platform',
@@ -291,7 +291,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'ai-tuning-portal': {
     slug: 'ai-tuning-portal',
-    screenshot: '/screenshots/automatedecudetection_dark.png',
+    screenshot: '/screenshots/customer-new-file.png',
     screenshotAltEn: 'AI ECU detection and automated analysis interface in TunerPortal',
     screenshotAltDe: 'KI-ECU-Erkennung und automatische Dateianalyse in TunerPortal',
     eyebrowEn: 'Practical AI for Tuners',
@@ -344,7 +344,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'reseller-management': {
     slug: 'reseller-management',
-    screenshot: '/screenshots/Reseller_dark.png',
+    screenshot: '/screenshots/admin-evc-credentials.png',
     screenshotAltEn: 'Reseller and dealer management dashboard in TunerPortal',
     screenshotAltDe: 'Reseller- und Händlerverwaltung im TunerPortal Admin-Dashboard',
     eyebrowEn: 'Dealer & Reseller Networks',
@@ -397,7 +397,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'tuning-dealer-portal': {
     slug: 'tuning-dealer-portal',
-    screenshot: '/admin_customer_v1.png',
+    screenshot: '/screenshots/admin-customers.png',
     screenshotAltEn: 'Tuning dealer management and CRM table in TunerPortal',
     screenshotAltDe: 'Tuning-Händlerverwaltung und CRM im TunerPortal',
     eyebrowEn: 'B2B Dealer Operations',
@@ -450,7 +450,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'start-tuning-business': {
     slug: 'start-tuning-business',
-    screenshot: '/ui_customer_dashboard_v3.png',
+    screenshot: '/screenshots/customer-dashboard.png',
     screenshotAltEn: 'Ready-to-launch customer tuning portal built with TunerPortal',
     screenshotAltDe: 'Sofort startbereites Kundenportal mit TunerPortal',
     eyebrowEn: 'Launch Without Dev Costs',
@@ -503,7 +503,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'create-your-own-file-service': {
     slug: 'create-your-own-file-service',
-    screenshot: '/screenshots/Fileservice_light.png',
+    screenshot: '/screenshots/admin-file-services-light.png',
     screenshotAltEn: 'Create your own branded ECU file service portal interface',
     screenshotAltDe: 'Eigenes ECU-Fileservice-Portal erstellen',
     eyebrowEn: 'Step-by-Step Portal Creation',
@@ -556,7 +556,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'tuning-file-marketplace': {
     slug: 'tuning-file-marketplace',
-    screenshot: '/screenshots/pricing_dark.png',
+    screenshot: '/screenshots/admin-pricing.png',
     screenshotAltEn: 'TunerPortal Marketplace and credit-based solution pricing overview',
     screenshotAltDe: 'TunerPortal Marketplace und Credit-Preisübersicht',
     eyebrowEn: 'Option C · On-Demand Solutions',
@@ -609,7 +609,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'auto-managed-file-service': {
     slug: 'auto-managed-file-service',
-    screenshot: '/screenshots/chat_dark.png',
+    screenshot: '/screenshots/admin-file-chat.png',
     screenshotAltEn: 'Auto Managed order handling and customer support under your brand',
     screenshotAltDe: 'Auto Managed Auftragsbearbeitung und Support im Namen deiner Marke',
     eyebrowEn: 'Option B · Hands-Off Fulfillment',
@@ -662,7 +662,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'payment-integration': {
     slug: 'payment-integration',
-    screenshot: '/screenshots/payement_dark.png',
+    screenshot: '/screenshots/admin-payment-credentials.png',
     screenshotAltEn: 'Stripe, PayPal, and Mollie payment gateway settings in TunerPortal',
     screenshotAltDe: 'Stripe, PayPal und Mollie Zahlungsintegration im TunerPortal',
     eyebrowEn: 'Direct Merchant Payouts',
@@ -715,7 +715,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'api-integration': {
     slug: 'api-integration',
-    screenshot: '/features/api-webhooks-dark.png',
+    screenshot: '/screenshots/customer-new-file.png',
     screenshotAltEn: 'TunerPortal API, slave devices, and third-party integration settings',
     screenshotAltDe: 'TunerPortal API-, Slave-Geräte- und Integrations-Einstellungen',
     eyebrowEn: 'Connected Tuning Stack',
@@ -768,7 +768,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'customer-portal': {
     slug: 'customer-portal',
-    screenshot: '/ui_customer_dashboard_v3.png',
+    screenshot: '/screenshots/customer-dashboard.png',
     screenshotAltEn: 'TunerPortal White-Label Customer Portal dashboard interface',
     screenshotAltDe: 'TunerPortal White-Label Kundenportal-Dashboard',
     eyebrowEn: 'portal.yourdomain.com',
@@ -821,7 +821,7 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageSpec> = {
 
   'admin-dashboard': {
     slug: 'admin-dashboard',
-    screenshot: '/admin_fileservice_v1.png',
+    screenshot: '/screenshots/admin-file-services.png',
     screenshotAltEn: 'TunerPortal Admin Dashboard file service, customer CRM, and settings',
     screenshotAltDe: 'TunerPortal Admin-Dashboard für Fileservice, Kundenverwaltung und Einstellungen',
     eyebrowEn: 'admin.yourdomain.com',

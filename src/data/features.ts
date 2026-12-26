@@ -237,7 +237,8 @@ export const featuresData: UniversalContent[] = [
           items: [
             { title: 'Pre-paid System', description: 'Pre-paid credit system eliminates unpaid files.' },
             { title: 'Stripe & PayPal', description: 'Direct integration with Stripe (Credit Cards, Apple Pay) and PayPal.' },
-            { title: 'PDF Invoices', description: 'Customizable PDF invoice templates automatically generated.' }
+            { title: 'PDF Invoices', description: 'Customizable PDF invoice templates automatically generated.' },
+            { title: 'E-Invoicing (ZUGFeRD / XRechnung)', description: 'Switch on EN 16931 e-invoicing: every invoice and credit note carries the structured XML inside the PDF, and the XML can be downloaded on its own.' }
           ]
         }
       ]
@@ -285,7 +286,8 @@ export const featuresData: UniversalContent[] = [
           items: [
             { title: 'Pre-paid System', description: 'Das Guthabensystem eliminiert unbezahlte Dateien vollständig.' },
             { title: 'Stripe & PayPal', description: 'Direkte Integration mit Stripe (Kreditkarte, Apple Pay) und PayPal.' },
-            { title: 'PDF Rechnungen', description: 'Automatisch generierte, anpassbare PDF-Rechnungen im CI-Design.' }
+            { title: 'PDF Rechnungen', description: 'Automatisch generierte, anpassbare PDF-Rechnungen im CI-Design.' },
+            { title: 'E-Rechnung (ZUGFeRD / XRechnung)', description: 'E-Rechnung nach EN 16931 per Schalter: Jede Rechnung und Gutschrift enthält das strukturierte XML im PDF, das XML ist zusätzlich einzeln abrufbar.' }
           ]
         }
       ]

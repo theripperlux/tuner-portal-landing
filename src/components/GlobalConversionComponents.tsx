@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocale } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { Cookie, ShieldCheck, X } from 'lucide-react';
@@ -148,7 +148,7 @@ export function GlobalConversionComponents() {
 
   // Do not show marketing WhatsApp widget over private authenticated dashboard/admin screens
   const isPrivateAppRoute =
-    pathname?.includes('/dashboard') || pathname?.includes('/admin');
+    pathname?.includes('/dashboard') || pathname?.includes('/admin') || pathname?.includes('/portal');
 
   useEffect(() => {
     const existing = readStoredConsent();
@@ -171,7 +171,7 @@ export function GlobalConversionComponents() {
   }, []);
 
   // Track client-side SPA page transitions once analytics consent is granted
-  const lastTrackedPath = useState<{ current: string }>({ current: '' })[0];
+  const lastTrackedPath = useRef('');
   useEffect(() => {
     if (!pathname || pathname === lastTrackedPath.current) return;
     const prev = lastTrackedPath.current;
@@ -181,7 +181,7 @@ export function GlobalConversionComponents() {
       locale,
       page_path: pathname,
     });
-  }, [pathname, locale, lastTrackedPath]);
+  }, [pathname, locale]);
 
   const persistConsent = (analytics: boolean, marketing: boolean) => {
     const prefs: ConsentPreferences = {
