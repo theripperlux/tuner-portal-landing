@@ -14,24 +14,27 @@ export async function generateStaticParams(props: any) {
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string, slug: string }> }) {
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
   const { locale, slug } = await params;
   const content = getMdxContent('landingpages', locale, slug);
-  
+
   if (!content) return { title: 'Not Found' };
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/lp/${slug}`,
     title: content.frontmatter.title,
     description: content.frontmatter.description,
-    openGraph: {
-      title: content.frontmatter.title,
-      description: content.frontmatter.description,
-      type: 'article',
-    },
-    alternates: {
-      canonical: content.frontmatter.canonicalUrl || `https://tunerportal.com/${locale}/lp/${slug}`,
-    }
-  };
+    type: 'article',
+    canonicalOverride: content.frontmatter.canonicalUrl,
+    availableLocales: [locale],
+  });
 }
 
 export default async function LandingPage({ params }: { params: Promise<{ locale: string, slug: string }> }) {

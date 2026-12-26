@@ -18,25 +18,62 @@ const OG_LOCALE_MAP: Record<string, string> = {
 };
 
 /**
+ * Normalizes a sub-path without locale into our canonical non-trailing-slash format:
+ * '' | '/' -> ''
+ * 'pricing/' -> '/pricing'
+ * '/glossary/ecu' -> '/glossary/ecu'
+ */
+export function normalizeRoutePath(pathWithoutLocale: string): string {
+  const trimmed = (pathWithoutLocale || '').trim();
+  if (!trimmed || trimmed === '/') return '';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.replace(/\/+$/, '');
+}
+
+/**
+ * Builds an absolute HTTPS canonical URL on the trusted production origin
+ * (https://tunerportal.com — never www, never request host headers, never tracking params).
+ */
+export function buildCanonicalUrl(locale: string, pathWithoutLocale: string): string {
+  const cleanPath = normalizeRoutePath(pathWithoutLocale);
+  return `${SITE_URL}/${locale}${cleanPath}`;
+}
+
+/**
  * Builds canonical + reciprocal hreflang language alternates + x-default
  * for any path under /[locale] (e.g. '' for home, '/pricing', '/winols-automation').
+ *
+ * Pass `availableLocales` when a page only exists in a subset of locales (e.g. blog posts)
+ * so hreflang never points to non-existent translations or 404s.
  */
-export function buildLocaleAlternates(locale: string, pathWithoutLocale: string) {
-  const cleanPath =
-    pathWithoutLocale === '/' || pathWithoutLocale === ''
-      ? ''
-      : pathWithoutLocale.startsWith('/')
-        ? pathWithoutLocale
-        : `/${pathWithoutLocale}`;
+export function buildLocaleAlternates(
+  locale: string,
+  pathWithoutLocale: string,
+  options?: {
+    canonicalOverride?: string;
+    availableLocales?: readonly string[];
+  }
+) {
+  const cleanPath = normalizeRoutePath(pathWithoutLocale);
+  const locales =
+    options?.availableLocales && options.availableLocales.length > 0
+      ? options.availableLocales
+      : ACTIVE_LOCALES;
 
   const languages: Record<string, string> = {};
-  for (const loc of ACTIVE_LOCALES) {
+  for (const loc of locales) {
     languages[loc] = `${SITE_URL}/${loc}${cleanPath}`;
   }
-  languages['x-default'] = `${SITE_URL}/en${cleanPath}`;
+  const xDefaultLocale = locales.includes('en') ? 'en' : locales[0] || locale;
+  languages['x-default'] = `${SITE_URL}/${xDefaultLocale}${cleanPath}`;
+
+  const canonical =
+    options?.canonicalOverride && options.canonicalOverride.startsWith('https://')
+      ? options.canonicalOverride.replace(/\/+$/, '')
+      : `${SITE_URL}/${locale}${cleanPath}`;
 
   return {
-    canonical: `${SITE_URL}/${locale}${cleanPath}`,
+    canonical,
     languages,
   };
 }
@@ -50,8 +87,13 @@ export function buildPageMetadata(opts: {
   noIndex?: boolean;
   type?: 'website' | 'article';
   ogImage?: string;
+  canonicalOverride?: string;
+  availableLocales?: readonly string[];
 }): Metadata {
-  const alternates = buildLocaleAlternates(opts.locale, opts.path);
+  const alternates = buildLocaleAlternates(opts.locale, opts.path, {
+    canonicalOverride: opts.canonicalOverride,
+    availableLocales: opts.availableLocales,
+  });
   const imageUrl = opts.ogImage
     ? opts.ogImage.startsWith('http')
       ? opts.ogImage

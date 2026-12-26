@@ -1,3 +1,24 @@
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const isDe = locale === 'de';
+  return buildPageMetadata({
+    locale,
+    path: '/terms',
+    title: isDe
+      ? 'Allgemeine Geschäftsbedingungen (AGB) | TunerPortal'
+      : 'Terms of Service (AGB) | TunerPortal',
+    description: isDe
+      ? 'Allgemeine Geschäftsbedingungen (AGB) der DEEPXCLUSIVE SARLS für die Nutzung von TunerPortal, Credits und digitalen Tuning-Dienstleistungen.'
+      : 'Terms of Service (AGB) of DEEPXCLUSIVE SARLS governing TunerPortal accounts, credits, and digital ECU tuning services.',
+  });
+}
+
 export default function TermsOfService() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-20">

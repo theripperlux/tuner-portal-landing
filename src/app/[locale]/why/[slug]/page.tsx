@@ -3,23 +3,30 @@ import { getTranslations } from 'next-intl/server';
 import { getMdxContent } from '@/lib/mdx';
 import { MdxRenderer } from '@/components/MdxRenderer';
 import { SiteNav } from '@/components/SiteNav';
+import { buildPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
   const { locale, slug } = await params;
   const post = getMdxContent('comparisons', locale, slug);
-  
+
   if (!post) {
     return { title: 'Not Found' };
   }
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/why/${slug}`,
     title: post.frontmatter.title,
     description: post.frontmatter.description,
-    alternates: {
-      canonical: post.frontmatter.canonicalUrl || `https://tunerportal.com/${locale}/why/${slug}`
-    }
-  };
+    type: 'article',
+    canonicalOverride: post.frontmatter.canonicalUrl,
+    availableLocales: [locale],
+  });
 }
 
 export default async function WhyComparisonPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

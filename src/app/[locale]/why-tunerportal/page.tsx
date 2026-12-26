@@ -1,13 +1,27 @@
 import { getTranslations } from 'next-intl/server';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
-import { ArrowRight, Scale, CheckCircle2, Zap, ShieldCheck } from 'lucide-react';
-import { Metadata } from 'next';
+import { ArrowRight, Scale, Zap, ShieldCheck } from 'lucide-react';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Why TunerPortal? | Compare File Service Platforms',
-  description: 'See how TunerPortal compares against manual workflows, traditional file services, and competitors.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const isDe = locale === 'de';
+  return buildPageMetadata({
+    locale,
+    path: '/why-tunerportal',
+    title: isDe
+      ? 'Warum TunerPortal? | Fileservice-Plattformen im Vergleich'
+      : 'Why TunerPortal? | Compare ECU File Service Platforms',
+    description: isDe
+      ? 'Vergleiche TunerPortal mit manuellen Workflows, klassischen Fileservices und alternativen White-Label-Plattformen.'
+      : 'See how TunerPortal compares against manual workflows, traditional file services, and competing tuning portal platforms.',
+  });
+}
 
 export default async function WhyTunerPortal() {
   const t = await getTranslations('WhyTunerportalPage');

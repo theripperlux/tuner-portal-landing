@@ -564,7 +564,8 @@
     "sizeRange_1000_2499": "1 000–2 499 användare",
     "sizeRange_2500_4999": "2 500–4 999 användare",
     "sizeRange_5000_plus": "5 000+ användare",
-    "activeUsersLabel": "Aktiva Användare"
+    "activeUsersLabel": "Aktiva Användare",
+    "regionInternational": "Internationellt"
   },
   "HomeRedesign": {
     "customerPortalTitle": "Customer Portal: Everything Your Customers Need",

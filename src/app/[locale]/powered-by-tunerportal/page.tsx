@@ -731,23 +731,39 @@ export default async function PoweredByTunerPortalPage() {
                 {(
                   showcaseData.publishedRegions.length >= 2
                     ? showcaseData.publishedRegions
-                    : [
+                    : ([
                         'Western Europe',
                         'Central Europe',
                         'Northern Europe',
                         'Southern Europe',
                         'North America',
                         'Asia-Pacific',
-                      ]
-                ).map((region) => (
-                  <div
-                    key={region}
-                    className="px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
-                    <span>{region}</span>
-                  </div>
-                ))}
+                      ] as const)
+                ).map((region) => {
+                  const regionKey =
+                    region === 'Western Europe'
+                      ? 'regionWesternEurope'
+                      : region === 'Central Europe'
+                        ? 'regionCentralEurope'
+                        : region === 'Northern Europe'
+                          ? 'regionNorthernEurope'
+                          : region === 'Southern Europe'
+                            ? 'regionSouthernEurope'
+                            : region === 'North America'
+                              ? 'regionNorthAmerica'
+                              : region === 'Asia-Pacific'
+                                ? 'regionAsiaPacific'
+                                : 'regionInternational';
+                  return (
+                    <div
+                      key={region}
+                      className="px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
+                      <span>{t(regionKey)}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

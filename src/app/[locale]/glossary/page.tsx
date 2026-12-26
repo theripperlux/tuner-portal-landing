@@ -2,11 +2,26 @@ import { getTranslations } from 'next-intl/server';
 import { glossary } from '@/data/glossary';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Chiptuning Glossary & Wiki | TunerPortal',
-  description: 'The ultimate dictionary and wiki for the chiptuning industry. Learn about ECU tuning terms like DTC, CVN, Checksum, and more.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const isDe = locale === 'de';
+  return buildPageMetadata({
+    locale,
+    path: '/glossary',
+    title: isDe
+      ? 'Chiptuning Glossar & ECU-Wiki | TunerPortal'
+      : 'Chiptuning Glossary & ECU Wiki | TunerPortal',
+    description: isDe
+      ? 'Das Fachglossar für Chiptuning & ECU-Dateiservices: Alle wichtigen Begriffe rund um ECU, WinOLS, DTC, CVN und Checksum verständlich erklärt.'
+      : 'The technical dictionary and wiki for the chiptuning industry. Learn about ECU tuning terms like ECU, WinOLS, DTC, CVN, and Checksum.',
+  });
+}
 
 export default async function GlossaryHubPage() {
   const t = await getTranslations('GlossaryPage');

@@ -1,14 +1,27 @@
 import { useTranslations } from 'next-intl';
 import { SiteNav } from '@/components/SiteNav';
-import { Metadata } from 'next';
-import { Bot, Zap, ShieldCheck, Activity, FolderCheck, MonitorPlay, FileEdit, Settings, Cog, Clock } from 'lucide-react';
+import { Bot, Zap, Activity, FolderCheck, MonitorPlay, FileEdit, Settings, Cog, Clock } from 'lucide-react';
 import { Link } from '@/i18n/routing';
-import Image from 'next/image';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'WinOLS Interceptor & LuaBot | TunerPortal',
-  description: 'Connect TunerPortal directly to your WinOLS via the LuaBot Interceptor. Fully automated tuning file processing.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const isDe = locale === 'de';
+  return buildPageMetadata({
+    locale,
+    path: '/winols-interceptor',
+    title: isDe
+      ? 'WinOLS Interceptor & LuaBot Automatisierung | TunerPortal'
+      : 'WinOLS Interceptor & LuaBot Automation | TunerPortal',
+    description: isDe
+      ? 'Verbinde TunerPortal über den WinOLS Interceptor & LuaBot direkt mit deinem WinOLS für automatisierte ECU-Dateibearbeitung.'
+      : 'Connect TunerPortal directly to your WinOLS via the LuaBot Interceptor for automated ECU tuning file processing.',
+  });
+}
 
 export default function WinolsInterceptorPage() {
   const t = useTranslations('Interceptor');

@@ -121,10 +121,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 5. Universal Content Engine Pages (Features & Solutions)
-  const features = await contentRepository.getPublishedContent('feature');
+  // 5. Universal Content Engine Pages (Solutions only — /features/[slug] redirects to /features)
   const solutions = await contentRepository.getPublishedContent('solution');
-  const allUniversalContent = [...features, ...solutions];
+  const allUniversalContent = [...solutions];
 
   const groupedContent: Record<string, typeof allUniversalContent> = {};
   for (const item of allUniversalContent) {

@@ -1473,7 +1473,8 @@
     "sizeRange_1000_2499": "1.000–2.499 gebruikers",
     "sizeRange_2500_4999": "2.500–4.999 gebruikers",
     "sizeRange_5000_plus": "5.000+ gebruikers",
-    "activeUsersLabel": "Actieve Gebruikers"
+    "activeUsersLabel": "Actieve Gebruikers",
+    "regionInternational": "Internationaal"
   },
   "Apply": {
     "eyebrow": "Aanmelden",

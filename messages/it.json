@@ -1473,7 +1473,8 @@
     "sizeRange_1000_2499": "1.000–2.499 utenti",
     "sizeRange_2500_4999": "2.500–4.999 utenti",
     "sizeRange_5000_plus": "5.000+ utenti",
-    "activeUsersLabel": "Utenti Attivi"
+    "activeUsersLabel": "Utenti Attivi",
+    "regionInternational": "Internazionale"
   },
   "Apply": {
     "eyebrow": "Candidatura",

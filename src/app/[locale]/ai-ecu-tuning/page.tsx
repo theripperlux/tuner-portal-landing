@@ -1,13 +1,27 @@
 import { getTranslations } from 'next-intl/server';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
-import { Database, Zap, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { Metadata } from 'next';
+import { Database, Zap, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'AI ECU Tuning Software & Workflows | TunerPortal',
-  description: 'Build your own AI tuning company. Automate workflows, routing, and support with our advanced AI builder.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const isDe = locale === 'de';
+  return buildPageMetadata({
+    locale,
+    path: '/ai-ecu-tuning',
+    title: isDe
+      ? 'KI ECU-Tuning Software & Automatisierte Workflows | TunerPortal'
+      : 'AI ECU Tuning Software & Automated Workflows | TunerPortal',
+    description: isDe
+      ? 'Automatisiere deinen ECU-Fileservice mit intelligenter Dateierkennung, automatischem Routing und KI-gestützten Tuning-Workflows.'
+      : 'Automate your ECU file service with intelligent file recognition, automated routing, and AI-assisted tuning workflows on TunerPortal.',
+  });
+}
 
 export default async function AiTuningPage() {
   const t = await getTranslations('AiEcuTuningPage');

@@ -278,11 +278,19 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
               </span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-zinc-950 dark:text-white">
-              {isDe
-                ? 'Dein eigener Chiptuning-Konfigurator – kostenlos per API.'
-                : 'Your Own Chiptuning Dyno Configurator — Free via API.'}
-            </h2>
+            {embedded ? (
+              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-zinc-950 dark:text-white">
+                {isDe
+                  ? 'Dein eigener Chiptuning-Konfigurator – kostenlos per API.'
+                  : 'Your Own Chiptuning Dyno Configurator — Free via API.'}
+              </h2>
+            ) : (
+              <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-zinc-950 dark:text-white">
+                {isDe
+                  ? 'Dein eigener Chiptuning-Konfigurator – kostenlos per API.'
+                  : 'Your Own Chiptuning Dyno Configurator — Free via API.'}
+              </h1>
+            )}
             <p className="mt-4 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {isDe
                 ? 'Jeder TunerPortal-Betreiber erhält diesen voll funktionsfähigen Fahrzeug- & Dyno-Konfigurator komplett kostenlos per API für seine eigene Website. Teste ihn jetzt live: ändere Farben, Markenname und deine Verkaufspreise in Echtzeit.'

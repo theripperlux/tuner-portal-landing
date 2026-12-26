@@ -564,7 +564,8 @@
     "sizeRange_1000_2499": "1,000–2,499 名用户",
     "sizeRange_2500_4999": "2,500–4,999 名用户",
     "sizeRange_5000_plus": "5,000+ 名用户",
-    "activeUsersLabel": "活跃用户"
+    "activeUsersLabel": "活跃用户",
+    "regionInternational": "国际"
   },
   "HomeRedesign": {
     "customerPortalTitle": "Customer Portal: Everything Your Customers Need",

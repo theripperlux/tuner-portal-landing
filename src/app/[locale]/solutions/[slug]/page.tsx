@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: solution.seo.ogTitle || solution.seo.metaTitle,
       description: solution.seo.ogDescription || solution.seo.metaDescription,
+      url: solution.seo.canonicalOverride || currentUrl,
       images: solution.seo.ogImage ? [{ url: solution.seo.ogImage }] : undefined,
       type: solution.seo.ogType || 'website',
     }

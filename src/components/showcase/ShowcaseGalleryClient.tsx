@@ -19,6 +19,7 @@ import {
 import type {
   AnonymousBusinessCategory,
   AnonymousUserSizeRange,
+  BroadRegion,
   InternalShowcaseCtaRoute,
   OwnProjectBadge,
   PublicAnonymousImplementation,
@@ -87,6 +88,16 @@ const SIZE_RANGE_KEY: Record<AnonymousUserSizeRange, string> = {
   '1000_2499': 'sizeRange_1000_2499',
   '2500_4999': 'sizeRange_2500_4999',
   '5000_plus': 'sizeRange_5000_plus',
+};
+
+const REGION_TRANSLATION_KEY: Record<BroadRegion, string> = {
+  'Western Europe': 'regionWesternEurope',
+  'Central Europe': 'regionCentralEurope',
+  'Northern Europe': 'regionNorthernEurope',
+  'Southern Europe': 'regionSouthernEurope',
+  'North America': 'regionNorthAmerica',
+  'Asia-Pacific': 'regionAsiaPacific',
+  International: 'regionInternational',
 };
 
 function IntegrationBadge({
@@ -314,7 +325,7 @@ export function ShowcaseGalleryClient({
                       {item.broadRegion && (
                         <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                           <Globe2 className="w-3 h-3" />
-                          {item.broadRegion}
+                          {t(REGION_TRANSLATION_KEY[item.broadRegion])}
                         </span>
                       )}
                     </div>
@@ -401,7 +412,7 @@ export function ShowcaseGalleryClient({
                         />
                         {partner.broadRegion && (
                           <span className="font-mono text-[10px] text-zinc-500">
-                            {partner.broadRegion}
+                            {t(REGION_TRANSLATION_KEY[partner.broadRegion])}
                           </span>
                         )}
                       </div>

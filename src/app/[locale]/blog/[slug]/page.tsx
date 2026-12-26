@@ -1,26 +1,39 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { getMdxContent } from '@/lib/mdx';
+import { getAllMdxSlugs, getMdxContent } from '@/lib/mdx';
 import { MdxRenderer } from '@/components/MdxRenderer';
 import { SiteNav } from '@/components/SiteNav';
+import { buildPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { Calendar, Clock, Tag } from 'lucide-react';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
   const { locale, slug } = await params;
   const post = getMdxContent('blog', locale, slug);
-  
+
   if (!post) {
     return { title: 'Not Found' };
   }
 
-  return {
+  // Only emit hreflang alternates for canonical blog locale pools where this slug is published
+  const availableLocales: string[] = [];
+  if (getAllMdxSlugs('blog', 'en').includes(slug)) availableLocales.push('en');
+  if (getAllMdxSlugs('blog', 'de').includes(slug)) availableLocales.push('de');
+  if (!availableLocales.includes(locale)) availableLocales.push(locale);
+
+  return buildPageMetadata({
+    locale,
+    path: `/blog/${slug}`,
     title: post.frontmatter.title,
     description: post.frontmatter.description,
-    alternates: {
-      canonical: post.frontmatter.canonicalUrl || `https://tunerportal.com/${locale}/blog/${slug}`
-    }
-  };
+    type: 'article',
+    canonicalOverride: post.frontmatter.canonicalUrl,
+    availableLocales,
+  });
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

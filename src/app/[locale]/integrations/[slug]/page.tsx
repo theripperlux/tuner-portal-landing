@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
+import { buildPageMetadata } from '@/lib/seo';
 
 export async function generateStaticParams() {
   return integrations.map((integration) => ({
@@ -11,15 +12,21 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; locale: string }>;
+}) {
+  const { slug, locale } = await params;
   const integration = integrations.find((i) => i.slug === slug);
   if (!integration) return {};
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/integrations/${slug}`,
     title: `${integration.title} | TunerPortal`,
     description: integration.description,
-  };
+  });
 }
 
 export default async function IntegrationPage({ params }: { params: Promise<{ slug: string, locale: string }> }) {

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { SiteNav } from '@/components/SiteNav';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { buildPageMetadata } from '@/lib/seo';
 
 export async function generateStaticParams() {
   return glossary.map((item) => ({
@@ -11,15 +12,22 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ term: string }> }) {
-  const { term } = await params;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ term: string; locale: string }>;
+}) {
+  const { term, locale } = await params;
   const item = glossary.find((i) => i.term === term);
   if (!item) return {};
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/glossary/${term}`,
     title: `${item.seoTitle} | TunerPortal Glossary`,
     description: item.description,
-  };
+    type: 'article',
+  });
 }
 
 export default async function GlossaryTermPage({ params }: { params: Promise<{ term: string, locale: string }> }) {
