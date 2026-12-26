@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 
 type TitleKey =
   | "metaLoginTitle"
-  | "metaRegisterTitle"
   | "metaForgotTitle"
   | "metaDashboardTitle"
   | "metaFileServicesTitle"

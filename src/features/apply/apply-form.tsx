@@ -195,6 +195,9 @@ export function ApplyForm() {
         {step === 2 && (
           <>
             <p className="text-sm leading-relaxed text-fg-muted">{t("domainIntro")}</p>
+            <p className="rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm leading-relaxed text-fg-muted">
+              {t("domainOptional")}
+            </p>
             <Field id="apply-base-domain" label={t("domainLabel")} hint={t("domainHelp")}>
               <Input
                 id="apply-base-domain"

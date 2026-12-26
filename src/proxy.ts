@@ -19,7 +19,8 @@ const intl = createMiddleware({
 
 // `/<locale>/portal[/...]` — group 1 = locale, group 2 = the rest after /portal.
 const PORTAL_PATH = new RegExp(`^/(${LOCALES.join('|')})${PORTAL_PATHS.root}(/.*)?$`);
-const PORTAL_AUTH_PREFIX = PORTAL_PATHS.login.slice(PORTAL_PATHS.root.length, PORTAL_PATHS.login.lastIndexOf('/'));
+// `/<locale>/portal/auth/*` (forgot password, old sign-in links) needs no session.
+const PORTAL_AUTH_PREFIX = '/auth';
 
 type SessionState = {
   /** A decodable, non-errored portal cookie — the page may still need to refresh it. */

@@ -1,4 +1,4 @@
-/** Cookie names of the API-account portal session (all under `/`). */
+/** Cookie names of the portal session (all under `/`). */
 export const PORTAL_COOKIE_NAMES = {
   sessionToken: "portal-session-token",
   callbackUrl: "portal-callback-url",
@@ -28,7 +28,7 @@ export const PORTAL_PATHS = {
   settings: "/portal/settings",
   support: "/portal/support",
   supportNew: "/portal/support/new",
-  login: "/portal/auth/login",
-  register: "/portal/auth/register",
+  /** The site-wide sign-in page (form + "find your own portal"). */
+  login: "/login",
   forgotPassword: "/portal/auth/forgot-password",
 } as const;

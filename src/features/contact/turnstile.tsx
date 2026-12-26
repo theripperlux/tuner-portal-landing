@@ -54,7 +54,7 @@ export const turnstileEnabled = TURNSTILE_SITE_KEY !== "";
 
 interface Props {
   /** Must match the backend's `@HumanAction(...)` for the endpoint. */
-  action: "contact" | "apply" | "portal-register" | "live-chat";
+  action: "contact" | "apply" | "live-chat";
   onToken: (token: string) => void;
   /** Bump to get a fresh token (tokens are single-use). */
   resetKey: number;

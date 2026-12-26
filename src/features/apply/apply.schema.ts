@@ -2,11 +2,12 @@ import { z } from "zod";
 
 import { cleanHost, isValidHost } from "@/lib/domain";
 
+/** Optional: empty = no own domain yet (the account signs in on this site). */
 const host = z
   .string()
   .trim()
   .transform(cleanHost)
-  .refine(isValidHost, "domain");
+  .refine((v) => v === "" || isValidHost(v), "domain");
 
 /**
  * Mirrors the backend `CreateTenantRegistrationDto` (the internal company
@@ -24,9 +25,15 @@ export const applySchema = z
     customerDomain: host,
     message: z.string().trim().max(2000, "tooLong").optional().or(z.literal("")),
   })
-  .refine((v) => v.adminDomain !== v.customerDomain, {
-    path: ["customerDomain"],
-    message: "domainsDiffer",
+  .superRefine((v, ctx) => {
+    // Both addresses or none — the error goes on the one left empty.
+    if (v.adminDomain && !v.customerDomain) {
+      ctx.addIssue({ code: "custom", path: ["customerDomain"], message: "domainsBoth" });
+    } else if (v.customerDomain && !v.adminDomain) {
+      ctx.addIssue({ code: "custom", path: ["adminDomain"], message: "domainsBoth" });
+    } else if (v.adminDomain && v.adminDomain === v.customerDomain) {
+      ctx.addIssue({ code: "custom", path: ["customerDomain"], message: "domainsDiffer" });
+    }
   });
 
 export type ApplyInput = z.input<typeof applySchema>;

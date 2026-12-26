@@ -32,8 +32,7 @@ function LoginFormInner() {
 
   const notice = searchParams.get("notice");
   let shownNotice = "";
-  if (notice === "registered") shownNotice = t("login.accountCreated");
-  else if (notice === "password-reset") shownNotice = t("login.passwordReset");
+  if (notice === "password-reset") shownNotice = t("login.passwordReset");
   else if (notice === "password-changed") shownNotice = t("login.passwordChanged");
   const shownError = error || (searchParams.get("session") === "expired" ? t("login.sessionExpired") : "");
 

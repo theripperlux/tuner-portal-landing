@@ -37,8 +37,9 @@ export async function submitApplicationAction(submission: ApplySubmission): Prom
         phone: data.phone,
         companyName: data.companyName,
         companySlug,
-        adminDomain: data.adminDomain,
-        customerDomain: data.customerDomain,
+        // Empty = no own domain yet (sent as omitted).
+        adminDomain: data.adminDomain || undefined,
+        customerDomain: data.customerDomain || undefined,
         message: data.message || undefined,
       },
       submission.turnstileToken ? { "x-turnstile-token": submission.turnstileToken } : {},

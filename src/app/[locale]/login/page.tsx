@@ -4,26 +4,35 @@ import { SiteNav } from '@/components/SiteNav';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/config/site';
 import { buildPageMetadata } from '@/lib/seo';
 import { PortalFinder } from '@/features/sign-in/portal-finder';
-import { Link as PortalLink } from '@/features/portal/navigation';
+import { Link as PortalLink, redirect, type Locale } from '@/features/portal/navigation';
 import { PORTAL_PATHS } from '@/features/portal/auth/constants';
+import { getPortalSession } from '@/features/portal/auth/session';
+import { AuthCard } from '@/features/portal/components/auth-card';
+import { LoginForm } from '@/features/portal/components/login-form';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const isDe = locale === 'de';
+  const t = await getTranslations({ locale, namespace: 'Portal' });
   return buildPageMetadata({
     locale,
     path: '/login',
-    title: isDe ? 'Anmelden | TunerPortal' : 'Sign In | TunerPortal',
-    description: isDe
-      ? 'Melde dich direkt in deinem eigenen Portal an – Admin-Dashboard oder Kundenportal.'
-      : 'Sign in directly on your own portal — Admin Dashboard or Customer Portal.',
+    title: `${t('metaLoginTitle')} | TunerPortal`,
+    description: t('login.lead'),
     noIndex: true,
   });
 }
 
+/**
+ * The one sign-in page: accounts without their own domain sign in here;
+ * tenants with a domain (and their customers) find their own portal below.
+ */
 export default async function LoginPage() {
   const locale = await getLocale();
+  if (await getPortalSession()) {
+    return redirect({ href: PORTAL_PATHS.dashboard, locale: locale as Locale });
+  }
   const t = await getTranslations('SignIn');
+  const tp = await getTranslations('Portal');
 
   const help = [
     {
@@ -45,31 +54,38 @@ export default async function LoginPage() {
   ];
 
   return (
-    <div className="bg-[#fafafa] dark:bg-[#09090b] min-h-screen">
+    <div className="bg-[#fafafa] dark:bg-[#09090b] min-h-screen text-fg">
       <SiteNav />
-      <main className="pt-32 pb-24 sm:pt-40">
+      <main>
+        <AuthCard
+          badge={tp('badge')}
+          title={tp('login.title')}
+          lead={tp('login.lead')}
+          footer={
+            <p>
+              {tp('login.noAccount')}{' '}
+              <PortalLink href="/register" className="font-semibold text-fg hover:text-brand">
+                {tp('login.register')}
+              </PortalLink>
+            </p>
+          }
+        >
+          <LoginForm />
+        </AuthCard>
+
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <div className="text-center">
-            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-white">
               {t('title')}
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">{t('lead')}</p>
+            </h2>
+            <p className="mt-3 leading-relaxed text-zinc-600 dark:text-zinc-400">{t('lead')}</p>
           </div>
-          <div className="mt-10">
+          <div className="mt-8">
             <PortalFinder />
           </div>
-          <p className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">
-            {t('apiAccount')}{' '}
-            <PortalLink
-              href={PORTAL_PATHS.login}
-              className="font-semibold text-zinc-950 dark:text-white hover:text-red-600 dark:hover:text-red-400"
-            >
-              {t('apiAccountAction')}
-            </PortalLink>
-          </p>
         </div>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 mt-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 mt-20 pb-24">
           <h2 className="font-display text-center text-2xl font-bold text-zinc-950 dark:text-white">{t('helpTitle')}</h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {help.map((h) => (
