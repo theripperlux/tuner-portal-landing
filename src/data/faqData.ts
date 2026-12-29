@@ -51,9 +51,9 @@ export const FAQ_ITEMS: FaqEntry[] = [
     category: 'setup',
     featured: true,
     qEn: 'Do I need my own domain?',
-    aEn: 'Yes. Because TunerPortal is a full white-label platform, your portal runs on your own domain (for example portal.yourname.com and admin.yourname.com). Domain registration fees are paid externally to your preferred domain registrar.',
+    aEn: 'No — you can start immediately without your own domain. Every approved account starts on two addresses provided by us (yourcompany.tunerportal.com and yourcompany-admin.tunerportal.com). Whenever you are ready, you can connect your own domain (for example portal.yourname.com and admin.yourname.com) for full white label. Domain registration fees are paid externally to your preferred registrar.',
     qDe: 'Benötige ich eine eigene Domain?',
-    aDe: 'Ja. Da TunerPortal eine vollständige White-Label-Plattform ist, läuft dein Portal unter deiner eigenen Domain (z. B. portal.meinefirma.de und admin.meinefirma.de). Die Kosten für deine Domain entstehen extern bei deinem Domainanbieter.',
+    aDe: 'Nein – du kannst sofort ohne eigene Domain starten. Jedes freigegebene Konto startet auf zwei von uns bereitgestellten Adressen (deinefirma.tunerportal.com und deinefirma-admin.tunerportal.com). Sobald du möchtest, kannst du jederzeit deine eigene Domain (z. B. portal.meinefirma.de und admin.meinefirma.de) für 100 % White Label verbinden. Eventuelle Domainkosten entstehen extern bei deinem Domainanbieter.',
   },
   {
     id: 'use-existing-website',

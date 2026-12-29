@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import {
   ArrowRight,
@@ -81,9 +81,12 @@ function ensureStylesheet(href: string) {
 export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
   const locale = useLocale();
   const isDe = locale === 'de';
+  const tDyno = useTranslations('HomeV2.dyno');
 
+  const sectionRef = useRef<HTMLElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
   const appRef = useRef<{ updateConfig: (partial: Record<string, unknown>) => void } | null>(null);
+  const [shouldBoot, setShouldBoot] = useState(!embedded);
 
   // Live customizable appearance & pricing state
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -103,8 +106,30 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
   const [copiedSnippet, setCopiedSnippet] = useState(false);
   const [loadError, setLoadError] = useState<string>('');
 
+  // Defer loading external scripts/fonts/API token until near viewport when embedded on homepage
+  useEffect(() => {
+    if (!embedded || shouldBoot) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldBoot(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldBoot(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [embedded, shouldBoot]);
+
   // Mount the live Dyno Configurator engine with signed HMAC-SHA256 session token
   useEffect(() => {
+    if (!shouldBoot) return;
     let cancelled = false;
 
     async function boot() {
@@ -177,9 +202,9 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
       cancelled = true;
       appRef.current = null;
     };
-    // Mount once per locale; live updates flow through updateConfig() below
+    // Mount once per locale once visible; live updates flow through updateConfig() below
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDe]);
+  }, [isDe, shouldBoot]);
 
   // Push live color, theme, brand, currency & pricing updates directly into the running configurator
   useEffect(() => {
@@ -249,6 +274,7 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="dyno-configurator"
       className={`${
         embedded
@@ -564,7 +590,24 @@ export function DynoConfiguratorStudio({ embedded = false }: DynoStudioProps) {
         </div>
 
         {/* Live Full-Functioning Dyno Configurator Mount Container */}
-        {loadError ? (
+        {!shouldBoot ? (
+          <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#101016] p-10 text-center space-y-4">
+            <p className="font-display text-lg font-bold text-zinc-950 dark:text-white">
+              {tDyno('lazyTitle')}
+            </p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
+              {tDyno('lazyDesc')}
+            </p>
+            <button
+              type="button"
+              onClick={() => setShouldBoot(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors"
+            >
+              <Gauge className="w-4 h-4" />
+              {tDyno('lazyBtn')}
+            </button>
+          </div>
+        ) : loadError ? (
           <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center text-sm text-red-200">
             {loadError}
           </div>

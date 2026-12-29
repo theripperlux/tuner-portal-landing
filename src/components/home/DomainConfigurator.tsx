@@ -79,7 +79,7 @@ export function DomainConfigurator() {
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="font-mono text-xs font-semibold text-red-600 dark:text-red-400">
-                03 /
+                05 /
               </span>
               <span className="h-px w-8 bg-zinc-300 dark:bg-white/20" />
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">

@@ -65,7 +65,7 @@ const NAV_COPY: Record<
     resources: 'Ressourcen',
     pricing: 'Preise',
     login: 'Login',
-    createPortal: 'Kostenloses Portal erstellen',
+    createPortal: 'Portal beantragen',
   },
   fr: {
     product: 'Produit',
@@ -74,7 +74,7 @@ const NAV_COPY: Record<
     resources: 'Ressources',
     pricing: 'Tarifs',
     login: 'Connexion',
-    createPortal: 'Créer un portail gratuit',
+    createPortal: 'Demander un portail',
   },
   es: {
     product: 'Producto',
@@ -83,7 +83,7 @@ const NAV_COPY: Record<
     resources: 'Recursos',
     pricing: 'Precios',
     login: 'Iniciar sesión',
-    createPortal: 'Crear portal gratis',
+    createPortal: 'Solicitar portal',
   },
   it: {
     product: 'Prodotto',
@@ -92,7 +92,7 @@ const NAV_COPY: Record<
     resources: 'Risorse',
     pricing: 'Prezzi',
     login: 'Accedi',
-    createPortal: 'Crea portale gratuito',
+    createPortal: 'Richiedi portale',
   },
   nl: {
     product: 'Product',
@@ -101,7 +101,7 @@ const NAV_COPY: Record<
     resources: 'Bronnen',
     pricing: 'Prijzen',
     login: 'Inloggen',
-    createPortal: 'Gratis portaal maken',
+    createPortal: 'Portaal aanvragen',
   },
   pt: {
     product: 'Produto',
@@ -110,7 +110,7 @@ const NAV_COPY: Record<
     resources: 'Recursos',
     pricing: 'Preços',
     login: 'Entrar',
-    createPortal: 'Criar portal grátis',
+    createPortal: 'Solicitar portal',
   },
   no: {
     product: 'Produkt',
@@ -119,7 +119,7 @@ const NAV_COPY: Record<
     resources: 'Ressurser',
     pricing: 'Priser',
     login: 'Logg inn',
-    createPortal: 'Opprett gratis portal',
+    createPortal: 'Søk om portal',
   },
   sv: {
     product: 'Produkt',
@@ -128,7 +128,7 @@ const NAV_COPY: Record<
     resources: 'Resurser',
     pricing: 'Priser',
     login: 'Logga in',
-    createPortal: 'Skapa gratis portal',
+    createPortal: 'Ansök om portal',
   },
   ru: {
     product: 'Продукт',
@@ -137,7 +137,7 @@ const NAV_COPY: Record<
     resources: 'Ресурсы',
     pricing: 'Цены',
     login: 'Войти',
-    createPortal: 'Создать портал бесплатно',
+    createPortal: 'Подать заявку',
   },
   ar: {
     product: 'المنتج',
@@ -146,7 +146,7 @@ const NAV_COPY: Record<
     resources: 'الموارد',
     pricing: 'الأسعار',
     login: 'تسجيل الدخول',
-    createPortal: 'أنشئ بوابتك مجانًا',
+    createPortal: 'اطلب بوابتك',
   },
   zh: {
     product: '产品',
@@ -155,7 +155,7 @@ const NAV_COPY: Record<
     resources: '资源',
     pricing: '价格',
     login: '登录',
-    createPortal: '免费创建门户',
+    createPortal: '申请门户',
   },
   en: {
     product: 'Product',
@@ -164,7 +164,7 @@ const NAV_COPY: Record<
     resources: 'Resources',
     pricing: 'Pricing',
     login: 'Login',
-    createPortal: 'Create Free Portal',
+    createPortal: 'Apply for Portal',
   },
 };
 
@@ -481,8 +481,7 @@ export function SiteNav() {
             alt="TunerPortal"
             width={160}
             height={36}
-            style={{ width: 'auto', height: '32px' }}
-            className="object-contain dark:hidden"
+            className="h-6 sm:h-8 w-auto object-contain dark:hidden"
             priority
           />
           <Image
@@ -490,8 +489,7 @@ export function SiteNav() {
             alt="TunerPortal"
             width={160}
             height={36}
-            style={{ width: 'auto', height: '32px' }}
-            className="hidden object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] dark:block"
+            className="hidden h-6 sm:h-8 w-auto object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] dark:block"
             priority
           />
         </Link>
@@ -605,13 +603,13 @@ export function SiteNav() {
         </div>
 
         {/* Mobile Quick CTA + Menu Toggle (immediate registration access on mobile) */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-1.5 min-w-0">
           <Link
             href="/register"
             onClick={() => trackEvent('sign_up_start', { locale, location: 'mobile_header' })}
-            className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
+            className="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap"
           >
-            {isDe ? 'Kostenlos starten' : 'Start Free'}
+            {labels.createPortal}
           </Link>
           <ThemeToggle />
           <button

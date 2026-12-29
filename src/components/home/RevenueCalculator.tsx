@@ -114,7 +114,7 @@ export function RevenueCalculator() {
       <div className="relative z-10 p-6 sm:p-8 lg:p-10 border-b border-zinc-200 dark:border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <div className="flex items-center gap-3 mb-3">
-            <span className="font-mono text-xs font-semibold text-red-500">06 /</span>
+            <span className="font-mono text-xs font-semibold text-red-500">07 /</span>
             <span className="h-px w-8 bg-white/20" />
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
               {isDe ? 'Umsatz- & Margen-Simulator' : 'Revenue & Margin Telemetry'}
